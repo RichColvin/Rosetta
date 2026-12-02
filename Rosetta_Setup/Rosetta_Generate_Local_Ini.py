@@ -123,6 +123,10 @@
 #         is open
 #   1.5 - 15 November 2026 - the fault siren's pulse also reaches the
 #         main panel when the fault phone alert is on
+#   1.6 - 02 December 2026 - waits for the Mesa card(s) to answer
+#         before starting LinuxCNC, with a window saying the
+#         electronics are switched off, instead of LinuxCNC's error
+#         report (wait_for_cards)
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -163,10 +167,11 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 import gi
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk
+from gi.repository import GLib, Gtk
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROSETTA_INI_PATH = os.path.join(REPO_DIR, "Rosetta.ini")
@@ -315,6 +320,18 @@ EXPANSION_CARD_IP = "10.10.10.11"
 FACTORY_CARD_IP = "192.168.1.121"
 WIRED_DEVICE = "eth0"
 CARD_CONFIG = "num_encoders=0 num_inms=0 num_pwmgens=0 num_stepgens=%d"
+
+# Before LinuxCNC starts, wait_for_cards checks every card answers (02
+# December 2026, Rich: S/N 000, built into the MDF Rose Engine 2.0's bed
+# with the Pi outside it, was switched on with its electronics still
+# off - with Start Rosetta at login, hm2_eth couldn't find the card and
+# LinuxCNC showed its error report, which doesn't say why). First it
+# checks quietly for CARD_GRACE_SECONDS (just after the Pi starts, the
+# wired network can take a few seconds to come up even with everything
+# switched on), then shows a window and checks every CARD_POLL_MS until
+# every card answers - startup then carries on by itself - or Quit.
+CARD_GRACE_SECONDS = 10
+CARD_POLL_MS = 2000
 
 # Each axis letter's OWN, PERMANENT [AXIS_<letter>]/[JOINT_n] joint
 # number in the tracked Rosetta.ini template - i.e. which [JOINT_n] section
@@ -1361,7 +1378,7 @@ def _retarget_channel(block_text, role, channel_id, problems):
     return block_text
 
 
-def _base_card_ip():
+def _base_card_ip(quiet=False):
     '''
     The base card's address for this launch: FACTORY_CARD_IP while the
     Pi's wired connection is still on 192.168.1.x (a machine not yet
@@ -1377,10 +1394,137 @@ def _base_card_ip():
         out = ""
     if " inet 192.168.1." in out:
         return FACTORY_CARD_IP
-    if " inet 10.10.10." not in out:
+    if " inet 10.10.10." not in out and not quiet:
         print("Note: " + WIRED_DEVICE + " has no 10.10.10.x or 192.168.1.x address"
               " (cable unplugged?) - using " + BASE_CARD_IP + ".")
     return BASE_CARD_IP
+
+
+def _card_answers(ip):
+    '''
+    True if the card at ip answers a ping (a 7i92 answers once it's
+    powered and its FPGA has loaded - the same moment hm2_eth can reach it).
+    '''
+    try:
+        return subprocess.run(["ping", "-c", "1", "-W", "1", ip],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                              timeout=5).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def _wired_link_up():
+    try:
+        with open("/sys/class/net/" + WIRED_DEVICE + "/carrier") as f:
+            return f.read().strip() == "1"
+    except OSError:
+        return False
+
+
+def _card_status(expansion_box):
+    '''
+    (base_card_ip, [(name, ip, answers), ...]). The base card's address
+    is worked out again each time, since eth0 has no address while its
+    link is down (_base_card_ip can only tell 192.168.1.x from 10.10.10.x
+    once it's up).
+    '''
+    base_ip = _base_card_ip(quiet=True)
+    cards = [("Base box", base_ip)]
+    if expansion_box:
+        cards.append(("Expansion box", EXPANSION_CARD_IP))
+    return base_ip, [(name, ip, _card_answers(ip)) for name, ip in cards]
+
+
+def _card_wait_text(cards, expansion_box):
+    lines = ["Rosetta can't reach its motor control "
+             + ("cards" if expansion_box else "card")
+             + ", so LinuxCNC hasn't been started yet.",
+             "",
+             "<b>Switch on the power to the Rosetta electronics.</b>  Rosetta "
+             "carries on starting by itself as soon as "
+             + ("they answer" if expansion_box else "it answers")
+             + " - there's no need to start it again.",
+             ""]
+    for name, ip, answers in cards:
+        lines.append("    " + name + " card (" + ip + "): "
+                     + ("answering" if answers else "<b>not answering</b>"))
+    lines.append("")
+    if not _wired_link_up():
+        lines.append("The Raspberry Pi has no network connection to the electronics.  "
+                     "If they're switched on, check the network cable between the "
+                     "Pi and the electronics.")
+    else:
+        lines.append("The network cable is connected.  A card takes a few seconds to "
+                     "answer after it's switched on.  If it still doesn't, check its "
+                     "power, and run Rosetta_Change_Network.sh check.")
+    if expansion_box and cards[0][2] and not cards[1][2]:
+        lines.append("")
+        lines.append("Not using the expansion box?  Press Quit, untick Expansion Box "
+                     "in Rosetta Settings (Axis Selection), then start Rosetta again.")
+    return "\n".join(lines)
+
+
+def wait_for_cards(expansion_box):
+    '''
+    Returns the base card's address once every card in use answers;
+    exits (LinuxCNC not started) if the operator presses Quit. See
+    CARD_GRACE_SECONDS. GTK window, since this runs from the desktop
+    launcher (or at login) with no terminal visible.
+    '''
+    deadline = time.monotonic() + CARD_GRACE_SECONDS
+    while True:
+        base_ip, cards = _card_status(expansion_box)
+        if all(answers for _, _, answers in cards):
+            return base_ip
+        if time.monotonic() >= deadline:
+            break
+        time.sleep(1)
+
+    print("Waiting for the Mesa card(s): " + ", ".join(
+        name + " " + ip + (" answers" if answers else " not answering")
+        for name, ip, answers in cards))
+    _play_abort_sound()
+
+    dialog = Gtk.Dialog(title="Rosetta - waiting for the electronics")
+    dialog.add_button("Quit", Gtk.ResponseType.CANCEL)
+    dialog.set_default_size(560, -1)
+    dialog.set_position(Gtk.WindowPosition.CENTER)
+    dialog.set_keep_above(True)
+    box = dialog.get_content_area()
+    box.set_border_width(16)
+    box.set_spacing(12)
+    title = Gtk.Label(xalign=0)
+    title.set_markup("<span size='large'><b>The Rosetta electronics aren't "
+                     "switched on</b></span>")
+    box.pack_start(title, False, False, 0)
+    label = Gtk.Label(xalign=0)
+    label.set_line_wrap(True)
+    label.set_max_width_chars(70)
+    label.set_markup(_card_wait_text(cards, expansion_box))
+    box.pack_start(label, False, False, 0)
+    dialog.show_all()
+
+    result = {"ip": None}
+
+    def poll():
+        base_ip, now = _card_status(expansion_box)
+        if all(answers for _, _, answers in now):
+            print("Card(s) answering - carrying on.")
+            result["ip"] = base_ip
+            dialog.response(Gtk.ResponseType.OK)
+            return False
+        label.set_markup(_card_wait_text(now, expansion_box))
+        return True
+
+    GLib.timeout_add(CARD_POLL_MS, poll)
+    response = dialog.run()
+    dialog.destroy()
+    while Gtk.events_pending():
+        Gtk.main_iteration()
+    if response != Gtk.ResponseType.OK or result["ip"] is None:
+        print("ABORTING: the Mesa card(s) didn't answer - LinuxCNC not started.")
+        sys.exit(1)
+    return result["ip"]
 
 
 def _card_setup_hal(hal_text, expansion_box, problems, base_card_ip=BASE_CARD_IP):
@@ -1836,7 +1980,7 @@ def main():
 
     assignments = _read_channel_assignments(settings)
     role_layout = RoleLayout(assignments, _read_expansion_box(settings))
-    base_card_ip = _base_card_ip()
+    base_card_ip = wait_for_cards(role_layout.expansion_box)
     if base_card_ip == FACTORY_CARD_IP and role_layout.expansion_box:
         # Both cards would need 192.168.1.121. Refuse rather than quietly
         # dropping the expansion box: Rosetta_main.py and the other programs
