@@ -127,6 +127,9 @@
 #         before starting LinuxCNC, with a window saying the
 #         electronics are switched off, instead of LinuxCNC's error
 #         report (wait_for_cards)
+#   1.7 - 02 December 2026 - the card checks run in a thread, so Quit
+#         works while waiting; the window says switching on starts
+#         Rosetta and Quit stops without starting it
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -167,6 +170,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 
 import gi
@@ -1440,10 +1444,12 @@ def _card_wait_text(cards, expansion_box):
              + ("cards" if expansion_box else "card")
              + ", so LinuxCNC hasn't been started yet.",
              "",
-             "<b>Switch on the power to the Rosetta electronics.</b>  Rosetta "
-             "carries on starting by itself as soon as "
+             "<b>Switch on the power to the Rosetta electronics.</b>  As soon as "
              + ("they answer" if expansion_box else "it answers")
-             + " - there's no need to start it again.",
+             + ", this window closes and Rosetta starts by itself - there's "
+             "no need to start it again.",
+             "",
+             "To stop without starting Rosetta, press <b>Quit</b>.",
              ""]
     for name, ip, answers in cards:
         lines.append("    " + name + " card (" + ip + "): "
@@ -1467,9 +1473,13 @@ def _card_wait_text(cards, expansion_box):
 def wait_for_cards(expansion_box):
     '''
     Returns the base card's address once every card in use answers;
-    exits (LinuxCNC not started) if the operator presses Quit. See
-    CARD_GRACE_SECONDS. GTK window, since this runs from the desktop
-    launcher (or at login) with no terminal visible.
+    exits (LinuxCNC not started) if the operator presses Quit or closes
+    the window. See CARD_GRACE_SECONDS. GTK window, since this runs from
+    the desktop launcher (or at login) with no terminal visible.
+
+    The pings run in a thread: each takes up to a second per card, so
+    run in GTK's own loop they kept the window too busy to answer Quit
+    (found by Rich 02 December 2026, the first version).
     '''
     deadline = time.monotonic() + CARD_GRACE_SECONDS
     while True:
@@ -1486,7 +1496,7 @@ def wait_for_cards(expansion_box):
     _play_abort_sound()
 
     dialog = Gtk.Dialog(title="Rosetta - waiting for the electronics")
-    dialog.add_button("Quit", Gtk.ResponseType.CANCEL)
+    dialog.add_button("Quit - don't start Rosetta", Gtk.ResponseType.CANCEL)
     dialog.set_default_size(560, -1)
     dialog.set_position(Gtk.WindowPosition.CENTER)
     dialog.set_keep_above(True)
@@ -1504,26 +1514,39 @@ def wait_for_cards(expansion_box):
     box.pack_start(label, False, False, 0)
     dialog.show_all()
 
+    stop = threading.Event()
     result = {"ip": None}
 
-    def poll():
-        base_ip, now = _card_status(expansion_box)
+    def show(base_ip, now):
+        # GTK thread (GLib.idle_add)
+        if stop.is_set():
+            return False
         if all(answers for _, _, answers in now):
             print("Card(s) answering - carrying on.")
             result["ip"] = base_ip
             dialog.response(Gtk.ResponseType.OK)
-            return False
-        label.set_markup(_card_wait_text(now, expansion_box))
-        return True
+        else:
+            label.set_markup(_card_wait_text(now, expansion_box))
+        return False
 
-    GLib.timeout_add(CARD_POLL_MS, poll)
+    def check():
+        while not stop.wait(CARD_POLL_MS / 1000.0):
+            base_ip, now = _card_status(expansion_box)
+            if stop.is_set():
+                return
+            GLib.idle_add(show, base_ip, now)
+            if all(answers for _, _, answers in now):
+                return
+
+    threading.Thread(target=check, daemon=True).start()
     response = dialog.run()
+    stop.set()
     dialog.destroy()
-    while Gtk.events_pending():
-        Gtk.main_iteration()
     if response != Gtk.ResponseType.OK or result["ip"] is None:
         print("ABORTING: the Mesa card(s) didn't answer - LinuxCNC not started.")
         sys.exit(1)
+    while Gtk.events_pending():
+        Gtk.main_iteration()
     return result["ip"]
 
 
