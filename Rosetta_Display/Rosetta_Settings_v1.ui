@@ -837,7 +837,7 @@
                                 <property name="can-focus">False</property>
                                 <property name="halign">start</property>
                                 <property name="hexpand">True</property>
-                                <property name="label" translatable="yes">O/S 1.0 Beta 1.23 - 02 December 2026</property>
+                                <property name="label" translatable="yes">O/S 1.0 Beta 1.24 - 03 December 2026</property>
                                 <property name="justify">right</property>
                                 <property name="width-chars">9</property>
                                 <attributes>
@@ -2368,7 +2368,7 @@ Without the expansion box, its channels and limit switch jacks are greyed out an
                                 <property name="can-focus">False</property>
                                 <property name="halign">start</property>
                                 <property name="hexpand">True</property>
-                                <property name="label" translatable="yes">O/S 1.0 Beta 1.23 - 02 December 2026</property>
+                                <property name="label" translatable="yes">O/S 1.0 Beta 1.24 - 03 December 2026</property>
                                 <property name="justify">right</property>
                                 <property name="width-chars">9</property>
                                 <attributes>
@@ -4059,7 +4059,7 @@ Anyone who knows the topic can read your alerts. To keep them private, add a wor
                                 <property name="can-focus">False</property>
                                 <property name="halign">start</property>
                                 <property name="hexpand">True</property>
-                                <property name="label" translatable="yes">O/S 1.0 Beta 1.23 - 02 December 2026</property>
+                                <property name="label" translatable="yes">O/S 1.0 Beta 1.24 - 03 December 2026</property>
                                 <property name="justify">right</property>
                                 <property name="width-chars">9</property>
                                 <attributes>
@@ -10050,7 +10050,7 @@ Anyone who knows the topic can read your alerts. To keep them private, add a wor
                                 <property name="can-focus">False</property>
                                 <property name="halign">start</property>
                                 <property name="hexpand">True</property>
-                                <property name="label" translatable="yes">O/S 1.0 Beta 1.23 - 02 December 2026</property>
+                                <property name="label" translatable="yes">O/S 1.0 Beta 1.24 - 03 December 2026</property>
                                 <property name="justify">right</property>
                                 <property name="width-chars">9</property>
                                 <attributes>
