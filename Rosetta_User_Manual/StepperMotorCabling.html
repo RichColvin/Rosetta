@@ -43,7 +43,8 @@
 </li><li>Be stranded - this is more flexible than solid wire
 </li><li>Be 20 AWG (gauge) - This will ensure the wire can easily handle the amperage for the NEMA 23 stepper motors, and is easily soldered to the GX-12 connector
 </li><li>Be shielded, with the shield connected to ground at the Rosetta box end only - this will help isolate the signal from noise which could be encountered in adjacent cables (e.g., for stepper motors) 
-</li></ul><h1 id="Wiring-the-Motors">Wiring the Motors</h1>
+</li></ul>
+<h1 id="Wiring-the-Motors">Wiring the Motors</h1>
 <table style="width: calc(100% - 30px); margin-left: 15px; margin-bottom: 24px; border-collapse: collapse; "><tr><td rowspan="2" style="width: 65px; background-color: #00416a; text-align: center; vertical-align: bottom; border-style: solid; border-color: black; border-width: thin; padding-left: 5px; padding-right: 5px;" valign="top">
 <p><span style="color: white;"> <strong>GX-16 Pin</strong></span>
 </p></td><td colspan="2" style="background-color: #00416a; text-align: center; vertical-align: bottom; border-style: solid; border-color: black; border-width: thin; padding-left: 5px; padding-right: 5px;" valign="top">
@@ -83,15 +84,71 @@
 </p></td><td style="background-color: #add8e6; text-align: center; vertical-align: middle; border-style: solid; border-color: black; border-width: thin; padding-left: 5px; padding-right: 5px;" valign="top">
 <p>B-
 </p></td></tr></table>
+<h2 id="BestParcticesfor-Wiring-the-Motors">Best Practices for Wiring the Motors</h2>
 
-<table border="0" width="100%"><tr><td valign="top">  
-</td></tr></table>
+<h3>Use a stepper motor enclosure</h3>
+<div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/NEMA_Enclosure.png" width="130px"/><br/><span class="caption"><strong><em>Stepper Motor<br>with Mount <br>&amp; Enclosure</em></strong></span></span></div>
 
+<p>Consider using a stepper motor enclosure and putting a GX-16/4 jack in it. This is shown as the blue part in the picture to the right.</p>
 
+<p>With this approach, the appearance is neater and tidier, and it will be easier to move things around if you need to do so.  You can then use a jumper cable with GX-16/4 plugs on both ends, one end plugged into the motor, and the other end plugged into the Rosetta panel.</p>
 
+<p>This is depicted in the picture below.</p>
 
+<div class="img imgcaption"><span class="frame lfloat"> <img alt="" src="Images/Overall_Connection.png" width="450px"/><br/><span class="caption"><strong><em>Using a female-female connector cable</em></strong></span></span></div>
 
+<hr>
 
+<h3>Use wire colors to develop an approach easy to remember</h3>
+<div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/Wiring_Example.png" width="450px"/><br/><span class="caption"><strong><em>Wiring Example</em></strong></span></span></div>
+<p>Identify an approach which will help you remember an easy way to connect the wires consistently.</p>
+
+<p>The example shown to the right is based on:</p>
+	<ul>
+		<li>Stepper Online's stepper motor cabling colors (black, green, red, &amp; blue), and</li>
+		<li>the 4-wire cables I typically get from Amazon (black, yellow, red, &amp; white).</li>
+	</ul>
+<p>The colors do not match; however I developed this approach to make it easier for me to remember:</p>
+	<ol>
+		<li>black to black - easy enough</li>
+		<li>red to red - again, easy enough</li>
+		<li>green to yellow - I like the Green Bay Packers, so that's easy to remember</li>
+		<li>blue to white - I am NOT a fan of any team with these colors; however it is what was left over.</li>
+	</ol>
+
+<hr>
+
+<h3>Connect wires together securely</h3>
+<div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/LinemansSplice.png" width="130px"/><br/><span class="caption"><strong><em>Lineman's Splice</em></strong></span></span></div>
+<p>If you need to connect two wires together, use a lineman’s splice (AKA, a Western Union splice, and shown to the right), and then solder the two together.
+	<ol>
+		<li>Put a &frac34;&rdquo; long piece of shrink film onto each one of the wires before connecting it to the other cable's wires.</li>
+		<li>Twist the wires together as shown in the picture to the right.</li>
+		<li>Add some soldering flux to each wire.  This will burn away when you heat it, and will help to ensure you have a good connection between the wires.</li>
+		<li>Solder the wires together and ensure you have a good penetration of the solder into the connection.</li>
+		<li>Grasp the wires on either side of the connection and give them a resonable tug.  They should not come apart.  If they do, your soldering connection is not good and you need to repeat the prior step.</li>
+		<li>Heat the shrink file tubing around each of the joints to insulate it from the other things it could touch.</li>
+	</ol>
+
+<p>Some good reference manuals for this are the U.S. Army's <a href="https://archive.org/details/FM24-20FieldWireandFieldCableTechniques/mode/2up">FM 24-20 Field Wire and Field Cable Techniques</a> and Adafruit's <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering/common-problems">Adafruit Guide To Excellent Soldering</a>.
+<hr>
+<h3>Test all connections</h3>
+<p>Test all connections to ensure they are connected correcly.</p>
+
+	<ol>
+		<li>For the female-female jumper cables, use a volt/ohm meter to ensure each pin is connected to the other end's pin of the same number (1 to 1, 2 to 2, etc.)</li>
+		<li>If using an enclosure, visually inspect that everything is wired to the correct pin numbers.  Walk away, have some tea, and then check it a second time.</li>
+		<li>Run a &ldquo;smoke test&rdquo;.  Hook the motor up to Rosetta and try to make it turn.  If it does not, check your cabling connections to find where the disconnect is.</li>
+	</ol>
+<hr>
+
+<h3>Add a cable-marking plate</h3>
+<div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/REB_Cable_Marking_Plates.png" width="230px"/><br/><span class="caption"><strong><em>Cable marking plates</em></strong></span></span></div>
+<p>There are <a href="https://rosetta.colvintools.com/Rosetta_User_Manual/3DPrintableFiles.html">plates which can be 3D printed</a> and attached to the cable using cable ties.</p>
+<p>As Rosetta can have a number of stepper motors plugged into it, using such plates can assist you in ensuring the black cable (which looks just like all the other stepper motors&rsquo; black cables) is the one you want to use.</p>
+<p></p>
+
+<hr>
   </div>
 <!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="SignalTowerCabling.html"><span>Previous</span>Cabling a Signal Tower to Rosetta</a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="Axes.html"><span>Next</span>Axes</a></nav><!--/pager-->
 </main>
