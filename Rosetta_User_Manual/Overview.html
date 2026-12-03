@@ -26,19 +26,19 @@
 <main class="page">
   <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Overview</span></p>
   <h1>Overview</h1>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Design-goals">Design goals</a></li><li class="toc-l0"><a href="#Rosetta-is-more-than-the-software-or-the-hardware">Rosetta is more than the software or the hardware</a></li><li class="toc-l0"><a href="#What-are-some-examples-of-how-it-can-be-used">What are some examples of how it can be used?</a></li><li class="toc-l0"><a href="#What-is-Rosetta-not-designed-to-do">What is Rosetta not designed to do?</a></li><li class="toc-l0"><a href="#Why-is-LinuxCNC-being-used">Why is LinuxCNC being used?</a></li><li class="toc-l0"><a href="#What-is-the-underlying-technology-being-used">What is the underlying technology being used?</a></li><li class="toc-l0"><a href="#Notes">Notes</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Design-goals">Design goals</a></li><li class="toc-l0"><a href="#Rosetta-is-more-than-the-software-or-the-hardware"><span class="rosetta">Rosetta</span> is more than the software or the hardware</a></li><li class="toc-l0"><a href="#What-are-some-examples-of-how-it-can-be-used">What are some examples of how it can be used?</a></li><li class="toc-l0"><a href="#What-is-Rosetta-not-designed-to-do">What is <span class="rosetta">Rosetta</span> not designed to do?</a></li><li class="toc-l0"><a href="#Why-is-LinuxCNC-being-used">Why is LinuxCNC being used?</a></li><li class="toc-l0"><a href="#What-is-the-underlying-technology-being-used">What is the underlying technology being used?</a></li><li class="toc-l0"><a href="#Notes">Notes</a></li></ul></nav>
   <div class="content">
 
-<p><strong>Rosetta</strong> was developed by ornamental turners for use with a rose engine.
+<p><strong><span class="rosetta">Rosetta</span></strong> was developed by ornamental turners for use with a rose engine.
 </p>
 <p class="vspace">It is designed to provide the ornamental turner a way for synchronizing activities on the rose engine using stepper motors, in a manner which also assists the ornamental turner with reducing the workload for onerous tasks.
 </p>
 <h1 id="Design-goals">Design goals</h1>
-<p>We designed Rosetta to provide the ornamental turner with the ability to:
+<p>We designed <span class="rosetta">Rosetta</span> to provide the ornamental turner with the ability to:
 </p><ol><li>Execute relatively simple movements using menu options.
 </li><li>Remove the mundane tasks from the ornamental turner’s activities, increasing the likelihood that the final product will have fewer errors.   An example is adding a turk’s head design onto the end of a piece, and skipping every 3<sup>rd</sup> index.
 </li><li>Implement more complex designs using standard gCode (such as software simulation of rosettes or a geometric chuck).
-</li></ol><p class="vspace">We designed Rosetta to be one which:
+</li></ol><p class="vspace">We designed <span class="rosetta">Rosetta</span> to be one which:
 </p><ol><li>Is powerful enough to 
 <ol style="list-style: lower-alpha;"><li> Drive simultaneous movement on up to 10 axes <sup><a href="#Note_01">①</a>,<a href="#Note_02">②</a></sup> (AKA, channels), each of which can be set to any of:
 <ul><li>2 spindles
@@ -53,11 +53,11 @@
 </li><li>Is integrated with the devices provided by ornamental turning vendors.
 </li><li>Can have the software upgraded easily by the user as new functionality becomes available.
 </li></ol><hr/>
-<h1 id="Rosetta-is-more-than-the-software-or-the-hardware">Rosetta is more than the software or the hardware</h1>
+<h1 id="Rosetta-is-more-than-the-software-or-the-hardware"><span class="rosetta">Rosetta</span> is more than the software or the hardware</h1>
 <p>The ornamental turner needs a system which is not just powerful, but which has a set of tools surrounding it to make it functionally easy to use. To that end, there are additional pieces which have been provided.
 </p>
 <p class="vspace"><strong>Designed with the ornamental turner in mind</strong>
-</p><div class="indent">The system configuration files are developed around the needs of an ornamental turner using a rose engine.  These functions are not typical for such control systems, but have been implemented on Rosetta.
+</p><div class="indent">The system configuration files are developed around the needs of an ornamental turner using a rose engine.  These functions are not typical for such control systems, but have been implemented on <span class="rosetta">Rosetta</span>.
 </div><p class="vspace"><strong>Online user manual</strong>
 </p><div class="indent">There is an on-line user manual which will be continually updated.
 </div><p class="vspace"><strong>And a user forum</strong>
@@ -65,27 +65,27 @@
 </div><p class="vspace"><strong>Very easily configured</strong>
 </p><figure class="side-icon"><img alt="" src="Images/REB_SettingsGear.png"/><figcaption>Settings</figcaption></figure>
 <div class="indent">Typically, LinuxCNC is not easy to configure. Additionally, it was not designed for reconfiguration based on changes to the system on a regular basis (as is done by an ornamental turner when using different devices).
-</div><div class="indent">To make changes to the way Rosetta works, there is a graphical interface accessible to the user.
+</div><div class="indent">To make changes to the way <span class="rosetta">Rosetta</span> works, there is a graphical interface accessible to the user.
 </div><p class="vspace"><strong>Based on Debian Linux, but easy to use</strong>
 </p><figure class="side-icon"><img alt="" src="Images/Rosetta_7px.png"/><figcaption>Turk’s head</figcaption></figure>
 <div class="indent">Though it is based on Debian Linux, the user interface has been customized so that the usage of the system will be very intuitive (you only need to double click on the Turk's head icon on the desktop).  If you know how to use Linux, that's OK, but it is not required to use the system.
-</div><div class="indent"><strong>Note:</strong> The Rosetta emblem is a <em>Turk’s head</em> - a pattern cut with an eccentric cutting frame.  (See also,  <a class="online" href="https://otbok.info/index.php?n=Main.ECFOnFlatSurfaces" rel="noopener" target="_blank" title="Opens on the Internet">ECF on Flat Surfaces</a> in the  <a class="online" href="https://otbok.info" rel="noopener" target="_blank" title="Opens on the Internet">Ornamental Turning Book of Knowledge</a>.)
+</div><div class="indent"><strong>Note:</strong> The <span class="rosetta">Rosetta</span> emblem is a <em>Turk’s head</em> - a pattern cut with an eccentric cutting frame.  (See also,  <a class="online" href="https://otbok.info/index.php?n=Main.ECFOnFlatSurfaces" rel="noopener" target="_blank" title="Opens on the Internet">ECF on Flat Surfaces</a> in the  <a class="online" href="https://otbok.info" rel="noopener" target="_blank" title="Opens on the Internet">Ornamental Turning Book of Knowledge</a>.)
 </div><p class="vspace"><strong>Supports very complex work using gCode</strong>
-</p><div class="indent">Rosetta is an implementation of LinuxCNC, and thusly it allows for the use of standard gCode. The LinuxCNC gCode language is based on the U.S. National Institute of Standards and Technology’s  <a class="online" href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=823374" rel="noopener" target="_blank" title="Opens on the Internet">RS274/NGC</a> language, and is also outlined in the International Organization for Standardization’s standard,  <a class="online" href="https://www.iso.org/standard/34608.html" rel="noopener" target="_blank" title="Opens on the Internet">ISO 6983-1</a>.  You do not need to study those; instead there is a  <a class="online" href="https://linuxcnc.org/docs/html/gcode.html" rel="noopener" target="_blank" title="Opens on the Internet">gcode quick reference</a> to help you if you choose to go this path.
+</p><div class="indent"><span class="rosetta">Rosetta</span> is an implementation of LinuxCNC, and thusly it allows for the use of standard gCode. The LinuxCNC gCode language is based on the U.S. National Institute of Standards and Technology’s  <a class="online" href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=823374" rel="noopener" target="_blank" title="Opens on the Internet">RS274/NGC</a> language, and is also outlined in the International Organization for Standardization’s standard,  <a class="online" href="https://www.iso.org/standard/34608.html" rel="noopener" target="_blank" title="Opens on the Internet">ISO 6983-1</a>.  You do not need to study those; instead there is a  <a class="online" href="https://linuxcnc.org/docs/html/gcode.html" rel="noopener" target="_blank" title="Opens on the Internet">gcode quick reference</a> to help you if you choose to go this path.
 </div><div class="indent">We are providing an online library for gCode programs developed by ornamental turners, allowing for re-use of the code by other ornamental turners. The intent is that the gCode will be documented in such a way that users can easily take a bit of gCode and modify it as needed for their own needs. This library will continue to grow over time.
 </div><p class="vspace"><strong>OT equipment vendor support</strong>
-</p><div class="indent">We are working with vendors of ornamental turning hardware to have their parts designed for use with Rosetta. For example, a curvilinear slide could come with a stepper motor attached, and also have the necessary jack to plug it into Rosetta.
+</p><div class="indent">We are working with vendors of ornamental turning hardware to have their parts designed for use with <span class="rosetta">Rosetta</span>. For example, a curvilinear slide could come with a stepper motor attached, and also have the necessary jack to plug it into <span class="rosetta">Rosetta</span>.
 </div><div class="indent">We have also architected the configuration files so that updated files can be supplied by the vendors when they supply the hardware (e.g., a new definition for the Z axis could be supplied with the curvilinear slide, ensuring that the configuration works as expected).
 </div><p class="vspace"><strong>A system for now ... and the future</strong>
 </p><figure class="side-icon"><img alt="" src="Images/REB_Update.png"/><figcaption>Update</figcaption></figure>
-<div class="indent">Rosetta’s software can be upgraded using an easy mouse click from the Applications menu. And unlike many annoying systems we had at work, this system will not constantly harass you to upgrade; and the upgrades will not take many hours to complete.
+<div class="indent"><span class="rosetta">Rosetta</span>’s software can be upgraded using an easy mouse click from the Applications menu. And unlike many annoying systems we had at work, this system will not constantly harass you to upgrade; and the upgrades will not take many hours to complete.
 </div><div class="indent">We selected vendors for all the components (especially the cabling) which show reliability for being around for a while, and supplying quality parts at reasonable prices.
 </div><p class="vspace"><strong>Buy it off-the-shelf</strong>
-</p><div class="indent">We want Rosetta to be one which can be purchased as a completed system, needing no user design nor development. Just plug it in and go.
+</p><div class="indent">We want <span class="rosetta">Rosetta</span> to be one which can be purchased as a completed system, needing no user design nor development. Just plug it in and go.
 </div><div class="indent">And we are designing it so that you can expand as your needs grow.  The Expansion Box<sup><a href="#Note_02">②</a></sup> can be added later if you find the Base Box<sup><a href="#Note_01">①</a></sup> does not support enough axes of movement.
 </div><hr/>
 <h1 id="What-are-some-examples-of-how-it-can-be-used">What are some examples of how it can be used?</h1>
-<p>Some examples of the way Rosetta can be used include:
+<p>Some examples of the way <span class="rosetta">Rosetta</span> can be used include:
 </p>
 <ul><li>Run the rose engine as a typical machine:
 <ul><li>Spindle by itself,
@@ -101,21 +101,21 @@
 </li><li>Add threads to an object with many advanced options available but not required.
 </li><li>Using the <a href="RosetteDesigner.html">Rosette Designer</a>, the ornamental turner can use emulate the use of an actual, physical rosette to confirm the design imparted meets their artistic goals.  And then, the designed rosette can be exported for 3D printing or machining.
 </li></ul><hr/>
-<h1 id="What-is-Rosetta-not-designed-to-do">What is Rosetta not designed to do?</h1>
-<p>Rosetta is not intended to be used to replace the ornamental turner. It is not a system built to enable the user to develop a complete design, load it into Rosetta, and then press <strong>GO</strong>.
+<h1 id="What-is-Rosetta-not-designed-to-do">What is <span class="rosetta">Rosetta</span> not designed to do?</h1>
+<p><span class="rosetta">Rosetta</span> is not intended to be used to replace the ornamental turner. It is not a system built to enable the user to develop a complete design, load it into <span class="rosetta">Rosetta</span>, and then press <strong>GO</strong>.
 </p>
 <p class="vspace">We believe that workmanship at risk<sup><a href="#Note_03">③</a></sup> makes for the most beautiful products.
 </p>
 <p class="vspace">Certainly, a user could develop a sufficiently complex gCode program which would do all the work for the user, making it work similarly to what is done for 3D printing or a CNC woodworking router. But even that has risk in the ornamental turning world. Wood is a natural material, and the opportunity for a problem is ever present. An operator needs to be managing the process, not leaving it to a computer.
 </p>
-<p class="vspace">But more importantly, the process of ornamental turning should be fun. Rosetta is designed to help you with that journey.
+<p class="vspace">But more importantly, the process of ornamental turning should be fun. <span class="rosetta">Rosetta</span> is designed to help you with that journey.
 </p>
 <hr/>
 <h1 id="Why-is-LinuxCNC-being-used">Why is LinuxCNC being used?</h1>
 <p>LinuxCNC ...
 </p>
 <ol><li>Can be configured to meet the design goals needed for use on a rose engine, without having to develop a set of programs which may be difficult to support later.
-</li><li>Is powerful enough to handle the design goals we established for Rosetta.
+</li><li>Is powerful enough to handle the design goals we established for <span class="rosetta">Rosetta</span>.
 </li><li>Has been around for many years, having been initially designed by the U.S. <a class="online" href="https://www.nist.gov/" rel="noopener" target="_blank" title="Opens on the Internet">National Institute of Standards and Technology</a> in 1993. It has a strong user community with good support. And it continues to be upgraded to provide support needed for new computing hardware.
 </li><li>Continues to support the same basic ideas and interfaces as it has for years, and it does not require the user to re-learn the system each time it is upgraded.
 </li><li>Runs on a very stable and powerful operating system (which also does not require relearning to use when upgraded).
@@ -125,7 +125,7 @@
 </p>
 <hr/>
 <h1 id="What-is-the-underlying-technology-being-used">What is the underlying technology being used?</h1>
-<p>Rosetta uses:
+<p><span class="rosetta">Rosetta</span> uses:
 </p>
 <ol><li> <a class="online" href="https://en.wikipedia.org/wiki/LinuxCNC" rel="noopener" target="_blank" title="Opens on the Internet">LinuxCNC</a>, an  <a class="online" href="https://en.wikipedia.org/wiki/Open-source_software" rel="noopener" target="_blank" title="Opens on the Internet">open-source system</a> which runs on  <a class="online" href="https://www.debian.org/" rel="noopener" target="_blank" title="Opens on the Internet">Debian</a> <a class="online" href="https://en.wikipedia.org/wiki/Linux" rel="noopener" target="_blank" title="Opens on the Internet">Linux</a>.  
 <ul><li>Linux is an operating system which runs on general purpose computers like a PC or  <a class="online" href="https://en.wikipedia.org/wiki/Raspberry_Pi" rel="noopener" target="_blank" title="Opens on the Internet">Raspberry Pi</a>.
@@ -150,13 +150,13 @@
 </li></ul></li><li value="3"> <a id="Note_03"></a><em>Workmanship at risk</em> is an idea outlined by David Pye in his book, “The Nature and Art of Workmanship”.
 </li></ol>
   </div>
-<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="HowAllThePartsFitTogether.html"><span>Next</span>How the Rosetta Programs Fit Together</a></nav><!--/pager-->
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="HowAllThePartsFitTogether.html"><span>Next</span>How the <span class="rosetta">Rosetta</span> Programs Fit Together</a></nav><!--/pager-->
 </main>
 <footer class="site-footer">
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
      The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
   <div class="footer-links">
-    <div><a href="Overview.html">About the Rosetta System</a><br>
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
       <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
     <div class="footer-contact">Questions or comments?<br>
       <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>

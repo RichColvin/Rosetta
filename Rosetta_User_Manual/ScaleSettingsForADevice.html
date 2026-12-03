@@ -29,15 +29,15 @@
   <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Steps-for-Setting-the-Scale">Steps for Setting the Scale</a></li><li class="toc-l1"><a href="#Step-1-Identify-a-Starting-Scale-Value">Step 1 - Identify a Starting Scale Value</a></li><li class="toc-l2"><a href="#Metric-and-Multi-start-Leadscrews">Metric and Multi-start Leadscrews</a></li><li class="toc-l1"><a href="#Step-2-Measure-the-Actual-Movement">Step 2 - Measure the Actual Movement</a></li><li class="toc-l1"><a href="#Step-3-Tune-the-Settings">Step 3 - Tune the Settings</a></li><li class="toc-l1"><a href="#An-Actual-Case">An Actual Case</a></li><li class="toc-l1"><a href="#Recommendation">Recommendation</a></li></ul></nav>
   <div class="content">
 
-<p>When working to tune your axis’ settings, you will use the <a href="AxisAndStepperMotorTuning.html">Axis and Stepper Motor Tuning</a> tab of the Rosetta Settings program.
+<p>When working to tune your axis’ settings, you will use the <a href="AxisAndStepperMotorTuning.html">Axis and Stepper Motor Tuning</a> tab of the <span class="rosetta">Rosetta</span> Settings program.
 </p>
-<p class="vspace"><strong><ins>Note</ins>:</strong> the Settings program cannot run while Rosetta (LinuxCNC) is running.  So each round of tuning is: move and measure the axis in Rosetta, exit it, change <strong>Scale Used</strong> in the Settings program, click <strong>Save All Settings</strong> on the Axis Selection tab, close the Settings program, then start Rosetta again and re-measure.
+<p class="vspace"><strong><ins>Note</ins>:</strong> the Settings program cannot run while <span class="rosetta">Rosetta</span> (LinuxCNC) is running.  So each round of tuning is: move and measure the axis in <span class="rosetta">Rosetta</span>, exit it, change <strong>Scale Used</strong> in the Settings program, click <strong>Save All Settings</strong> on the Axis Selection tab, close the Settings program, then start <span class="rosetta">Rosetta</span> again and re-measure.
 </p>
 <h1 id="Steps-for-Setting-the-Scale">Steps for Setting the Scale</h1>
 <p>The axis' <strong>scale</strong> is used by LinuxCNC to know how to convert your distance measurement (i.e., inches, mm, or degrees) into pulses sent to a stepper motor for rotation.  It is also used for speed (i.e., rpm) on the spindles.
 </p>
 <h2 id="Step-1-Identify-a-Starting-Scale-Value">Step 1 - Identify a Starting Scale Value</h2>
-<p>The easiest way is the <a href="AxisAndStepperMotorTuning.html#Scale-Calculator">Scale Calculator</a> on Rosetta Settings' Axis and Stepper Motor Tuning page:  enter the drive's Pulses / rev, the Gearing Ratio and (for a linear axis) the Leadscrew Movement, then click <strong>Use</strong> to copy the Calculated Scale into Scale Used.  Or use the table below to identify a starting scale value.
+<p>The easiest way is the <a href="AxisAndStepperMotorTuning.html#Scale-Calculator">Scale Calculator</a> on <span class="rosetta">Rosetta</span> Settings' Axis and Stepper Motor Tuning page:  enter the drive's Pulses / rev, the Gearing Ratio and (for a linear axis) the Leadscrew Movement, then click <strong>Use</strong> to copy the Calculated Scale into Scale Used.  Or use the table below to identify a starting scale value.
 </p>
 
 <table style="width: calc(100% - 60px); border-collapse: collapse; margin-left: 30px;"><tr><td style="border-style: solid; border-color: black; text-align: center; vertical-align: bottom; background-color: #00416a; border-top-width: thin; border-bottom-width: thin; border-left-width: thin; border-right-width: thin; " valign="top" width="55px"> <span style="color: white;"> <strong>Axis</strong></span>
@@ -137,7 +137,7 @@ The settings on the StepperOnline DM542T Stepper Drive are set to:
 </p>
 <ol><li value="1"> Enable the axis you will be using.
 </li><li value="2"> Setup a measuring device (i.e., a  <a class="online" href="https://otbok.info/index.php?n=Main.DialIndicator" rel="noopener" target="_blank" title="Opens on the Internet">dial indicator</a>) to identify how far the axis actually moves.
-</li><li value="3"> Using the Rosetta system, set the axis to move a small distance.
+</li><li value="3"> Using the <span class="rosetta">Rosetta</span> system, set the axis to move a small distance.
 </li></ol><div class="indent">If the motor is driving the axis in the wrong direction, reverse the polarity of <strong>Scale Used</strong> (i.e., make a + into a -, or a - into a +).
 </div><div class="indent">If you think the entered scale value is the right one to move one inch, test it by moving it 0.100” or even 0.010”.  This is a good practice as the scale value you entered could be off by an order of magnitude, and you could easily end up crashing the device.
 </div><div class="indent">This is especially the case where leadscrews have multiple starts.  A leadscrew with a 2mm pitch and 4 starts would actually move 8mm for each revolution (i.e., 4 times the distance you may have thought at first).
@@ -168,12 +168,12 @@ The settings on the StepperOnline DM542T Stepper Drive are set to:
 <p class="vspace">For example, my Retractor has this label attached to it.
 </p>
 
-<table border="0" style="width: 180px; margin-left: auto; margin-right: auto; background-color: black; border-collapse: collapse;"><tr><td style="border-style: solid; border-color: black; text-align: center; border-top-width: thin; border-bottom-width: thin; border-left-width: thin; border-right-width: thin; padding: 5px; " valign="top"> <span style="color: white;"> <span class="pmL1">Rosetta O/S Scale</span> <br class="clearboth"/></span>
+<table border="0" style="width: 180px; margin-left: auto; margin-right: auto; background-color: black; border-collapse: collapse;"><tr><td style="border-style: solid; border-color: black; text-align: center; border-top-width: thin; border-bottom-width: thin; border-left-width: thin; border-right-width: thin; padding: 5px; " valign="top"> <span style="color: white;"> <span class="pmL1"><span class="rosetta">Rosetta</span> O/S Scale</span> <br class="clearboth"/></span>
 <p><span style="color: white;"> <span class="pmL1">-67,000.00</span></span>
 </p></td></tr></table>
 <p class="vspace">The "," will not be used when entering the value into the menu, but it makes it easier to ensure it is correctly entered.
 </p>
-<p class="vspace"><strong>Rosetta O/S</strong> = Rosetta Operating System
+<p class="vspace"><strong><span class="rosetta">Rosetta</span> O/S</strong> = <span class="rosetta">Rosetta</span> Operating System
 </p>
 
 
@@ -189,7 +189,7 @@ The settings on the StepperOnline DM542T Stepper Drive are set to:
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
      The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
   <div class="footer-links">
-    <div><a href="Overview.html">About the Rosetta System</a><br>
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
       <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
     <div class="footer-contact">Questions or comments?<br>
       <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>

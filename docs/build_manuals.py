@@ -41,6 +41,9 @@
 #   1.1 - 21 November 2026 - the version line moved to the header
 #   1.2 - 23 November 2026 - <wbr> joins the words either side in the
 #         search index (it was read as a space)
+#   1.3 - 03 December 2026 - "Rosetta" in its own font: a
+#         <span class="rosetta"> joins its word to the text either side
+#         in the search index, and the Previous / Next links show it too
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -58,6 +61,16 @@ MANUALS = (("Rosetta_User_Manual", "User Manual"),
            ("Rosetta_Gcode_Library", "Gcode Library"))
 PANEL_UI = os.path.join(REPO, "Rosetta_Display", "Rosetta_Panel_v1.ui")
 
+# The system's name, shown in its logo's font (rosetta-docs.css, class
+# "rosetta") - not in file names, paths or addresses (Rosetta.ini,
+# ~/linuxcnc/configs/Rosetta, Rosetta_User_Manual/) or "the Rosetta login".
+ROSETTA_WORD = re.compile(r"(?<![\w\-./\\~])Rosetta(?![\w\-/\\]|\.\w| login)")
+
+
+def styled(title):
+    '''A page title as HTML, with "Rosetta" in its own font.'''
+    return ROSETTA_WORD.sub('<span class="rosetta">Rosetta</span>', html.escape(title))
+
 
 class Page(HTMLParser):
     '''Title, headings (id, text) and plain text of a manual page's
@@ -74,9 +87,18 @@ class Page(HTMLParser):
         self._skip = 0
         self._head = None
         self._glue = False
+        self._after_data = False          # the last thing read was text
+        self._in_rosetta = False          # inside <span class="rosetta">
+        self._rosetta_end = False         # just after its </span>
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        adjacent, self._after_data = self._after_data, False
+        if self._rosetta_end:             # another tag after </span>: not joined
+            self._glue = self._rosetta_end = False
+        if tag == "span" and "rosetta" in (a.get("class") or "").split():
+            self._in_rosetta = True
+            self._glue = self._glue or adjacent   # "Rosetta" joins text right before it
         if tag == "div" and "content" in (a.get("class") or "").split():
             self._content, self._content_depth = True, 0
         if self._content and tag == "div":
@@ -93,6 +115,12 @@ class Page(HTMLParser):
             self._glue = True             # a break point, not a space
 
     def handle_endtag(self, tag):
+        self._after_data = False
+        if self._rosetta_end:
+            self._glue = self._rosetta_end = False
+        if tag == "span" and self._in_rosetta:
+            self._in_rosetta = False
+            self._glue = self._rosetta_end = True # text right after it joins "Rosetta"
         if tag in self.SKIP and self._skip:
             self._skip -= 1
         if tag == "h1" and self._in_h1:
@@ -115,7 +143,8 @@ class Page(HTMLParser):
                 self.text.append(data)
             if self._head:
                 self._head[1] += data
-        self._glue = False
+        self._glue = self._rosetta_end = False
+        self._after_data = True
 
 
 def parse(path):
@@ -185,11 +214,11 @@ def main():
                 links = []
                 if i > 0:
                     links.append('<a class="pager-prev" href="%s"><span>Previous</span>%s</a>'
-                                 % (order[i - 1], html.escape(pages[order[i - 1]].title)))
+                                 % (order[i - 1], styled(pages[order[i - 1]].title)))
                 links.append('<a class="pager-contents" href="index.html"><span>%s</span>Contents</a>' % name)
                 if i < len(order) - 1:
                     links.append('<a class="pager-next" href="%s"><span>Next</span>%s</a>'
-                                 % (order[i + 1], html.escape(pages[order[i + 1]].title)))
+                                 % (order[i + 1], styled(pages[order[i + 1]].title)))
                 pager = '<nav class="pager" aria-label="Previous and next page">%s</nav>' % "".join(links)
             else:
                 pager = ""

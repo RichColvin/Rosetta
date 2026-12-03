@@ -72,14 +72,14 @@
 </p>
 <p class="vspace">Every axis has a row of controls on the user screens, but only the <a href="AxisSelection.html">axes selected for use</a> can be operated - the others are grayed out.  For example, in the screen shown below, the user has selected to use the X, Z, U, V, W, and C axes, so the A and B rows are grayed out.
 </p>
-<p class="vspace">The table at the bottom of the user screen titled, <span style="color: #00008b;"> Axis Assignments</span>, shows the current axis assignments.  It is updated the next time Rosetta is started after the selected axes are changed.
+<p class="vspace">The table at the bottom of the user screen titled, <span style="color: #00008b;"> Axis Assignments</span>, shows the current axis assignments.  It is updated the next time <span class="rosetta">Rosetta</span> is started after the selected axes are changed.
 </p>
 
 <table border="0" style="width: 100%; "><tr><td valign="top">
 <hr/>
 </td></tr></table>
 <h1 id="At-Startup">At Startup</h1>
-<p>When the Rosetta system is started, the screen shown below will be displayed.  At this point, the LinuxCNC system is still in an "Estop" and "off" state. 
+<p>When the <span class="rosetta">Rosetta</span> system is started, the screen shown below will be displayed.  At this point, the LinuxCNC system is still in an "Estop" and "off" state. 
 </p>
 
 <table style="margin-left: 10px; margin-bottom: 10px; width: 100%; float: right; background-color: #F6F5F4;  border: 1px solid darkgray; "><tr><td valign="top"> <img alt="" src="Images/RoseEngineButler-Startup-Base.png"/> <br class="clearboth"/> <strong><em>System at startup</em></strong> (Base Box)
@@ -104,21 +104,21 @@
 
 <table style="margin-left: 10px; margin-bottom: 10px; width: 100%; float: right; background-color: #F6F5F4;  border: 1px solid darkgray; "><tr><td valign="top"> <img alt="" src="Images/RoseEngineButler-AfterF1F2-WithExpansionBox.png"/> <br class="clearboth"/> <strong><em>System after startup</em></strong> (Base Box with Expansion Box)
 </td></tr></table>
-<p>For the panel on the right side of the screen, all the axes which Rosetta supports are shown.  The axes which are not assigned to a channel using the <a href="AxisSelection.html">Rosetta Settings</a> are grayed out.
+<p>For the panel on the right side of the screen, all the axes which <span class="rosetta">Rosetta</span> supports are shown.  The axes which are not assigned to a channel using the <a href="AxisSelection.html"><span class="rosetta">Rosetta</span> Settings</a> are grayed out.
 </p>
 <p class="vspace">The controls on this panel to the right are outlined below.
 </p>
 <p class="vspace"><a id="PiTemperature"></a>
 </p><h2 id="Raspberry-Pi-Temperature">Raspberry Pi Temperature</h2>
-<p>There is a Raspberry Pi inside the Rosetta system.  This is a small computer inside the Base Box that is used to run Rosetta.
+<p>There is a Raspberry Pi inside the <span class="rosetta">Rosetta</span> system.  This is a small computer inside the Base Box that is used to run <span class="rosetta">Rosetta</span>.
 </p>
-<p class="vspace">At the top right of the panel, beside the Rosetta logo, is the temperature of the Raspberry Pi (for example, <strong>Raspberry Pi 66 °C</strong>).  This displayed text changes colors if the Raspberry Pi’s temperature rises too high.  For example,
-</p><ul><li><span style="color: #c06000;"><strong>Raspberry Pi 76 °C</strong></span> (shown in orange) - the Raspberry Pi is warm (at or above the <strong>Warning</strong> temperature).  Rosetta also shows a notice in the bottom right corner of its window. 
+<p class="vspace">At the top right of the panel, beside the <span class="rosetta">Rosetta</span> logo, is the temperature of the Raspberry Pi (for example, <strong>Raspberry Pi 66 °C</strong>).  This displayed text changes colors if the Raspberry Pi’s temperature rises too high.  For example,
+</p><ul><li><span style="color: #c06000;"><strong>Raspberry Pi 76 °C</strong></span> (shown in orange) - the Raspberry Pi is warm (at or above the <strong>Warning</strong> temperature).  <span class="rosetta">Rosetta</span> also shows a notice in the bottom right corner of its window. 
 <p>The default warning limit is 75 °C.  It is recommended that you not change this.
 </li><li><span style="color: #c01c28;"><strong>Raspberry Pi 83 °C</strong></span> (shown in red) - the Raspberry Pi is too hot (at or above the <strong>Alarm</strong> temperature).  A message box appears and an alarm sounds on the speaker. 
 <p>The default alarm limit is 82 °C.  It is recommended that you not change this.
 </li></ul>
-<p class="vspace">The temperature ranges used for alerting the user, and whether the alarm sounds, are set on the <a href="Other.html#PiTemperature">Other</a> page of Rosetta Settings.  
+<p class="vspace">The temperature ranges used for alerting the user, and whether the alarm sounds, are set on the <a href="Other.html#PiTemperature">Other</a> page of <span class="rosetta">Rosetta</span> Settings.  
 Should any of these conditions occur, see <a href="Troubleshooting.html#PiHot">The Pi is warm or too hot</a>.
 </p>
 <p class="vspace">There is also an indicator if the Raspberry Pi’s supply voltage is not where either should be.  
@@ -143,7 +143,7 @@ Should any of these conditions occur, see <a href="Troubleshooting.html#PiHot">T
 </li><li><strong>Cancel</strong>.  If this is selected, the ENAble buttons stay off, and nothing moves.
 </li></ul></td></tr><tr><td valign="top"> <strong>Enable it automatically</strong>
 </td><td valign="top">
-<p>The ENA buttons are turned on with no box, and Rosetta carries on. For a Gcode program, a short note in the bottom right corner of the LinuxCNC window says which axes were enabled.
+<p>The ENA buttons are turned on with no box, and <span class="rosetta">Rosetta</span> carries on. For a Gcode program, a short note in the bottom right corner of the LinuxCNC window says which axes were enabled.
 </p></td></tr></table>
 <p class="vspace"><strong>Axis Not Enabled</strong> is set on <a href="Other.html">Settings - Other</a>.
 </p>
@@ -187,7 +187,7 @@ Should any of these conditions occur, see <a href="Troubleshooting.html#PiHot">T
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
      The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
   <div class="footer-links">
-    <div><a href="Overview.html">About the Rosetta System</a><br>
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
       <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
     <div class="footer-contact">Questions or comments?<br>
       <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>

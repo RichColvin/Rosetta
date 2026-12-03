@@ -29,15 +29,15 @@
   <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Limit-Switches">Limit Switches</a></li><li class="toc-l1"><a href="#Assign-a-Limit-Switch-to-an-Axis">Assign a Limit Switch to an Axis</a></li><li class="toc-l1"><a href="#Limit-Switch-Types">Limit Switch Types</a></li><li class="toc-l1"><a href="#Switch-Configuration">Switch Configuration</a></li><li class="toc-l1"><a href="#Pause-Button">Pause Button</a></li><li class="toc-l0"><a href="#E-Stop-Button">E-Stop Button</a></li><li class="toc-l0"><a href="#Signal-Tower">Signal Tower</a></li><li class="toc-l0"><a href="#Sounds_">Sounds</a></li><li class="toc-l0"><a href="#Phone-Alerts">Phone Alerts</a></li><li class="toc-l1"><a href="#Setting-Up-Phone-Alerts">Setting Up Phone Alerts</a></li><li class="toc-l1"><a href="#What-Is-Sent">What Is Sent</a></li></ul></nav>
   <div class="content">
 
-<p class="note"><strong>Key Note:</strong> The configuration program cannot be run when the Rosetta program is running.  It is designed so that you configure the way Rosetta works, then run the system.
+<p class="note"><strong>Key Note:</strong> The configuration program cannot be run when the <span class="rosetta">Rosetta</span> program is running.  It is designed so that you configure the way <span class="rosetta">Rosetta</span> works, then run the system.
 </p>
 <div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/REBSettings-InputsOutputsSounds-Expansion.png" width="300px"/><br/><span class="caption"><strong><em>Inputs, Outputs, and Sounds</em></strong></span></span></div>
 <p><a id="LimitSwitches"></a>
 </p><h1 id="Limit-Switches">Limit Switches</h1>
-<p>When a limit switch is tripped, LinuxCNC stops all motion and turns the machine&rsquo;s power off &ndash; the same as pressing <a href="PowerOn.html"><strong>Power On (F2)</strong></a> to turn it off.  This &ldquo;power off&rdquo; is only inside LinuxCNC: the Raspberry Pi and Rosetta keep running, and nothing needs restarting.  Clear the error, press <strong>F2</strong> to turn the machine back on, then jog the axis off the switch (for a switch set to <strong>Both ends</strong>, see <a href="#Switch-Configuration">Switch Configuration</a> below).
+<p>When a limit switch is tripped, LinuxCNC stops all motion and turns the machine&rsquo;s power off &ndash; the same as pressing <a href="PowerOn.html"><strong>Power On (F2)</strong></a> to turn it off.  This &ldquo;power off&rdquo; is only inside LinuxCNC: the Raspberry Pi and <span class="rosetta">Rosetta</span> keep running, and nothing needs restarting.  Clear the error, press <strong>F2</strong> to turn the machine back on, then jog the axis off the switch (for a switch set to <strong>Both ends</strong>, see <a href="#Switch-Configuration">Switch Configuration</a> below).
 </p>
 <h2 id="Assign-a-Limit-Switch-to-an-Axis">Assign a Limit Switch to an Axis</h2>
-<p>To use a limit switch, you need to assign it to an axis.  Rosetta is configured to accommodate 6 limit switches: 
+<p>To use a limit switch, you need to assign it to an axis.  <span class="rosetta">Rosetta</span> is configured to accommodate 6 limit switches: 
 </p><ul><li>Limit Jacks 1 - 3 are on the Base Box, and 
 </li><li>Limit Jacks 4 - 6 are on the optional Expansion Box.  These can only be used when the Expansion Box is ticked as <strong>Connected</strong> on the <a href="AxisSelection.html#ExpansionBox">Axis Selection</a> tab.  Otherwise they are greyed out; they keep their setting, ready for when the Expansion Box is connected.
 </li></ul><p class="vspace">Each Limit Jack only lists the axes which are assigned to a channel.
@@ -61,7 +61,7 @@
 </p></td></tr></table>
 <p><strong>Note:</strong> This setting applies to all limit switches configured for the system.  You cannot have one limit switch be configured as NC and another as NO.
 </p>
-<p class="vspace">Whenever a limit switch reads open - at startup, or while running - Rosetta shows a message naming the axis and the limit jack, for example <em>X max limit switch (limit jack 2) is open</em>.  With NC switches this also happens when no switch is plugged into a jack that is assigned, or its wire is broken.  It is the same thing that turns the signal tower red and sounds the siren.
+<p class="vspace">Whenever a limit switch reads open - at startup, or while running - <span class="rosetta">Rosetta</span> shows a message naming the axis and the limit jack, for example <em>X max limit switch (limit jack 2) is open</em>.  With NC switches this also happens when no switch is plugged into a jack that is assigned, or its wire is broken.  It is the same thing that turns the signal tower red and sounds the siren.
 </p><ul><li><span style="color: red;">Do not assign a limit jack that has no switch plugged into it.</span>  Set it to <strong>Not used</strong> instead, or the machine will always think that axis is on its limit.
 </li></ul>
 <h2 id="Switch-Configuration">Switch Configuration</h2>
@@ -142,7 +142,7 @@
 <p class="vspace"><strong><ins>Key Note</ins>:</strong>  As this is a normally closed circuit, once the use of an E-Stop button is enabled, the system cannot be taken out of Emergency Stop until 
 </p><ol><li>a button is attached to the system and 
 </li><li>it is in a disengaged state.
-</li></ol><p class="vspace">While the E-Stop button reads pressed - including when it is ticked as connected but not plugged in, or its wire is broken - Rosetta shows the message <em>E-stop button is pressed or not connected</em>.
+</li></ol><p class="vspace">While the E-Stop button reads pressed - including when it is ticked as connected but not plugged in, or its wire is broken - <span class="rosetta">Rosetta</span> shows the message <em>E-stop button is pressed or not connected</em>.
 </p><ul><li><span style="color: red;">Do not tick the E-Stop button as connected unless one is plugged into the Base Box.</span>  If it is ticked with none plugged in, the machine stays in E-stop and F1 will not turn it on.
 </li></ul><p class="vspace"><strong><ins>Note</ins>:</strong>
 </p><ol><li>Cabling for the <a href="E-StopCabling.html">E-Stop button</a>
@@ -152,7 +152,7 @@
 <p><a id="SignalTower"></a>
 </p><h1 id="Signal-Tower">Signal Tower</h1>
 <div class="img imgonly"><span class="rfloat"> <img alt="" src="Images/SignalTower.png" width="100px"/></span></div>
-<p>The signal tower plugs into the Base Box.  It is setup in Rosetta to have 3 outputs:
+<p>The signal tower plugs into the Base Box.  It is setup in <span class="rosetta">Rosetta</span> to have 3 outputs:
 </p>
 
 <table border="0"><tr><td style="text-align: center;" valign="top"> <img alt="" src="Images/SignalTower-RedLight.png" width="40px"/>
@@ -196,17 +196,17 @@
 <hr/>
 <p><a id="PhoneAlerts"></a>
 </p><h1 id="Phone-Alerts">Phone Alerts</h1>
-<p>Rosetta can send a message to your phone when something happens at the machine, so you can leave it while it works.  The messages come through <strong>ntfy</strong>, a free app for the iPhone (App Store) and Android phones (Google Play).
+<p><span class="rosetta">Rosetta</span> can send a message to your phone when something happens at the machine, so you can leave it while it works.  The messages come through <strong>ntfy</strong>, a free app for the iPhone (App Store) and Android phones (Google Play).
 </p>
 <h2 id="Setting-Up-Phone-Alerts">Setting Up Phone Alerts</h2>
 <ol><li>Install the <strong>ntfy</strong> app on your phone.
-</li><li>In Rosetta Settings, on the <strong>Inputs, Outputs, and Sounds</strong> tab, check <strong>Send alerts to my phone</strong>.  The <strong>ntfy topic</strong> box is filled in with <em>Rosetta-</em> and your machine's serial number, for example <em>Rosetta-Rosetta003</em>.
-</li><li>In the ntfy app, tap <strong>+</strong>, type in the topic <strong>exactly as Rosetta Settings shows it</strong> (capital letters matter), and tap <strong>Subscribe</strong>.
-</li><li>In Rosetta Settings, press <strong>Send Test Message</strong>.  It shows <strong>Sent - check your phone</strong>, and the test message arrives on your phone within a few seconds.
+</li><li>In <span class="rosetta">Rosetta</span> Settings, on the <strong>Inputs, Outputs, and Sounds</strong> tab, check <strong>Send alerts to my phone</strong>.  The <strong>ntfy topic</strong> box is filled in with <em>Rosetta-</em> and your machine's serial number, for example <em>Rosetta-Rosetta003</em>.
+</li><li>In the ntfy app, tap <strong>+</strong>, type in the topic <strong>exactly as <span class="rosetta">Rosetta</span> Settings shows it</strong> (capital letters matter), and tap <strong>Subscribe</strong>.
+</li><li>In <span class="rosetta">Rosetta</span> Settings, press <strong>Send Test Message</strong>.  It shows <strong>Sent - check your phone</strong>, and the test message arrives on your phone within a few seconds.
 </li><li>Under <strong>Send When</strong>, tick the events you want to be told about.
-</li><li>Start Rosetta.  Phone alerts take effect the next time Rosetta starts.
+</li><li>Start <span class="rosetta">Rosetta</span>.  Phone alerts take effect the next time <span class="rosetta">Rosetta</span> starts.
 </li></ol><h2 id="What-Is-Sent">What Is Sent</h2>
-<p>Each message's title is <em>Rosetta, S/N</em> and your machine's serial number, so you can tell which machine sent it.
+<p>Each message's title is <em><span class="rosetta">Rosetta</span>, S/N</em> and your machine's serial number, so you can tell which machine sent it.
 </p>
 
 <table border="1" style="margin-top: 0px; margin-bottom: 0px; margin-left: 20px;"><tr><td style="width: 150px; padding-left: 6px; padding-right: 6px;" valign="top"> <strong>Finished</strong>
@@ -227,11 +227,11 @@
 </p></td></tr></table>
 <p class="vspace"><span style="color: red;"><strong>Do not rely on phone alerts to keep the machine safe.</strong></span>  They are a convenience.  If the Raspberry Pi can't reach the internet, or your phone has no signal, the message is lost and is not sent again.  Never leave a running machine where you couldn't get back to it quickly.
 </p>
-<p class="vspace"><span style="color: red;"><strong>Do not give your topic to anyone you don't want reading your alerts.</strong></span>  Anyone who knows the topic can subscribe to it in the ntfy app and see your messages.  To make it harder to guess, add a word of your own to the end of the topic in Rosetta Settings, for example <em>Rosetta-Rosetta003-bluebird</em>, <strong>then subscribe to that same topic in the ntfy app</strong>.
+<p class="vspace"><span style="color: red;"><strong>Do not give your topic to anyone you don't want reading your alerts.</strong></span>  Anyone who knows the topic can subscribe to it in the ntfy app and see your messages.  To make it harder to guess, add a word of your own to the end of the topic in <span class="rosetta">Rosetta</span> Settings, for example <em>Rosetta-Rosetta003-bluebird</em>, <strong>then subscribe to that same topic in the ntfy app</strong>.
 </p>
 <p class="vspace"><strong><ins>Notes</ins>:</strong>
 </p><ol><li>Phone alerts are sent whatever the <a href="#Sounds">Sounds</a> are set to.  For example, with the Fault Siren set to <strong>Off</strong>, the Fault siren alert is still sent.
-</li><li>If you have more than one Rosetta, subscribe to each machine's topic in the ntfy app.
+</li><li>If you have more than one <span class="rosetta">Rosetta</span>, subscribe to each machine's topic in the ntfy app.
 </li><li>The Raspberry Pi needs the internet for phone alerts - see <a href="WiFi.html">Setting up Wi-Fi</a>.
 </li><li>If an alert doesn't arrive, see <a href="Troubleshooting.html#phonealerts">Phone alerts don't arrive</a>.
 </li></ol>
@@ -242,7 +242,7 @@
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
      The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
   <div class="footer-links">
-    <div><a href="Overview.html">About the Rosetta System</a><br>
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
       <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
     <div class="footer-contact">Questions or comments?<br>
       <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>

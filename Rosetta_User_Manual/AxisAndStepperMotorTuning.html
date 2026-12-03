@@ -29,7 +29,7 @@
   <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Basic-Settings">Basic Settings</a></li><li class="toc-l1"><a href="#Scale-Calculator">Scale Calculator</a></li><li class="toc-l1"><a href="#Scale_">Scale Used</a></li><li class="toc-l2"><a href="#Microsteps-and-Max-Speed">Microsteps and Max Speed</a></li><li class="toc-l1"><a href="#Max-Speed">Max Speed</a></li><li class="toc-l1"><a href="#Max-Acceleration">Max Acceleration</a></li><li class="toc-l1"><a href="#Backlash_">Backlash</a></li><li class="toc-l1"><a href="#The-warnings-line">The warnings line</a></li><li class="toc-l0"><a href="#Advanced-Settings">Advanced Settings</a></li><li class="toc-l1"><a href="#Linear-and-Rotary-Angular-axes">Linear and Rotary/Angular axes</a></li><li class="toc-l1"><a href="#Spindles">Spindles</a></li><li class="toc-l1"><a href="#Restore-Defaults">Restore Defaults</a></li></ul></nav>
   <div class="content">
 
-<p class="note"><strong>Key Note:</strong> The configuration program cannot be run when the Rosetta program is running.  It is designed so that you configure the way Rosetta works, then run the system.
+<p class="note"><strong>Key Note:</strong> The configuration program cannot be run when the <span class="rosetta">Rosetta</span> program is running.  It is designed so that you configure the way <span class="rosetta">Rosetta</span> works, then run the system.
 </p>
 <hr/>
 <h1 id="Basic-Settings">Basic Settings</h1>
@@ -66,20 +66,20 @@
 </p>
 <p class="vspace"><a id="Scale"></a>
 </p><h2 id="Scale_">Scale Used</h2>
-<p>This is the number of pulses Rosetta sends to the stepper drive to move the axis one unit:  one inch (or mm) for a linear axis, one degree for a rotary/angular axis, and one revolution for a spindle.  For example, in the screen to the right, 57,600 pulses are needed for the Sp0 spindle to turn 360°.
+<p>This is the number of pulses <span class="rosetta">Rosetta</span> sends to the stepper drive to move the axis one unit:  one inch (or mm) for a linear axis, one degree for a rotary/angular axis, and one revolution for a spindle.  For example, in the screen to the right, 57,600 pulses are needed for the Sp0 spindle to turn 360°.
 </p>
 
 <table border="0" style="width: calc(100% - 60px); margin-left: 40px;"><tr><td  style="padding-left: 10px; padding-right: 10px;" valign="top"> <strong>Scale</strong> = microsteps per motor turn (set by the switches on the stepper drive) × motor turns per unit (from the gearing and the leadscrew)
 </td></tr></table>
-<p class="vspace">Rosetta's stepper drives are normally set to 6,400 microsteps per motor turn.  To work out the Scale for each axis and check it by measuring, see <a href="ScaleSettingsForADevice.html">Scale Settings for a Device</a>.
+<p class="vspace"><span class="rosetta">Rosetta</span>'s stepper drives are normally set to 6,400 microsteps per motor turn.  To work out the Scale for each axis and check it by measuring, see <a href="ScaleSettingsForADevice.html">Scale Settings for a Device</a>.
 </p>
 <ul><li>If the axis moves the wrong way, change the sign of Scale Used (+ to -, or - to +).
 </li></ul><p class="vspace"><a id="Microsteps"></a>
 </p><h3 id="Microsteps-and-Max-Speed">Microsteps and Max Speed</h3>
-<p>Rosetta can send at most 200,000 pulses a second to each stepper drive (the pulse timing the drives need).  So the bigger the Scale, the slower the axis's fastest speed:
+<p><span class="rosetta">Rosetta</span> can send at most 200,000 pulses a second to each stepper drive (the pulse timing the drives need).  So the bigger the Scale, the slower the axis's fastest speed:
 </p>
 
-<table border="0" style="width: calc(100% - 60px); margin-left: 40px; margin-bottom: 10px;"><tr><td style="padding-left: 10px; padding-right: 10px;" valign="top"><strong>Rosetta&rsquo;s fastest speed = 200,000 ÷ Scale</strong>
+<table border="0" style="width: calc(100% - 60px); margin-left: 40px; margin-bottom: 10px;"><tr><td style="padding-left: 10px; padding-right: 10px;" valign="top"><strong><span class="rosetta">Rosetta</span>&rsquo;s fastest speed = 200,000 ÷ Scale</strong>
 </td></tr></table>
 
 <h4>Example 1:  6,400 Microsteps per Revolution</h4>
@@ -148,7 +148,7 @@
 </p>
 <p class="vspace"><a id="Backlash"></a>
 </p><h2 id="Backlash_">Backlash</h2>
-<p>Backlash is the slack in an axis's drive - play in the leadscrew, nut, gears or belt - which is taken up each time the axis changes direction, before the axis really moves.  Rosetta makes up for it:  each time the axis reverses, it first moves the motor this much further.
+<p>Backlash is the slack in an axis's drive - play in the leadscrew, nut, gears or belt - which is taken up each time the axis changes direction, before the axis really moves.  <span class="rosetta">Rosetta</span> makes up for it:  each time the axis reverses, it first moves the motor this much further.
 </p>
 <p class="vspace">Enter the axis's lost motion, measured with a dial indicator (see <a href="RosetteDesigner.html#Backlash">Set the Backlash First</a> for how).  0 turns it off.  A little less than the measured value is better than too much.</p>
 
@@ -212,7 +212,7 @@
 </td></tr></table>
 <h2 id="Restore-Defaults">Defaults Button</h2>
 <p>Each axis and each spindle has a <strong>Defaults</strong> button at the bottom of its column.  This button is used to set that axis's advanced settings to their normal values based on the axis's own Max Speed and Max Acceleration.  In particular, it sets Stepgen Max Vel, Stepgen Max Accel and PID Max Output. </p>
-<p>The PID gains go back to Rosetta's starting values.
+<p>The PID gains go back to <span class="rosetta">Rosetta</span>'s starting values.
 </p>
 <p class="vspace">The Defaults button does not change the values shown above the Advanced settings twistie:  That includes <strong>Scale Used</strong>, <strong>Max Speed</strong>, <strong>Max Acceleration</strong>, <strong>Backlash</strong>, and the scale calculator values.
 </p>
@@ -233,7 +233,7 @@
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
      The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
   <div class="footer-links">
-    <div><a href="Overview.html">About the Rosetta System</a><br>
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
       <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
     <div class="footer-contact">Questions or comments?<br>
       <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>

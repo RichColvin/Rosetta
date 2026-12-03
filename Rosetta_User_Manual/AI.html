@@ -29,11 +29,11 @@
   <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#What-Claude-can-do-for-you">What Claude can do for you</a></li><li class="toc-l1"><a href="#Write-G-code">Write G-code</a></li><li class="toc-l1"><a href="#Make-G-code-run-faster">Make G-code run faster</a></li><li class="toc-l1"><a href="#Explain-and-check-G-code">Explain and check G-code</a></li><li class="toc-l1"><a href="#Troubleshoot-errors-and-tune-the-machine">Troubleshoot errors and tune the machine</a></li><li class="toc-l1"><a href="#Learn">Learn</a></li><li class="toc-l0"><a href="#Two-ways-to-use-Claude">Two ways to use Claude</a></li><li class="toc-l0"><a href="#Using-Claude-Code-on-the-Raspberry-Pi">Using Claude Code on the Raspberry Pi</a></li><li class="toc-l1"><a href="#Things-to-try">Things to try</a></li><li class="toc-l0"><a href="#Using-Claude-safely">Using Claude safely</a></li></ul></nav>
   <div class="content">
 
-<p>Anthropic’s <a class="online" href="https://claude.com/product/claude-code" rel="noopener" target="_blank" title="Opens on the Internet">Claude Code</a> is installed on the Raspberry Pi in your Rosetta. 
+<p>Anthropic’s <a class="online" href="https://claude.com/product/claude-code" rel="noopener" target="_blank" title="Opens on the Internet">Claude Code</a> is installed on the Raspberry Pi in your <span class="rosetta">Rosetta</span>. 
 </p>
 <p class="vspace">Claude is an AI assistant: you describe what you want in plain English, and it helps you get there - writing and checking G-code, explaining what a program does, and working out what went wrong when the machine stops with an error.
 </p>
-<p class="vspace">To use Claude you need your own Claude account with a <strong>Claude Pro</strong> (or higher) subscription from <a class="online" href="https://claude.com/pricing" rel="noopener" target="_blank" title="Opens on the Internet">claude.com</a>. The subscription covers both Claude on the web and Claude Code on the Raspberry Pi; a license for Claude is not included with Rosetta.
+<p class="vspace">To use Claude you need your own Claude account with a <strong>Claude Pro</strong> (or higher) subscription from <a class="online" href="https://claude.com/pricing" rel="noopener" target="_blank" title="Opens on the Internet">claude.com</a>. The subscription covers both Claude on the web and Claude Code on the Raspberry Pi; a license for Claude is not included with <span class="rosetta">Rosetta</span>.
 </p>
 <hr/>
 <h1 id="What-Claude-can-do-for-you">What Claude can do for you</h1>
@@ -63,11 +63,11 @@
 </td><td bgcolor="e6e6e6" valign="top"> <strong>Claude on the web</strong>
 </td><td bgcolor="e6e6e6" valign="top"> <strong>Claude Code on the Raspberry Pi</strong>
 </td></tr><tr><td valign="top"> <strong>Where</strong>
-</td><td valign="top"> In a web browser at <a class="online" href="https://claude.ai" rel="noopener" target="_blank" title="Opens on the Internet">claude.ai</a>, on the Raspberry Pi which is inside the Rosetta box, or on any computer, tablet, or phone.
-</td><td valign="top"> In a Terminal Emulator window on Rosetta’s Raspberry Pi.
+</td><td valign="top"> In a web browser at <a class="online" href="https://claude.ai" rel="noopener" target="_blank" title="Opens on the Internet">claude.ai</a>, on the Raspberry Pi which is inside the <span class="rosetta">Rosetta</span> box, or on any computer, tablet, or phone.
+</td><td valign="top"> In a Terminal Emulator window on <span class="rosetta">Rosetta</span>’s Raspberry Pi.
 </td></tr><tr><td valign="top"> <strong>What it can see</strong>
 </td><td valign="top"> Only what you paste in or attach (a G-code file, a screenshot, an error message).
-</td><td valign="top"> The files on the Raspberry Pi - your G-code, Rosetta’s own files and its manual notes - so it already knows how your machine is set up.
+</td><td valign="top"> The files on the Raspberry Pi - your G-code, <span class="rosetta">Rosetta</span>’s own files and its manual notes - so it already knows how your machine is set up.
 </td></tr><tr><td valign="top"> <strong>What it can do</strong>
 </td><td valign="top"> Answer questions and write or rewrite text and G-code for you to copy back.
 </td><td valign="top"> Everything the web version can, plus read and save files and run commands on the Raspberry Pi - always asking you first.
@@ -80,11 +80,11 @@
 <hr/>
 <h1 id="Using-Claude-Code-on-the-Raspberry-Pi">Using Claude Code on the Raspberry Pi</h1>
 <ol><li>Open a Terminal Emulator.
-</li><li>Move to Rosetta's folder - or to its gcode folder if you are working on programs:
+</li><li>Move to <span class="rosetta">Rosetta</span>'s folder - or to its gcode folder if you are working on programs:
 </li></ol>
 <table border="0" style="width: calc(100% - 60px); margin-left: 40px;"><tr><td bgcolor="fff2cc" style="font-family: Courier; font-size: 16px; padding-left: 10px; padding-right: 10px;" valign="top"> cd ~/<wbr>linuxcnc/<wbr>configs/<wbr>Rosetta/<wbr>gcode
 </td></tr></table>
-<div class="indent">Starting Claude here matters: in this folder Claude reads Rosetta’s own notes, so it knows how the machine works.
+<div class="indent">Starting Claude here matters: in this folder Claude reads <span class="rosetta">Rosetta</span>’s own notes, so it knows how the machine works.
 </div><ol><li value="3"> Start Claude by entering on the command line:
 </li></ol>
 <table border="0" style="width: calc(100% - 60px); margin-left: 40px;"><tr><td bgcolor="fff2cc" style="font-family: Courier; font-size: 16px; padding-left: 10px; padding-right: 10px;" valign="top"> claude
@@ -107,8 +107,8 @@
 <h1 id="Using-Claude-safely">Using Claude safely</h1>
 <ul><li><strong>Check every new or changed program before cutting.</strong> Look at it in the preview, then run it with the cutter clear of the work (an "air cut"). Claude is very good, but it can make mistakes, and it can't see your machine.
 </li><li><strong>Don't change the machine while it is running a job.</strong> Ask Claude to look at files and logs freely, but only let it change settings or files when the machine is stopped.
-</li><li><strong>Use the Rosetta Settings program for settings</strong> - not Claude editing the settings file (RosettaSet_v1.ini) by hand.
-</li><li><strong>Keep your own work in the gcode folder.</strong> Changes Claude makes to Rosetta’s own program files can be set aside by the next <a href="UpdateRosetta.html">update</a>. Your G-code, your tool table and your HAL additions (Rosetta_Custom/Rosetta_Custom.hal) are kept.
+</li><li><strong>Use the <span class="rosetta">Rosetta</span> Settings program for settings</strong> - not Claude editing the settings file (RosettaSet_v1.ini) by hand.
+</li><li><strong>Keep your own work in the gcode folder.</strong> Changes Claude makes to <span class="rosetta">Rosetta</span>’s own program files can be set aside by the next <a href="UpdateRosetta.html">update</a>. Your G-code, your tool table and your HAL additions (Rosetta_Custom/Rosetta_Custom.hal) are kept.
 </li><li><strong>Don't share passwords or private information</strong> with Claude.
 </li></ul>
 
@@ -119,13 +119,13 @@
 
 
   </div>
-<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="ReleaseNotes.html"><span>Previous</span>What&#x27;s New in Rosetta</a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="3DPrintableFiles.html"><span>Next</span>3D Printable Parts</a></nav><!--/pager-->
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="ReleaseNotes.html"><span>Previous</span>What&#x27;s New in <span class="rosetta">Rosetta</span></a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="3DPrintableFiles.html"><span>Next</span>3D Printable Parts</a></nav><!--/pager-->
 </main>
 <footer class="site-footer">
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
      The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
   <div class="footer-links">
-    <div><a href="Overview.html">About the Rosetta System</a><br>
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
       <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
     <div class="footer-contact">Questions or comments?<br>
       <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>

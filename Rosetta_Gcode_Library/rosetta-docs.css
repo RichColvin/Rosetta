@@ -2,6 +2,26 @@
    Plain CSS, no external files: the pages work from the Pi's disk
    (file://) as well as on rosetta.colvintools.com. */
 
+/* The word "Rosetta" (the system's name) in Libre Baskerville, the font of
+   its logo (03 December 2026): <span class="rosetta">Rosetta</span>.
+   The font files are in each manual's own fonts/ folder (Firefox won't
+   load a font from a parent folder when a page is opened from disk).
+   .95em makes its capitals and small letters the same height as the
+   text round it (Libre Baskerville is a large font for its size).
+   Wrap "Rosetta" this way on every new page too - not in <title>, code,
+   file names, paths or addresses (Rosetta.ini, ~/.config/Rosetta/). */
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("fonts/LibreBaskerville.ttf") format("truetype");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("fonts/LibreBaskerville-Italic.ttf") format("truetype");
+  font-weight: 400 700; font-style: italic; font-display: swap;
+}
+.rosetta { font-family: "Libre Baskerville", Baskerville, Georgia, serif; font-size: .95em; line-height: 1; }
+
 :root {
   --navy: #191970;
   --ink: #1d2330;
@@ -53,7 +73,7 @@ a:hover { color: var(--navy); }
 /* the software version, as the programs show it under "Rosetta" */
 .brand-version { margin-top: 3px; font-size: 12.5px; font-style: italic; color: rgba(255,255,255,.72); }
 .brand-version:empty { display: none; }
-.brand-name { font: 600 28px/1 Garamond, "EB Garamond", Georgia, serif; letter-spacing: .5px; }
+.brand-name { font: 600 24px/1 "Libre Baskerville", Baskerville, Georgia, serif; letter-spacing: .5px; }
 .brand-section { font-size: 18px; opacity: .85; margin-left: 6px; }
 .site-nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .site-nav a {
@@ -185,12 +205,12 @@ math { font-size: 1.1em; }
   background: var(--panel); text-decoration: none; color: var(--navy); font-weight: 600;
 }
 .pager a:hover { border-color: var(--navy); }
-.pager a span { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.pager a span:not(.rosetta) { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
 .pager-prev { grid-column: 1; }
-.pager-prev span::before { content: "\2190  "; }
+.pager-prev span:not(.rosetta)::before { content: "\2190  "; }
 .pager-contents { grid-column: 2; text-align: center; }
 .pager-next { grid-column: 3; text-align: right; }
-.pager-next span::after { content: "  \2192"; }
+.pager-next span:not(.rosetta)::after { content: "  \2192"; }
 
 /* ---------- Note boxes ---------- */
 .note {

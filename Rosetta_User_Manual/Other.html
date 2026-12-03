@@ -26,10 +26,10 @@
 <main class="page">
   <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Other Configuration Settings</span></p>
   <h1>Other Configuration Settings</h1>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Other-Tuning-Jog-Speeds">Other Tuning (Jog Speeds)</a></li><li class="toc-l0"><a href="#General">General</a></li><li class="toc-l1"><a href="#Device-Names">Device Names</a></li><li class="toc-l1"><a href="#Startup-File-Check">Startup File Check</a></li><li class="toc-l1"><a href="#Axis-Not-Enabled">Axis Not Enabled</a></li><li class="toc-l1"><a href="#Raspberry-Pi-Temperature">Raspberry Pi Temperature</a></li><li class="toc-l1"><a href="#Start-Rosetta">Start Rosetta</a></li><li class="toc-l1"><a href="#Measurement-System">Measurement System</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Other-Tuning-Jog-Speeds">Other Tuning (Jog Speeds)</a></li><li class="toc-l0"><a href="#General">General</a></li><li class="toc-l1"><a href="#Device-Names">Device Names</a></li><li class="toc-l1"><a href="#Startup-File-Check">Startup File Check</a></li><li class="toc-l1"><a href="#Axis-Not-Enabled">Axis Not Enabled</a></li><li class="toc-l1"><a href="#Raspberry-Pi-Temperature">Raspberry Pi Temperature</a></li><li class="toc-l1"><a href="#Start-Rosetta">Start <span class="rosetta">Rosetta</span></a></li><li class="toc-l1"><a href="#Measurement-System">Measurement System</a></li></ul></nav>
   <div class="content">
 
-<p class="note"><strong>Key Note:</strong> The configuration program cannot be run when the Rosetta program is running.  It is designed so that you configure the way Rosetta works, then run the system.
+<p class="note"><strong>Key Note:</strong> The configuration program cannot be run when the <span class="rosetta">Rosetta</span> program is running.  It is designed so that you configure the way <span class="rosetta">Rosetta</span> works, then run the system.
 </p>
 <div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/REBSettings-Other.png" width="300px"/><br/><span class="caption"><strong><em>Other Settings</em></strong></span></span></div>
 <h1 id="Other-Tuning-Jog-Speeds">Other Tuning (Jog Speeds)</h1>
@@ -40,14 +40,14 @@
 </li><li>Rotary (Angular) axis:  Jog speed for the A, B, &amp; C axes.
 </li></ul><p class="vspace">These are used when moving under Manual Control [F3].
 </p>
-<p class="vspace">Linear jog speeds are in inches (or mm) per second, and rotary jog speeds are in degrees per second.  The jog speed slider in Rosetta shows the same speeds per minute - for example, a Default of 5.8333 deg/sec shows there as 350 deg/min.
+<p class="vspace">Linear jog speeds are in inches (or mm) per second, and rotary jog speeds are in degrees per second.  The jog speed slider in <span class="rosetta">Rosetta</span> shows the same speeds per minute - for example, a Default of 5.8333 deg/sec shows there as 350 deg/min.
 </p>
 <p class="vspace">For each, the values must be in order: 
 </p>
 <div class="indent"><strong>Minimum</strong> ≤ <strong>Default</strong> ≤ <strong>Maximum</strong>
 </div><p class="vspace">A change that would break that order is not accepted - the field goes back to its saved value and a message explains why.  To move a value further, change the others first (for example, raise the Maximum before raising the Default above it).
 </p>
-<p class="vspace">These changes are saved as soon as you make them, and take effect the next time Rosetta starts.
+<p class="vspace">These changes are saved as soon as you make them, and take effect the next time <span class="rosetta">Rosetta</span> starts.
 </p><hr/>
 <h1 id="General">General</h1>
 <p>There are some general values which get set here.
@@ -63,7 +63,7 @@
 </td><td valign="top">
 </td></tr></table>
 <h2 id="Startup-File-Check">Startup File Check</h2>
-<p>When Rosetta is started, it checks to determine if you are using a <a href="RunningGcodePrograms.html#Naming-Your-Gcode-Programs">reserved file name</a> for a gcode program’s name.
+<p>When <span class="rosetta">Rosetta</span> is started, it checks to determine if you are using a <a href="RunningGcodePrograms.html#Naming-Your-Gcode-Programs">reserved file name</a> for a gcode program’s name.
 </p>
 <p class="vspace">This selection determines what happens if a reserved file name is found. 
 </p>
@@ -90,10 +90,10 @@
 <ul><li><strong>Ask</strong> (the default) - a pop-up box names the axes which are not enabled, and offers two buttons:
 <ul><li><strong>Enable ... and Run</strong> (on the main screen, <strong>Enable ... and Move</strong>) - turns those ENA buttons on, the same as clicking them, then carries on.  This is the default button, so pressing Enter chooses it.
 </li><li><strong>Cancel</strong> - leaves them off, and nothing moves.
-</li></ul></li><li><strong>Enable it automatically</strong> - the ENA buttons are turned on with no box, and Rosetta carries on.  For a Gcode program, a short note in the bottom right corner of the LinuxCNC window says which axes were enabled.
+</li></ul></li><li><strong>Enable it automatically</strong> - the ENA buttons are turned on with no box, and <span class="rosetta">Rosetta</span> carries on.  For a Gcode program, a short note in the bottom right corner of the LinuxCNC window says which axes were enabled.
 </li></ul><div class="note"><p><strong>Notes:</strong></p>
 <ol><li>If the system is set to automatically enable an axis when needed, that axis cannot be enabled if it is not configured for use.  See also, <a href="AxisSelection.html">Axis Selection</a>.
-</li><li>This choice is saved as soon as you make it, and takes effect the next time Rosetta starts.
+</li><li>This choice is saved as soon as you make it, and takes effect the next time <span class="rosetta">Rosetta</span> starts.
 </li></ol></div>
 <table style="width: 100%; margin-top: 0px; margin-bottom: 0px;"><tr><td style="width: 40%;" valign="top">
 <hr/>
@@ -101,9 +101,9 @@
 </td></tr></table>
 <p><a id="PiTemperature"></a>
 </p><h2 id="Raspberry-Pi-Temperature">Raspberry Pi Temperature</h2>
-<p>The Raspberry Pi is the small computer inside the Base Box that runs Rosetta and LinuxCNC.  Like any computer it gets warm while it works, and it has a fan to keep it cool.
+<p>The Raspberry Pi is the small computer inside the Base Box that runs <span class="rosetta">Rosetta</span> and LinuxCNC.  Like any computer it gets warm while it works, and it has a fan to keep it cool.
 </p>
-<p class="vspace">Its temperature is shown at the top of the main screen, beside the Rosetta logo (see <a href="RosettaMainScreen.html#PiTemperature">Raspberry Pi Temperature</a>).  A Raspberry Pi that gets too hot slows itself down (near 85 °C), and that can cause a <a href="Troubleshooting.html#ferror">Joint following error</a> or a lost-contact E-stop part way through a program.  Rosetta warns you before it gets that hot:
+<p class="vspace">Its temperature is shown at the top of the main screen, beside the <span class="rosetta">Rosetta</span> logo (see <a href="RosettaMainScreen.html#PiTemperature">Raspberry Pi Temperature</a>).  A Raspberry Pi that gets too hot slows itself down (near 85 °C), and that can cause a <a href="Troubleshooting.html#ferror">Joint following error</a> or a lost-contact E-stop part way through a program.  <span class="rosetta">Rosetta</span> warns you before it gets that hot:
 </p>
 <ul><li><strong>Warning at</strong> (default 75 °C) - the temperature turns orange, and LinuxCNC shows a notice in the bottom right corner of its window.
 </li><li><strong>Alarm at</strong> (default 82 °C) - the temperature turns red, a message box appears, and, if <strong>Sound the alarm on the speaker</strong> is ticked, an alarm sounds on the Pi's speaker.
@@ -111,7 +111,7 @@
 </p>
 <div class="note"><p><strong>Notes:</strong></p>
 <ol><li>The Warning temperature must be below the Alarm temperature.  If it isn't, <strong>Warning must be below Alarm - not saved.</strong> is shown, and nothing is saved until it is corrected.
-</li><li>These choices are saved as soon as you make them, and take effect the next time Rosetta starts.
+</li><li>These choices are saved as soon as you make them, and take effect the next time <span class="rosetta">Rosetta</span> starts.
 </li><li>For what to do when the Pi gets hot, see <a href="Troubleshooting.html#PiHot">The Pi is warm or too hot</a>.
 </li></ol></div>
 <table style="width: 100%; margin-top: 0px; margin-bottom: 0px;"><tr><td style="width: 40%;" valign="top">
@@ -119,14 +119,14 @@
 </td><td valign="top">
 </td></tr></table>
 <p><a id="StartRosetta"></a>
-</p><h2 id="Start-Rosetta">Start Rosetta</h2>
-<p>Tick <strong>Start Rosetta when the computer starts</strong> and Rosetta opens by itself each time the computer is switched on, once the desktop has appeared - there is no need to click the Rosetta icon.  This suits a machine used only for turning.
+</p><h2 id="Start-Rosetta">Start <span class="rosetta">Rosetta</span></h2>
+<p>Tick <strong>Start <span class="rosetta">Rosetta</span> when the computer starts</strong> and <span class="rosetta">Rosetta</span> opens by itself each time the computer is switched on, once the desktop has appeared - there is no need to click the <span class="rosetta">Rosetta</span> icon.  This suits a machine used only for turning.
 </p>
-<p class="vspace">Untick it to start Rosetta from its desktop icon instead - for example, while the computer is mostly being used for something else.
+<p class="vspace">Untick it to start <span class="rosetta">Rosetta</span> from its desktop icon instead - for example, while the computer is mostly being used for something else.
 </p>
 <div class="note"><p><strong>Notes:</strong></p>
 <ol><li>This is saved as soon as you change it, and takes effect the next time the computer starts.
-</li><li>If Rosetta was set to start this way by hand (in the desktop's <strong>Session and Startup</strong> settings), the tick box shows it, and unticking it switches that off too.
+</li><li>If <span class="rosetta">Rosetta</span> was set to start this way by hand (in the desktop's <strong>Session and Startup</strong> settings), the tick box shows it, and unticking it switches that off too.
 </li></ol></div>
 <table style="width: 100%; margin-top: 0px; margin-bottom: 0px;"><tr><td style="width: 40%;" valign="top">
 <hr/>
@@ -144,7 +144,7 @@
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
      The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
   <div class="footer-links">
-    <div><a href="Overview.html">About the Rosetta System</a><br>
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
       <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
     <div class="footer-contact">Questions or comments?<br>
       <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>

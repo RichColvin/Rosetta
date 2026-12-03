@@ -42,16 +42,16 @@
 <p><a id="Opening"></a>
 </p><h1 id="Opening-the-Rosette-Designer">Opening the Rosette Designer</h1>
 <ol><li>Click on <strong>Applications</strong> at the top left corner of the screen.
-</li><li>Click on the arrow to the right of Rosetta.
+</li><li>Click on the arrow to the right of <span class="rosetta">Rosetta</span>.
 </li><li>Click on <strong>Rosette Designer</strong>.
-</li></ol><p class="vspace">The Rosette Designer only writes G-code files, so it can be open while Rosetta is running.
+</li></ol><p class="vspace">The Rosette Designer only writes G-code files, so it can be open while <span class="rosetta">Rosetta</span> is running.
 </p>
-<p class="vspace">Only one Rosette Designer window can be open.  If one is already open, for example behind Rosetta, opening it again brings that window to the front, with a message saying it was already open.
+<p class="vspace">Only one Rosette Designer window can be open.  If one is already open, for example behind <span class="rosetta">Rosetta</span>, opening it again brings that window to the front, with a message saying it was already open.
 </p>
 <hr/>
 <p><a id="Designing"></a>
 </p><h1 id="Designing-a-Rosette">Designing a Rosette</h1>
-<p>The Rosette Designer fills the screen, like Rosetta Settings.  The drawings in the middle change as you change the settings on the left, and the notes on the right explain each section, with a button that opens this page at that section.  The drawings:
+<p>The Rosette Designer fills the screen, like <span class="rosetta">Rosetta</span> Settings.  The drawings in the middle change as you change the settings on the left, and the notes on the right explain each section, with a button that opens this page at that section.  The drawings:
 </p><ul><li><strong>The rosette</strong> shows how far the cutter moves as the work turns once.
 </li><li><strong>The cut</strong> shows what the cut will look like on the work.
 </li></ul><p class="vspace"><a id="Rosette"></a>
@@ -92,7 +92,7 @@
 <p>How far the cutter moves, from the rosette's highest point to its lowest - the amount the cut moves at the work, not at the rosette.
 </p></td></tr><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"> <strong>Phase</strong>
 </td><td style="padding-left: 6px; padding-right: 6px;" valign="top">
-<p>There is no phase setting for a single rosette.  To put the pattern where you want it on the work, index the work on the Rosetta panel before running the program - this does what the phasing holes on a physical rosette do.
+<p>There is no phase setting for a single rosette.  To put the pattern where you want it on the work, index the work on the <span class="rosetta">Rosetta</span> panel before running the program - this does what the phasing holes on a physical rosette do.
 </p>
 <p class="vspace">With <strong>Motion</strong> set to <strong>Both</strong>, the pumping rosette has a <strong>Phase</strong>: it turns the pumping rosette relative to the rocking rosette, either as <strong>% of a lobe</strong> (50 is half a lobe) or in <strong>degrees</strong> of the spindle.  For example, half a lobe of a 7-lobed rosette is 50% of a lobe, or 25.71 degrees.  Indexing can't do this, since it turns both rosettes together.
 </p>
@@ -188,7 +188,7 @@
 </li><li><strong>Inside (smallest)</strong> - where the cut comes closest in.
 </li></ul><p class="vspace">If you are making a rosette to use later on a rose engine, the object being made is that rosette: enter the radius of the rosette you want to make.  Rose engines differ - some measure their rosettes across the points (use Outside), others across the hollows (use Inside).
 </p>
-<p class="vspace">A physical rosette usually has phasing holes, which let it be turned relative to the work on the rose engine.  The G-code program doesn't cut them - add them as you would for any rosette, or use <a href="#Print">Save for 3D Printing</a>, which puts them in.  (Patterns cut with Rosetta itself don't need them: index on the Rosetta panel instead.)
+<p class="vspace">A physical rosette usually has phasing holes, which let it be turned relative to the work on the rose engine.  The G-code program doesn't cut them - add them as you would for any rosette, or use <a href="#Print">Save for 3D Printing</a>, which puts them in.  (Patterns cut with <span class="rosetta">Rosetta</span> itself don't need them: index on the <span class="rosetta">Rosetta</span> panel instead.)
 </p>
 <p class="vspace">Radius is only used for the drawing, for <strong>Straight sides</strong> and for the note on where to start the cutter - the program cuts wherever the cutter is.  When cutting on the face with a rocking rosette, the note under the drawings says where to put the cutter so that the outside or inside of the cut is at that radius.
 </p>
@@ -205,10 +205,10 @@
 </p><h1 id="Set-the-Backlash-First">Set the Backlash First</h1>
 <p>A rosette program reverses the rocking or pumping axis twice for every lobe - a 12-lobe rosette reverses it 24 times each turn.  Each time it reverses, any slack in the slide (play in the leadscrew, nut or gears) is taken up before the cutter moves again, so every lobe is cut slightly flat on one side and the curves come out uneven.
 </p>
-<p class="vspace">Rosetta can make up for that slack.  Before cutting a rosette, set the <strong>Backlash</strong> for the axis that follows it - X for rocking, Z for pumping, both for Both:
+<p class="vspace"><span class="rosetta">Rosetta</span> can make up for that slack.  Before cutting a rosette, set the <strong>Backlash</strong> for the axis that follows it - X for rocking, Z for pumping, both for Both:
 </p><ol><li>Measure the axis's lost motion: with a dial indicator on the slide, jog one way, then reverse and note how far you jog before the indicator moves.
-</li><li>Open <strong>Rosetta Settings</strong> (Rosetta must be closed) and go to the <strong>Axis and Stepper Motor Tuning</strong> page.
-</li><li>Enter the measurement in that axis's <strong>Backlash</strong> box.  It is saved at once and used the next time Rosetta starts.
+</li><li>Open <strong><span class="rosetta">Rosetta</span> Settings</strong> (<span class="rosetta">Rosetta</span> must be closed) and go to the <strong>Axis and Stepper Motor Tuning</strong> page.
+</li><li>Enter the measurement in that axis's <strong>Backlash</strong> box.  It is saved at once and used the next time <span class="rosetta">Rosetta</span> starts.
 </li></ol><p class="vspace">These two Holtzapffel A-12 drawings were cut on a paper chuck by the same program - the first with X's Backlash at 0, the second with it set.  The waves of the second are even and smooth:
 </p>
 
@@ -225,7 +225,7 @@
 <p><a id="CheckCircle"></a>
 </p><h1 id="Setting-the-Start-Radius-Check-Circle">Setting the Start Radius:  Check Circle</h1>
 <p>For a rocking rosette on the face, the program moves the cutter from wherever it is put, so the cutter's distance from C's axis - the <strong>start radius</strong> the note under the drawings gives - sets the pattern's size and shape.  That distance is hard to measure, especially when the headstock moves.  The <strong>Check Circle...</strong> button makes it easy: it saves a small program that turns C once with X and Z standing still, so the cutter draws a circle round C's axis.  The circle's diameter is twice the cutter's radius.
-</p><ol><li>Press <strong>Check Circle...</strong>.  It saves a program named for the size the circle should be, for example <em>Check-Circle_3.000in.ngc</em>, in the gcode folder, and offers to open it in Rosetta.
+</p><ol><li>Press <strong>Check Circle...</strong>.  It saves a program named for the size the circle should be, for example <em>Check-Circle_3.000in.ngc</em>, in the gcode folder, and offers to open it in <span class="rosetta">Rosetta</span>.
 </li><li>Put the cutter just touching the work, where the cut will start.
 </li><li>Run the check circle program, and measure the circle's diameter.
 </li><li>If the circle is smaller than it should be, move X out by half the difference; if it is bigger, move X in.  For example, if a circle that should be 3" across comes out 2 1/8", move X out by 7/16".
@@ -241,12 +241,12 @@
 <p><a id="Saving"></a>
 </p><h1 id="Saving-and-Running-the-Program">Saving and Running the Program</h1>
 <ol><li>Press <strong>Save G-code...</strong>.  The Rosette Designer suggests a name, such as <em>Rosette-Lotus8_rock_face.ngc</em> or <em>Rosette-HoltzD12-Ellipse50_rock_face.ngc</em>, in the gcode folder.
-</li><li>If Rosetta is running, the Rosette Designer offers to open the program in Rosetta.  Otherwise, open it in Rosetta with <strong>File</strong> &gt; <strong>Open</strong>.
+</li><li>If <span class="rosetta">Rosetta</span> is running, the Rosette Designer offers to open the program in <span class="rosetta">Rosetta</span>.  Otherwise, open it in <span class="rosetta">Rosetta</span> with <strong>File</strong> &gt; <strong>Open</strong>.
 </li><li>Put the cutter where the pattern should be cut - at the radius the note under the drawings gives (use the <a href="#CheckCircle">check circle</a>).  <span style="color: red;"><strong>Do not start the program until the cutter is where you want the pattern.</strong></span>  The program works from wherever the cutter is when it starts - the same as setting up a cut with a physical rosette.
 </li><li>Run the program.
-</li></ol><p class="note"><strong>Note:</strong> while the program runs, the progress bar on the Rosetta panel shows which pass it is on, for example <em>Program 42% - pass 2 of 3</em>, then <em>finishing pass 3 of 3</em>.
+</li></ol><p class="note"><strong>Note:</strong> while the program runs, the progress bar on the <span class="rosetta">Rosetta</span> panel shows which pass it is on, for example <em>Program 42% - pass 2 of 3</em>, then <em>finishing pass 3 of 3</em>.
 </p>
-<p class="vspace"><span style="color: red;"><strong>Do not name the program starting with "Rosetta", and do not name it M100 through M199.</strong></span>  Those names are reserved (see <a href="RunningGcodePrograms.html">Running Gcode Programs</a>), and the Rosette Designer refuses them.
+<p class="vspace"><span style="color: red;"><strong>Do not name the program starting with "<span class="rosetta">Rosetta</span>", and do not name it M100 through M199.</strong></span>  Those names are reserved (see <a href="RunningGcodePrograms.html">Running Gcode Programs</a>), and the Rosette Designer refuses them.
 </p>
 <p class="note"><strong>Note:</strong> C is not turned back at the end: after three turns, C reads 1080 degrees.  The work is in the same place, and the next program again works from wherever C is.
 </p>
@@ -320,7 +320,7 @@
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
      The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
   <div class="footer-links">
-    <div><a href="Overview.html">About the Rosetta System</a><br>
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
       <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
     <div class="footer-contact">Questions or comments?<br>
       <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>
