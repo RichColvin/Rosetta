@@ -130,6 +130,8 @@
 #   1.7 - 02 December 2026 - the card checks run in a thread, so Quit
 #         works while waiting; the window says switching on starts
 #         Rosetta and Quit stops without starting it
+#   1.8 - 03 December 2026 - Rosetta.local.hal waits for each card
+#         (Rosetta_Card_Ready.py) just before hm2_eth loads
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -336,6 +338,15 @@ CARD_CONFIG = "num_encoders=0 num_inms=0 num_pwmgens=0 num_stepgens=%d"
 # every card answers - startup then carries on by itself - or Quit.
 CARD_GRACE_SECONDS = 10
 CARD_POLL_MS = 2000
+
+# Run from Rosetta.local.hal just before `loadrt hm2_eth` (03 December
+# 2026): waits until each card answers a ping and has a complete ARP
+# entry. wait_for_cards' check comes several seconds before the driver
+# loads, and on S/N 000 a restart straight after closing Rosetta found
+# the card then failed in hm2_eth ("Could not retrieve hardware address
+# (MAC)"). Relative to the configuration directory, like the other
+# loadusr lines.
+CARD_READY_SCRIPT = "Rosetta_Setup/Rosetta_Card_Ready.py"
 
 # Each axis letter's OWN, PERMANENT [AXIS_<letter>]/[JOINT_n] joint
 # number in the tracked Rosetta.ini template - i.e. which [JOINT_n] section
@@ -1567,6 +1578,9 @@ def _card_setup_hal(hal_text, expansion_box, problems, base_card_ip=BASE_CARD_IP
         [CARD_CONFIG % len(rosetta_settings_io.EXPANSION_CHANNELS)] if expansion_box else [])
     load = 'loadrt hm2_eth board_ip="%s" config=%s' % (
         ",".join(ips), ",".join('"%s"' % c for c in configs))
+    # Wait, right before the driver loads, until each card answers and its
+    # network address is known (03 December 2026 - see CARD_READY_SCRIPT).
+    load = "loadusr -w python3 %s %s\n%s" % (CARD_READY_SCRIPT, " ".join(ips), load)
     hal_text, n = re.subn(r'(?m)^loadrt hm2_eth .*$', lambda m: load, hal_text)
     if n != 1:
         problems.append("Rosetta.hal: expected one 'loadrt hm2_eth' line, found %d" % n)
