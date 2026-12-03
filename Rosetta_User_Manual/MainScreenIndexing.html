@@ -139,6 +139,8 @@
 <h2 id="Angular-Rotary-Axes">Angular (Rotary) Axes</h2>
 <p>For the angular axes (A, B, and C), this is a rotary indexing, in degrees or divisions of a circle.
 </p>
+<p class="note" id="Settle"><strong>Note:</strong> After a motor is plugged in, or the box is switched on, the motor may turn slightly the first time its axis is enabled (<a href="ENAble.html">ENA</a>) - on a typical 9:1 spindle drive, up to about half a degree.  The motor is settling into step with its drive.  Rosetta can't see this movement, so its position still reads the same.  Enable the axis <strong>first</strong>, then set your starting point (zero your angle gauge, or phase the work), and only then start indexing.  Once the axis has been enabled, switching it off and on again does not move it, as long as the box stays on and the spindle isn't turned by hand.
+</p>
 
 
 
