@@ -71,6 +71,9 @@
 #         full check is run again once the card's jumper is moved.
 #   2.7 - 24 November 2026 - Step 4 also schedules the weekly virus
 #         scan (Rosetta_Add_Virus_Scan.sh - by hand until now).
+#   2.8 - 04 December 2026 - Step 14 also installs the service that
+#         stops LinuxCNC cleanly when Linux shuts down with Rosetta
+#         open (Rosetta_Add_Shutdown_Service.sh).
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -376,6 +379,9 @@ echo -e "${TITLE}                                                               
 # Machines installed before this step get it from
 # Rosetta_Update_Settings.py on their next update.
 $HOME/linuxcnc/configs/Rosetta/Rosetta_Setup/Rosetta_Add_Shut_Down.sh
+# Stops LinuxCNC cleanly if Linux shuts down or restarts any other way
+# while Rosetta is open (docs/shutdown.md).
+$HOME/linuxcnc/configs/Rosetta/Rosetta_Setup/Rosetta_Add_Shutdown_Service.sh
 
 echo -e "${TITLE}#######################################################################${NOCOLOR}"
 echo -e "${TITLE}Step 15 - Add the Geometric Chuck Designer to the Applications menu    ${NOCOLOR}"

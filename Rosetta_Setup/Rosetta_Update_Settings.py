@@ -84,6 +84,8 @@
 #         settings, at 6,400 pulses per turn                          #
 #   1.18 - 26 November 2026 - converts the calculator's lead_inch to  #
 #         lead + lead_unit                                            #
+#   1.19 - 04 December 2026 - installs the service that stops         #
+#         LinuxCNC cleanly at shutdown (one-time step)                #
 #                                                                     #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
 #                                                                     #
@@ -120,6 +122,7 @@ ONE_TIME_STEPS = (
     os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Remove_Desktop_Icons.sh"),   # 17 November 2026
     os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Add_Manuals.sh"),            # 21 November 2026
     os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Add_Virus_Scan.sh"),         # 24 November 2026
+    os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Add_Shutdown_Service.sh"),   # 04 December 2026
 )
 SETTINGS_PATH = rosetta_settings_io.SETTINGS_PATH
 

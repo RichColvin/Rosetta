@@ -49,6 +49,8 @@
 #   1.0 - 24 November 2026
 #   1.1 - 24 November 2026 - checks the weekly virus scan is
 #         scheduled and the signatures update themselves
+#   1.2 - 04 December 2026 - checks the service that stops LinuxCNC
+#         cleanly at shutdown
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -134,8 +136,12 @@ MARKERS = (
     ("Geometric Chuck Designer menu entry", "geochuck-designer-added"),
     ("User Manual and Gcode Library icons", "manuals-added"),
     ("Weekly virus scan", "virus-scan-added"),
+    ("Shutdown service", "shutdown-service-added"),
 )
 SCAN_CRON = "/etc/cron.d/rosetta-virus-scan"
+SHUTDOWN_UNIT = "rosetta-linuxcnc-shutdown.service"
+SHUTDOWN_SCRIPT = "/usr/local/sbin/rosetta-linuxcnc-shutdown.sh"
+OLD_SHUTDOWN_UNIT = "/etc/systemd/system/reb-linuxcnc-shutdown.service"
 
 results = []           # (status, section, text)
 section = ""
@@ -335,6 +341,36 @@ def check_virus_scan():
         fail("clamav-freshclam isn't running (%s) - virus signatures won't update" % (out.strip() or "not found"))
 
 
+# --- Shutdown service ------------------------------------------------
+def check_shutdown_service():
+    heading("Shutdown service")
+    again = " (run Rosetta_Add_Shutdown_Service.sh --force)"
+    _, enabled = run(["systemctl", "is-enabled", SHUTDOWN_UNIT])
+    _, active = run(["systemctl", "is-active", SHUTDOWN_UNIT])
+    enabled, active = enabled.strip(), active.strip()
+    if enabled != "enabled":
+        fail("%s isn't enabled (%s) - LinuxCNC won't be stopped cleanly at shutdown%s"
+             % (SHUTDOWN_UNIT, enabled or "not found", again))
+    elif active != "active":
+        fail("%s is enabled but not started (%s) - the next shutdown would skip it%s"
+             % (SHUTDOWN_UNIT, active or "unknown", again))
+    else:
+        ok("%s is enabled and running" % SHUTDOWN_UNIT)
+    installed = read(SHUTDOWN_SCRIPT)
+    ours = read(os.path.join(REPO, "Rosetta_Setup", "rosetta-linuxcnc-shutdown.sh"))
+    if installed is None:
+        fail("%s is missing%s" % (SHUTDOWN_SCRIPT, again))
+    elif os.stat(SHUTDOWN_SCRIPT).st_uid != 0:
+        fail("%s doesn't belong to root%s" % (SHUTDOWN_SCRIPT, again))
+    elif installed != ours:
+        warn("%s differs from the repo's copy - the next update installs it again" % SHUTDOWN_SCRIPT)
+    else:
+        ok("%s is the repo's version" % SHUTDOWN_SCRIPT)
+    if os.path.exists(OLD_SHUTDOWN_UNIT):
+        warn("The old %s is still there - Rosetta_Add_Shutdown_Service.sh takes it out"
+             % os.path.basename(OLD_SHUTDOWN_UNIT))
+
+
 # --- This machine ----------------------------------------------------
 def check_machine():
     heading("This machine")
@@ -484,6 +520,7 @@ def main():
     check_programs()
     check_network(before_jumpers, expansion_box)
     check_virus_scan()
+    check_shutdown_service()
     check_machine()
     check_menu()
     check_desktop()

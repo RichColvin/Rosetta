@@ -1,0 +1,29 @@
+# Rosetta - stops LinuxCNC cleanly before the system shuts down or
+# restarts. Installed by Rosetta_Setup/Rosetta_Add_Shutdown_Service.sh
+# (copied to /etc/systemd/system/); see docs/shutdown.md.
+#
+# A oneshot that "runs" from boot and does nothing; when systemd heads
+# for shutdown it stops this unit, which runs ExecStop.
+#
+# Version
+#   1.0 - 04 December 2026
+#
+# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# The MIT/X Consortium License applies - see LICENSE.
+[Unit]
+Description=Rosetta: stop LinuxCNC cleanly before shutdown/reboot
+DefaultDependencies=no
+Before=shutdown.target reboot.target halt.target
+Conflicts=shutdown.target reboot.target halt.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/usr/local/sbin/rosetta-linuxcnc-shutdown.sh
+# The script waits up to 30 s itself; leave room so systemd doesn't
+# kill it first.
+TimeoutStopSec=45
+
+[Install]
+WantedBy=multi-user.target
