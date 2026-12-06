@@ -73,6 +73,14 @@ Built and committed, but not yet seen working on real hardware.
 
 Ideas and designs not yet being built. Nothing here has code yet.
 
+### Splitting the User Manual/Gcode Library into their own repository - hold off until needed
+
+Rich, 06 December 2026: thinking ahead about permissions - he's considering that someday someone might be given access to maintain the User Manual and/or Gcode Library who shouldn't have access to the Rosetta code itself. GitHub's access control is per-repository, not per-path - a collaborator with write access to `Rosetta` can push anywhere in it, and `CODEOWNERS` + required-review branch protection is a review gate, not a real access boundary (the person still technically has write access to everything; it only catches a problem if the path patterns and the review actually happen). A real guarantee needs the manuals in their own repository, the way `RosettaSupportManual` already is.
+
+Why they aren't split off already (see "Roles vs. channels"-style load-bearing reasons, not just inertia): unlike the Support Manual, the User Manual and Gcode Library (1) have to be physically on every Pi for offline use, which today is free because they ride along with the same `git clone`/`git pull` that delivers the LinuxCNC config itself - a split means the installer and `Rosetta_Update.sh` need a second repository to clone and keep in sync; and (2) `docs/build_manuals.py` stamps both manuals' headers with the software's own version, read straight out of `Rosetta_Panel_v1.ui` in the same repo - a split turns that into a cross-repo dependency that has to be deliberately kept working at every release, instead of being guaranteed by being in the same commit.
+
+Decision: hold off. This is purely hypothetical for now, with nobody specific in mind. Revisit only when a real documentation-only contributor is actually being considered - at that point, weigh the one-time cost of solving (1) and (2) above against the certainty a real repository split gives over `CODEOWNERS`'s review-gate approximation. A cheap interim step, if this starts to feel more concrete before a full split is justified, is just setting up `CODEOWNERS` + branch protection on `Rosetta` now - it doesn't give a hard guarantee, but raises the bar for very little cost.
+
 ### Change the drives away from 6,400 microsteps - later
 
 Rich, 24 November 2026: strongly looking to move the stepper drives off 6,400 microsteps per motor turn, but not yet. The User Manual's microsteps note (Axis and Stepper Motor Tuning) was reworded the same day to say "leave the drives as they were set up" instead of naming 6,400, so it needn't change. Places that name 6,400 or a Scale worked out from it, to change with it:
