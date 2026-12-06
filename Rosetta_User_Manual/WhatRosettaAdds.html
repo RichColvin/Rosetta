@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Rosetta Adds to LinuxCNC – Rosetta User Manual</title>
+<link rel="stylesheet" href="rosetta-docs.css">
+<script src="search-index.js" defer></script>
+<script src="rosetta-docs.js" defer></script>
+<link rel="icon" type="image/png" href="Images/RosettaLogo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rosetta Manual">
+<meta name="theme-color" content="#191970">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="Images/RosettaLogo-White.png" alt="" width="44" height="44">
+    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.24 - 03 December 2026<!--/version--></span></span>
+  </a>
+  <nav class="site-nav" aria-label="Manuals">
+    <a href="index.html">Contents</a>
+    <a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a>
+  </nav>
+</header>
+<main class="page">
+  <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>What <span class="rosetta">Rosetta</span> Adds to LinuxCNC</span></p>
+  <h1>What <span class="rosetta">Rosetta</span> Adds to LinuxCNC</h1>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Version-1">Version 1</a></li><li class="toc-l1"><a href="#Setting-Up-and-Keeping-It-Safe">Setting Up and Keeping It Safe</a></li><li class="toc-l1"><a href="#Tuning-Your-Machine">Tuning Your Machine</a></li><li class="toc-l1"><a href="#Running-a-Job">Running a Job</a></li><li class="toc-l1"><a href="#Designing-Patterns">Designing Patterns</a></li><li class="toc-l1"><a href="#Staying-Informed-Away-From-the-Machine">Staying Informed, Away From the Machine</a></li><li class="toc-l1"><a href="#Documentation-Backup-and-Updates">Documentation, Backup, and Updates</a></li></ul></nav>
+  <div class="content">
+
+<p><span class="rosetta">Rosetta</span> is built on top of standard LinuxCNC running the AXIS interface - the same software behind a great many CNC machines. A rose engine has needs a general-purpose CNC configuration doesn't meet on its own: software-defined rosettes, synchronized multi-axis moves, geometric chucks, and a lot of care about tuning a system built from up to 10 independent stepper channels. This page is a tour of what has been added above that base, grouped by what it does for you - a way for a new user to get a sense of the work that went into getting the system running in this state.
+</p>
+<p class="vspace">For the design philosophy behind all of this, see <a href="Overview.html">Overview</a>.  For exactly when each piece arrived, see <a href="ReleaseNotes.html">What's New</a> - this page groups the same ground by what it gives you, one section per major version, rather than by date.
+</p>
+
+<h1 id="Version-1">Version 1</h1>
+<p>Everything below was part of the system from its first release.
+</p>
+<h2 id="Setting-Up-and-Keeping-It-Safe">Setting Up and Keeping It Safe</h2>
+<table border="1" width="100%"><tr><td align="center" bgcolor="#00416a" valign="bottom" width="220px"><span style="color: white;"><strong>Enhancement</strong></span>
+</td><td align="center" bgcolor="#00416a" valign="bottom"><span style="color: white;"><strong>What It Means for You</strong></span>
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="AxisSelection.html">Axis Selection</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Assign any axis letter or spindle role to any physical motor channel from a menu. On stock LinuxCNC, changing what a motor drives means hand-editing the INI and HAL files and restarting.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="InputsOutputsSound.html#LimitSwitches">Limit Switches</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Choose a switch at both ends of an axis, or separate min/max switches. A min/max pair tells LinuxCNC which end was hit, so you can jog clear without turning off Override Limits.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="InputsOutputsSound.html#EStopButton">E-Stop Button</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">An optional E-Stop button is wired straight into LinuxCNC's own E-Stop chain, ready to use the moment it's plugged in.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="InputsOutputsSound.html#SignalTower">Signal Tower</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">An optional red/green light and buzzer show, from across the room, whether the machine is running, idle, or has a fault - not just on the monitor.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong>Reliable Shutdown</strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">If the computer is ever shut down or restarted without closing <span class="rosetta">Rosetta</span> first, LinuxCNC is still given the chance to save your settings and shut down cleanly, rather than risking a corrupted settings file.
+</td></tr></table>
+
+<h2 id="Tuning-Your-Machine">Tuning Your Machine</h2>
+<table border="1" width="100%"><tr><td align="center" bgcolor="#00416a" valign="bottom" width="220px"><span style="color: white;"><strong>Enhancement</strong></span>
+</td><td align="center" bgcolor="#00416a" valign="bottom"><span style="color: white;"><strong>What It Means for You</strong></span>
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="AxisAndStepperMotorTuning.html">Rosetta Settings</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Every axis's scale, speed, acceleration, and PID gains live in one program, with warnings when a value doesn't make sense and a Restore Defaults button if you need to start over - instead of hand-editing the INI file and guessing.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="AxisAndStepperMotorTuning.html#Scale-Calculator">Scale Calculator</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Enter your drive's pulses/rev, gearing, and leadscrew lead, and it works out the stepper scale for you, instead of trial and error.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="SavingAndSharingSettings.html">Settings Survive Updates</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Your tuning, backlash, and jog speeds live in your own settings file, not the files an update replaces - updating the software never erases your calibration.
+</td></tr></table>
+
+<h2 id="Running-a-Job">Running a Job</h2>
+<table border="1" width="100%"><tr><td align="center" bgcolor="#00416a" valign="bottom" width="220px"><span style="color: white;"><strong>Enhancement</strong></span>
+</td><td align="center" bgcolor="#00416a" valign="bottom"><span style="color: white;"><strong>What It Means for You</strong></span>
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="MainScreenSynchronizedMovement.html">Synchronized Movement</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Move several axes together to a typed distance right from the main screen, with no G-code of your own to write.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="MainScreenIndexing.html">Indexing, with Counters</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Step an axis a set distance or angle at a time, with an on-screen count of how many steps you have done.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="MainScreenThreading.html">Threading</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Cuts threads as coordinated helical moves built for a rose engine's own kinematics - LinuxCNC's standard G76 threading cycle doesn't work on this hardware.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong>Program Progress Bar</strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Shows roughly how far along a running program is - a real percentage worked out from the moves and your machine's speeds, not just a line number.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="Sounds.html">Attention Sounds</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">A few beeps when a program, Sync Move, or thread finishes or pauses, so you don't have to watch the screen the whole time.
+</td></tr></table>
+
+<h2 id="Designing-Patterns">Designing Patterns</h2>
+<table border="1" width="100%"><tr><td align="center" bgcolor="#00416a" valign="bottom" width="220px"><span style="color: white;"><strong>Enhancement</strong></span>
+</td><td align="center" bgcolor="#00416a" valign="bottom"><span style="color: white;"><strong>What It Means for You</strong></span>
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="RosetteDesigner.html">Rosette Designer</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Describe a rosette by its shape, lobes, and depth - rocking, pumping, or both - and get the G-code to cut it, with no G-code of your own to write.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="GeometricChuckDesigner.html">Geometric Chuck Designer</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Describe a geometric chuck pattern by its settings, or pick one of thousands of named historical patterns from Roy Lindley's Bazley index, and get the G-code to cut it.
+</td></tr></table>
+
+<h2 id="Staying-Informed-Away-From-the-Machine">Staying Informed, Away From the Machine</h2>
+<table border="1" width="100%"><tr><td align="center" bgcolor="#00416a" valign="bottom" width="220px"><span style="color: white;"><strong>Enhancement</strong></span>
+</td><td align="center" bgcolor="#00416a" valign="bottom"><span style="color: white;"><strong>What It Means for You</strong></span>
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="InputsOutputsSound.html#PhoneAlerts">Phone Alerts</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Get a notification on your phone when a program finishes or pauses, a fault sounds, the Raspberry Pi gets too hot, or a card loses contact - so you don't have to stand at the machine waiting.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="Other.html#PiTemperature">Raspberry Pi Health Monitoring</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">The main screen watches the Pi's own temperature and power supply, warning you before overheating or low voltage causes a problem.
+</td></tr></table>
+
+<h2 id="Documentation-Backup-and-Updates">Documentation, Backup, and Updates</h2>
+<table border="1" width="100%"><tr><td align="center" bgcolor="#00416a" valign="bottom" width="220px"><span style="color: white;"><strong>Enhancement</strong></span>
+</td><td align="center" bgcolor="#00416a" valign="bottom"><span style="color: white;"><strong>What It Means for You</strong></span>
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong>Offline, Synchronized User Manual</strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">This manual and the <a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a> are copies of the same pages published on the website, kept on your machine so they work with no Internet connection, with their own search box, and always rebuilt to match the version you're running.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="BackingUpKeyUserFilesToAUSBMemoryStick.html">One-Click Backup and Restore</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">Copy your settings, tool table, and gcode to a USB stick with one button, and bring them back the same way with <a href="RestoringKeyUserFilesFromAUSBFlashDrive.html">Restore</a> if you ever need to.
+</td></tr><tr><td style="text-align: left; vertical-align: top; padding-left: 8px; padding-right: 8px;" valign="top"><strong><a href="UpdateRosetta.html">Software Updates, with Release Notes</a></strong>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top">One command updates both <span class="rosetta">Rosetta</span> and the underlying system, and the <a href="ReleaseNotes.html">What's New</a> page lists exactly what changed in each version.
+</td></tr></table>
+
+<hr/>
+<!-- Next major version: add "<h1 id="Version-2">Version 2</h1>" here, with its own
+     intro line and its own set of category tables (reuse the categories above where
+     they still fit, add new ones where they don't), and add matching toc-l0/toc-l1
+     entries to the "On this page" nav above. Leave the Version 1 section above
+     exactly as shipped - it's a historical record of what the original release gave
+     a new user, not a running total. -->
+
+<p class="note"><strong>Note:</strong> This page highlights the enhancements most new users notice first. There are many smaller refinements throughout this manual, and in each page's own notes, built from feedback on real machines. It groups what each major version adds by what it does for you, rather than by date - for the exact date and version number of every individual change, see <a href="ReleaseNotes.html">What's New</a>.
+</p>
+
+  </div>
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="Overview.html"><span>Previous</span>Overview</a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="HowAllThePartsFitTogether.html"><span>Next</span>How the <span class="rosetta">Rosetta</span> Programs Fit Together</a></nav><!--/pager-->
+</main>
+<footer class="site-footer">
+  <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
+     The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
+  <div class="footer-links">
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
+      <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
+    <div class="footer-contact">Questions or comments?<br>
+      <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>
+  </div>
+  <p class="copyright">Copyright © 2026 Colvin Tools and Brainwave Embedded.</p>
+</footer>
+</body>
+</html>
