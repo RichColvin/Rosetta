@@ -26,7 +26,7 @@
 <main class="page">
   <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Threading</span></p>
   <h1>Threading</h1>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Axes-Colors">Axes Colors</a></li><li class="toc-l0"><a href="#Threading-Tab">Threading Tab</a></li><li class="toc-l1"><a href="#Data-Entry">Data Entry</a></li><li class="toc-l1"><a href="#Cut-the-Threads">Cut the Threads</a></li><li class="toc-l1"><a href="#After-Cutting-the-Threads">After Cutting the Threads</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Axes-Colors">Axes Colors</a></li><li class="toc-l0"><a href="#Threading-Tab">Threading Tab</a></li><li class="toc-l1"><a href="#Data-Entry">Data Entry</a></li><li class="toc-l1"><a href="#Cut-the-Threads">Cut the Threads</a></li><li class="toc-l1"><a href="#After-Cutting-the-Threads">After Cutting the Threads</a></li><li class="toc-l0"><a href="#Why-G33-and-G76-Cant-Be-Used">Why G33 and G76 Can't Be Used</a></li></ul></nav>
   <div class="content">
 
 <h1 id="Axes-Colors">Axes Colors</h1>
@@ -82,7 +82,7 @@
 <div class="img imgonly"><span class="rfloat"> <img alt="" src="Images/Rosetta-Threading.png" width="300px"/></span></div>
 <p>The <strong>Threading</strong> tab is used to cut threads with any number of starts.
 </p>
-<p class="vspace">This uses a <span class="rosetta">Rosetta</span> threading routine which cuts the same passes as LinuxCNC's G76 threading cycle.  (G76 itself cannot be used on <span class="rosetta">Rosetta</span>, because it expects the work to be turned by the Sp0 spindle, and here it is turned by the C axis.)  It uses a multi-pass approach: the first pass cuts to the <strong>First cut depth</strong>, and each following pass goes that much deeper again, until the <strong>Final depth</strong> is reached.  With more than one start, each start is cut to full depth before C turns to the next start.  
+<p class="vspace">This uses a <span class="rosetta">Rosetta</span> threading routine which cuts the same passes as LinuxCNC's G76 threading cycle.  (G76 and G33 themselves cannot be used on <span class="rosetta">Rosetta</span> - see <a href="#Why-G33-and-G76-Cant-Be-Used">Why G33 and G76 Can't Be Used</a>, below.)  It uses a multi-pass approach: the first pass cuts to the <strong>First cut depth</strong>, and each following pass goes that much deeper again, until the <strong>Final depth</strong> is reached.  With more than one start, each start is cut to full depth before C turns to the next start.  
 </p>
 <p class="vspace">You can also set the number of spring passes.  These are passes at full depth made after the thread has been fully cut, and are used to smooth out the cuts.
 </p>
@@ -158,6 +158,20 @@
 <p>You can click <strong>Return to Start</strong> if you want to reposition the cutter back to the beginning.
 </p>
 
+<table border="0" width="100%"><tr><td valign="top">
+<hr/>
+</td></tr></table>
+<h1 id="Why-G33-and-G76-Cant-Be-Used">Why G33 and G76 Can't Be Used</h1>
+<p>If you've written G-code for other machines, G76 (or a hand-rolled multi-pass thread built on G33) is probably where you'd start. Neither works on <span class="rosetta">Rosetta</span>, and it's worth knowing why, since it isn't a missing feature so much as a conflict with how this system is built.
+</p>
+<p class="vspace">G33 and G76 synchronize motion to a spindle's real, continuously measured position: LinuxCNC requires an encoder (or resolver) wired to clear <strong>spindle.N.index-enable</strong> once per revolution, and <strong>spindle.N.revs</strong> to track actual rotation rather than the commanded one. <span class="rosetta">Rosetta</span>'s Mesa card is set up with no encoder inputs at all - nothing in the system can satisfy that.
+</p>
+<p class="vspace">Even with an encoder added, G33 and G76 can only synchronize to one of LinuxCNC's own spindle objects (selected with $0/$1 - <span class="rosetta">Rosetta</span>'s Sp0/Sp1). They can't synchronize to an axis. On <span class="rosetta">Rosetta</span>, whatever turns the workpiece - the C axis, in a typical Threading setup - is one of the 8 reassignable axis letters, not a spindle object: <a href="AxisSelection.html">Axis Selection</a> lets any axis letter or either spindle be assigned to any of the 10 motor channels, which only works because the motor doing the turning is a plain stepper-driven axis like any other, not hard-wired as "the" spindle. Sp0 and Sp1 are a separate pair of motors again - the rotating cutting-frame spindles used for ornamental turning, not the headstock. So G33/G76 would be synchronized to the wrong shaft even once the encoder problem was solved.
+</p>
+<p class="vspace">Giving G33 and G76 back their native behavior would mean permanently dedicating one physical channel to a true, encoded spindle driving the headstock - which runs against the channel-reassignment model <span class="rosetta">Rosetta</span> is built on, since that same axis also needs to be freely positionable for rosettes, geometric chucks, and indexing, none of which a LinuxCNC spindle object (no absolute position control, only speed and revs) can do.
+</p>
+<p class="vspace">The <a href="#Threading-Tab">Threading tab</a> above is <span class="rosetta">Rosetta</span>'s answer to this: it cuts the identical pass structure G76 would - first cut depth, deeper each following pass, spring passes at the end - by driving Z and C together as coordinated G93 moves timed from C's actual rev/min, rather than through LinuxCNC's spindle-synchronized motion type. A file written for another machine that calls G33 or G76 will not behave correctly here (G76 will hang on its first pass, waiting on an index pulse that never comes) - use the Threading tab instead.
+</p>
 
 
 
