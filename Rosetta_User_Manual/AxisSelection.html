@@ -26,7 +26,7 @@
 <main class="page">
   <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Axis Selection</span></p>
   <h1>Axis Selection</h1>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l1"><a href="#Spindles">Spindles</a></li><li class="toc-l1"><a href="#Base-Box-and-Expansion-Box">Base Box and Expansion Box</a></li><li class="toc-l0"><a href="#Impact-of-Any-Changes">Impact of Any Changes</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l1"><a href="#Changing-an-Axis-Assignment">Changing an Axis Assignment</a></li><li class="toc-l1"><a href="#Spindles">Spindles</a></li><li class="toc-l1"><a href="#Base-Box-and-Expansion-Box">Base Box and Expansion Box</a></li><li class="toc-l0"><a href="#Impact-of-Any-Changes">Impact of Any Changes</a></li></ul></nav>
   <div class="content">
 
 <p class="note"><strong>Key Note:</strong> The configuration program cannot be run when the <span class="rosetta">Rosetta</span> program is running.  It is designed so that you configure the way <span class="rosetta">Rosetta</span> works, then run the system.
@@ -54,11 +54,27 @@ The spindles are specialized rotary axes.
 <table border="0" style="width: 250px; "><tr><td valign="top">
 <hr/>
 </td></tr></table>
-<p>Additionally, you can select which channel (i.e., which plug) on the boxes is used for each axis. The only limitation is that <span style="color: red;">Sp1 cannot be selected when Sp0 is not also selected</span>.
+<p>Additionally, you can select which channel (i.e., which plug) on the boxes is used for each axis - see <a href="#Changing-an-Axis-Assignment">Changing an Axis Assignment</a> below. The only limitation is that <span style="color: red;">Sp1 cannot be used when Sp0 is not also in use</span>.
 </p>
 <div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/REBSettings-AxisSelection.png" width="375px"/><br/><span class="caption"><strong><em>Axis Selection Screen</em></strong></span></span></div>
 <p><span class="rosetta">Rosetta</span> handles up to 10 channels - 6 on the base box and 4 more on the optional expansion box (see <a href="#ExpansionBox">Base Box and Expansion Box</a> below) - and any of the following can be assigned to them.
 </p>
+<h2 id="Changing-an-Axis-Assignment">Changing an Axis Assignment</h2>
+<p>Every channel always has an axis, and each axis is on only one channel.  So when you choose an axis for a channel, the two channels <strong>swap</strong>:
+</p><ul><li>the axis you chose moves to this channel, and
+</li><li>the axis this channel had moves to the channel the chosen axis came from.  That channel shows <span style="color: #c06000;"><strong>Swapped with 00</strong></span> (with this channel's number), so you can see which other channel changed.
+</li></ul><p class="vspace">For example, with the axes as in the Axis Selection Screen picture, choosing C for Channel 00 puts X on Channel 01.
+</p>
+<p>This works the same whether or not the expansion box is connected.  Without it, choosing an axis that is on an expansion box channel moves this channel's axis onto that expansion box channel, where it can't be used until the expansion box is connected.  For example, choosing V for Channel 00 puts X on Channel 07.  Any limit jack set to an axis that is no longer in use is changed to "Not used".
+</p>
+<p>Changes are saved as soon as you make them, and take effect the next time <span class="rosetta">Rosetta</span> starts.
+</p>
+<p class="note"><strong>Move the motor cables to match.</strong>  A swap changes two channels, so two motor cables need to move: each motor must be plugged into the channel its axis is now on.  An axis's settings (scale, speeds, tuning) belong to the axis, not to the plug, so they move with it.
+</p>
+<p>A red warning means the choices can't be used yet, and nothing is saved until it is cleared:
+</p><ul><li><span style="color: red;"><strong>Sp1 needs Sp0!</strong></span> - Sp1 is on a channel in use, but Sp0 isn't (Sp1's speed is set as a percentage of Sp0's).  This happens when the expansion box isn't connected, Sp1 is on the base box and Sp0 is on the expansion box.  Choose Sp0 for one of the base box's channels, or Sp1 for an expansion box channel.
+</li><li><span style="color: red;"><strong>Duplicate!</strong></span> - two channels have the same axis.  Choosing an axis never does this, but a settings file changed by hand can.  Choose a different axis for one of them.
+</li></ul>
 <h2 id="Spindles">Spindles</h2>
 <p>The two spindles, Sp0 and Sp1, are used when you use the options on the main panel:
 </p><ul><li>Run Operation (to run the spindles in forward or reverse), or
@@ -90,7 +106,7 @@ The spindles are specialized rotary axes.
 </p><ul><li>With it ticked, LinuxCNC looks for the expansion box when it starts.  <span style="color: red;">If it can't find it, LinuxCNC will fail to start.</span>  If that happens, untick Connected and start <span class="rosetta">Rosetta</span> again.
 </li><li>Turn on both boxes before starting <span class="rosetta">Rosetta</span>.
 </li><li>Ticking or unticking Connected takes effect the next time <span class="rosetta">Rosetta</span> starts.
-</li></ul><p class="vspace"><strong>Without the expansion box</strong> its channels (and limit jacks 4 to 6) are greyed out, and the axes assigned to them can't be used.  They keep their assignments, ready for when an expansion box is connected.  To use one of those axes, choose it on a base box channel - the two swap, so the axis that was on that base box channel moves to the expansion box channel.  For example, if Sp0 is on channel 06 and W is on channel 04, choosing Sp0 for channel 04 puts W on channel 06.
+</li></ul><p class="vspace"><strong>Without the expansion box</strong> its channels (and limit jacks 4 to 6) are greyed out, and the axes assigned to them can't be used.  They keep their assignments, ready for when an expansion box is connected.  To use one of those axes, choose it on a base box channel - the two swap, as described in <a href="#Changing-an-Axis-Assignment">Changing an Axis Assignment</a>.  For example, if Sp0 is on channel 06 and W is on channel 04, choosing Sp0 for channel 04 puts W on channel 06.
 </p>
 <hr/>
 <h1 id="Impact-of-Any-Changes">Impact of Any Changes</h1>

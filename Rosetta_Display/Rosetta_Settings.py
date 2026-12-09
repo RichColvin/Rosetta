@@ -56,6 +56,10 @@
 #         Max Vel is more than the step timing allows; a Scale change
 #         no longer tries to update LinuxCNC when it isn't running;
 #         the lead is entered in inches or mm, chosen per axis
+#   1.10 - 09 December 2026 - Axis Selection: choosing a letter
+#         swaps it with the channel that had it (always, not only
+#         from an unconnected expansion box), with a "Swapped with
+#         NN" note on that channel
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -2076,6 +2080,9 @@ class HandlerClass:
             elif role == "Sp1" and role in active and not sp0_assigned:
                 warning.set_markup('<span foreground="red" weight="bold">Sp1 needs Sp0!</span>')
                 any_violation = True
+            elif channel_id in self._channel_swap_notes:
+                warning.set_markup('<span foreground="#c06000" weight="bold">'
+                                   + self._channel_swap_notes[channel_id] + '</span>')
             else:
                 warning.set_text("")
 
@@ -2151,6 +2158,7 @@ class HandlerClass:
         still populate a read-only Channel_0N_Type label from the
         current role, informational only.
         '''
+        self._channel_swap_notes = {}
         if self.builder.get_object("Channel_00_Axis") is None:
             return
 
@@ -4219,6 +4227,19 @@ del _letter
 def _channel_axis_changed(channel_id):
     '''
     Generic "changed" handler for one Axis Selection role combo.
+    Since 09 December 2026 (Rich) it swaps: the channel that held the
+    chosen role takes the role this channel gives up, and shows
+    "Swapped with NN" (self._channel_swap_notes, drawn by
+    _update_validation_warnings) so the operator knows two cables move.
+    With 10 roles on 10 channels every change made a duplicate that
+    could only be cleared by that same swap, done by hand (before
+    09 December 2026 it swapped only with an unconnected expansion
+    channel, which couldn't be changed back - found by Rich 14 October
+    2026). "Duplicate!" can now only come from a settings file, and
+    "Sp1 needs Sp0!" still shows when a swap leaves Sp1 in use without
+    Sp0 (e.g. Sp0 swapped onto an unconnected expansion channel).
+
+    Earlier notes:
     Records the new choice and refreshes every combo
     (_rebuild_all_channel_combo_items) - every role (any of the 8 axis
     letters or 2 spindles, since 13 September 2026) is always
@@ -4243,17 +4264,16 @@ def _channel_axis_changed(channel_id):
         if role not in CHANNEL_ROLES:
             return
 
-        # A role held by a greyed-out expansion channel (no expansion box)
-        # can't be taken back there, so it would stay "Duplicate!" for
-        # good (found by Rich 14 October 2026). Swap instead: that channel
-        # takes the role this one gives up, so every role is still on
-        # exactly one channel when the expansion box is connected later.
+        # Swap: the channel holding the chosen role takes the role this
+        # one gives up, so every role stays on exactly one channel.
         previous = self._channel_assignments[channel_id]
-        if not self._expansion_box:
-            for other_id in EXPANSION_CHANNELS:
+        self._channel_swap_notes = {}
+        if role != previous:
+            for other_id in CHANNEL_IDS:
                 if other_id != channel_id and self._channel_assignments[other_id] == role:
                     self._channel_assignments[other_id] = previous
-                    print("Channel " + other_id + " (expansion box) takes " + previous
+                    self._channel_swap_notes[other_id] = "Swapped with " + channel_id
+                    print("Channel " + other_id + " takes " + previous
                           + " so " + role + " can go on channel " + channel_id)
 
         self._channel_assignments[channel_id] = role

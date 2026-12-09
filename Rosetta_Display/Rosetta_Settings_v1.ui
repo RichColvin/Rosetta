@@ -916,7 +916,7 @@ Each plug is a channel in LinuxCNC, and each must use a different letter.
     * A, B, &amp; C are angular (rotary), and
     * Sp0 and Sp1 are spindles and can use any plug, but Sp1 needs Sp0 (its speed is set as a percentage of Sp0's).
 
-Changing an assignment will probably require you to move the actual motor cable to match the assignment.</property>
+Choosing an axis for a channel swaps it with the channel that had it, so move both motor cables to match.</property>
                                     <property name="wrap">True</property>
                                     <property name="max-width-chars">60</property>
                                     <property name="xalign">0</property>
