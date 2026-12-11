@@ -40,6 +40,8 @@
 #   1.8 - 11 December 2026 - A, B, C and spindle index                #
 #         and Run Operation buttons' arrows swapped to match their    #
 #         direction                                                   #
+#   1.9 - 11 December 2026 - Fwd buttons on the left, Rev on the      #
+#         right (Run Operation, Indexing, Sync Move)                  #
 #                                                                     #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
 #                                                                     #
@@ -541,7 +543,7 @@
                 <signal name="pressed" handler="Sp0_Move_Rev" swapped="no"/>
               </object>
               <packing>
-                <property name="left-attach">8</property>
+                <property name="left-attach">6</property>
                 <property name="top-attach">7</property>
               </packing>
             </child>
@@ -557,7 +559,7 @@
                 <signal name="pressed" handler="Sp0_Move_Fwd" swapped="no"/>
               </object>
               <packing>
-                <property name="left-attach">6</property>
+                <property name="left-attach">8</property>
                 <property name="top-attach">7</property>
               </packing>
             </child>
@@ -909,7 +911,7 @@
                 </attributes>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">4</property>
               </packing>
             </child>
@@ -927,7 +929,7 @@
                 </attributes>
               </object>
               <packing>
-                <property name="left-attach">8</property>
+                <property name="left-attach">6</property>
                 <property name="top-attach">5</property>
               </packing>
             </child>
@@ -943,7 +945,7 @@
                 </attributes>
               </object>
               <packing>
-                <property name="left-attach">6</property>
+                <property name="left-attach">8</property>
                 <property name="top-attach">4</property>
               </packing>
             </child>
@@ -960,7 +962,7 @@
                 </attributes>
               </object>
               <packing>
-                <property name="left-attach">8</property>
+                <property name="left-attach">6</property>
                 <property name="top-attach">4</property>
               </packing>
             </child>
@@ -1104,7 +1106,7 @@ feed rate</property>
                 </attributes>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">5</property>
               </packing>
             </child>
@@ -1120,7 +1122,7 @@ feed rate</property>
                 </attributes>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">4</property>
               </packing>
             </child>
@@ -1138,7 +1140,7 @@ feed rate</property>
                 </attributes>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">5</property>
               </packing>
             </child>
@@ -1859,7 +1861,7 @@ feed rate</property>
                 </attributes>
               </object>
               <packing>
-                <property name="left-attach">6</property>
+                <property name="left-attach">8</property>
                 <property name="top-attach">5</property>
               </packing>
             </child>
@@ -2917,7 +2919,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_7">
+              <object class="GtkStack" id="Mode_Stack_13_7">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -2947,12 +2949,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">7</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_7">
+              <object class="GtkStack" id="Mode_Stack_12_7">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -2984,7 +2986,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">7</property>
               </packing>
             </child>
@@ -3266,7 +3268,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_10">
+              <object class="GtkStack" id="Mode_Stack_13_10">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -3303,12 +3305,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">10</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_10">
+              <object class="GtkStack" id="Mode_Stack_12_10">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -3345,7 +3347,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">10</property>
               </packing>
             </child>
@@ -3564,7 +3566,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_12">
+              <object class="GtkStack" id="Mode_Stack_13_12">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -3603,12 +3605,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">12</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_12">
+              <object class="GtkStack" id="Mode_Stack_12_12">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -3645,7 +3647,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">12</property>
               </packing>
             </child>
@@ -3864,7 +3866,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_13">
+              <object class="GtkStack" id="Mode_Stack_13_13">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -3903,12 +3905,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">13</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_13">
+              <object class="GtkStack" id="Mode_Stack_12_13">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -3945,7 +3947,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">13</property>
               </packing>
             </child>
@@ -4164,7 +4166,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_14">
+              <object class="GtkStack" id="Mode_Stack_13_14">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -4203,12 +4205,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">14</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_14">
+              <object class="GtkStack" id="Mode_Stack_12_14">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -4245,7 +4247,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">14</property>
               </packing>
             </child>
@@ -4464,7 +4466,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_15">
+              <object class="GtkStack" id="Mode_Stack_13_15">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -4503,12 +4505,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">15</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_15">
+              <object class="GtkStack" id="Mode_Stack_12_15">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -4545,7 +4547,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">15</property>
               </packing>
             </child>
@@ -4811,7 +4813,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_17">
+              <object class="GtkStack" id="Mode_Stack_13_17">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -4847,12 +4849,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">17</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_17">
+              <object class="GtkStack" id="Mode_Stack_12_17">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -4889,7 +4891,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">17</property>
               </packing>
             </child>
@@ -5155,7 +5157,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_18">
+              <object class="GtkStack" id="Mode_Stack_13_18">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -5193,12 +5195,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">18</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_18">
+              <object class="GtkStack" id="Mode_Stack_12_18">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -5235,7 +5237,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">18</property>
               </packing>
             </child>
@@ -5501,7 +5503,7 @@ direction</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_12_19">
+              <object class="GtkStack" id="Mode_Stack_13_19">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -5539,12 +5541,12 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">12</property>
+                <property name="left-attach">13</property>
                 <property name="top-attach">19</property>
               </packing>
             </child>
             <child>
-              <object class="GtkStack" id="Mode_Stack_13_19">
+              <object class="GtkStack" id="Mode_Stack_12_19">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
@@ -5581,7 +5583,7 @@ direction</property>
                 </child>
               </object>
               <packing>
-                <property name="left-attach">13</property>
+                <property name="left-attach">12</property>
                 <property name="top-attach">19</property>
               </packing>
             </child>

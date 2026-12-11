@@ -300,9 +300,10 @@ SPINDLE_ROW_FIELDS = {
 }
 
 # Sync Move tab (Rosetta_Panel_v1.ui's second Indexing/Sync Move tab):
-# Direction button suffix -> the G-code sign it sends. <letter>_Sync_Rev
-# sits in column 12 (headed "Rev"/"⊖") and <letter>_Sync_Fwd in column 13
-# ("Fwd"/"⊕"), in the same cells as - and showing the same icons as -
+# Direction button suffix -> the G-code sign it sends. <letter>_Sync_Fwd
+# sits in column 12 (headed "Fwd"/"⊕") and <letter>_Sync_Rev in column 13
+# ("Rev"/"⊖") - Fwd on the left since 11 December 2026 (Rich and Roy both
+# pressed the wrong one with Rev on the left) - in the same cells as - and showing the same icons as -
 # that letter's own Indexing tab buttons, which send "-" and "+"
 # respectively (see the generated <letter>_Idx_Plus/_Idx_Minus loop near
 # the end of this file) - so a given icon means the same physical
@@ -2358,9 +2359,10 @@ class HandlerClass:
 #                       Sp0 for the shared spindle row): +1 for each
 #                       press of the row's Fwd (plus-sign column) index
 #                       button, -1 for each Rev (minus-sign column) - it
-#                       follows the column, not the button's id, since
-#                       the ids don't match their columns (X_Idx_Plus /
-#                       Sp0_Idx_Fwd sit under Rev). Counted once the move
+#                       follows the direction, not the button's id, since
+#                       the ids don't match it (X_Idx_Plus and
+#                       Sp0_Idx_Fwd move the Rev way). Fwd is the left
+#                       column (12) since 11 December 2026. Counted once the move
 #                       has been sent, so a move stopped part way still
 #                       counts. Kept in self.<key>_Idx_Qty, reset to 0 at
 #                       startup, when the row's distance or deg/div
@@ -5007,8 +5009,9 @@ class HandlerClass:
 # never renamed) - only B differs from the "<letter>_Idx_Minus"/
 # "<letter>_Idx_Plus" pattern the rest use (B_Move_Idx_Fwd/Rev, a
 # leftover from before this handler was generated generically). Despite
-# the different naming, column 12 always sends G-code sign "-" and
-# column 13 always sends "+" for every channel, linear or angular alike
+# the different naming, <letter>_Idx_Plus always sends G-code sign "-"
+# (Rev, column 13) and <letter>_Idx_Minus "+" (Fwd, column 12 - the two
+# columns were swapped 11 December 2026, Fwd now on the left) for every channel, linear or angular alike
 # (empirically verified independently for both X's Idx_Minus/Idx_Plus
 # and B's Move_Idx_Fwd/Rev - see the loop below) - that's what lets one
 # factory serve both naming patterns.
@@ -5173,7 +5176,8 @@ def _axis_set_ena(axis):
     return handler
 
 for _axis in AXIS_SELECTION_LETTERS:
-    # Column 12 sends gcode sign "-", column 13 sends "+" - empirically
+    # _Idx_Plus sends gcode sign "-" (Rev, column 13 - column 12 until
+    # 11 December 2026), _Idx_Minus "+" (Fwd, column 12) - empirically
     # verified independently for X/U/V/Z/W's Idx_Minus/Idx_Plus (live
     # testing showed all five linear axes moving the physically wrong
     # way relative to their correct icons - the same class of bug
