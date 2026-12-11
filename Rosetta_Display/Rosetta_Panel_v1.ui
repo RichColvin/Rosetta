@@ -37,6 +37,8 @@
 #   1.5 - 20 October 2026 - Program progress bar beside Sync Move     #
 #   1.6 - 23 November 2026 - Website button: rosetta.colvintools.com  #
 #   1.7 - 25 November 2026 - All ENA Off button under the ENA column  #
+#   1.8 - 11 December 2026 - A, B, C and spindle index buttons'       #
+#         arrows swapped to match their direction                     #
 #                                                                     #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
 #                                                                     #
@@ -2924,7 +2926,7 @@ direction</property>
                     <property name="receives-default">True</property>
                     <property name="halign">center</property>
                     <property name="valign">center</property>
-                    <property name="image">Image_Sp0_Idx_Fwd</property>
+                    <property name="image">Image_Sp0_Idx_Rev</property>
                     <property name="image-position">top</property>
                     <signal name="pressed" handler="Sp0_Move_Idx_Fwd" swapped="no"/>
                   </object>
@@ -2960,7 +2962,7 @@ direction</property>
                     <property name="halign">center</property>
                     <property name="valign">center</property>
                     <property name="margin-right">5</property>
-                    <property name="image">Image_Sp0_Idx_Rev</property>
+                    <property name="image">Image_Sp0_Idx_Fwd</property>
                     <property name="use-underline">True</property>
                     <property name="image-position">top</property>
                     <signal name="pressed" handler="Sp0_Move_Idx_Rev" swapped="no"/>
@@ -4818,7 +4820,7 @@ direction</property>
                     <property name="receives-default">True</property>
                     <property name="halign">center</property>
                     <property name="valign">center</property>
-                    <property name="image">Image_A_Idx_Plus</property>
+                    <property name="image">Image_A_Idx_Minus</property>
                     <property name="image-position">top</property>
                     <signal name="pressed" handler="A_Idx_Plus" swapped="no"/>
                   </object>
@@ -4860,7 +4862,7 @@ direction</property>
                     <property name="halign">center</property>
                     <property name="valign">center</property>
                     <property name="margin-right">5</property>
-                    <property name="image">Image_A_Idx_Minus</property>
+                    <property name="image">Image_A_Idx_Plus</property>
                     <property name="image-position">top</property>
                     <signal name="pressed" handler="A_Idx_Minus" swapped="no"/>
                   </object>
@@ -5164,7 +5166,7 @@ direction</property>
                     <property name="valign">center</property>
                     <property name="margin-top">2</property>
                     <property name="margin-bottom">2</property>
-                    <property name="image">Image_B_Idx_Plus</property>
+                    <property name="image">Image_B_Idx_Minus</property>
                     <property name="image-position">top</property>
                     <signal name="pressed" handler="B_Idx_Plus" swapped="no"/>
                   </object>
@@ -5206,7 +5208,7 @@ direction</property>
                     <property name="halign">center</property>
                     <property name="valign">center</property>
                     <property name="margin-right">5</property>
-                    <property name="image">Image_B_Idx_Minus</property>
+                    <property name="image">Image_B_Idx_Plus</property>
                     <property name="image-position">top</property>
                     <signal name="pressed" handler="B_Idx_Minus" swapped="no"/>
                   </object>
@@ -5510,7 +5512,7 @@ direction</property>
                     <property name="valign">center</property>
                     <property name="margin-top">2</property>
                     <property name="margin-bottom">2</property>
-                    <property name="image">Image_C_Idx_Plus</property>
+                    <property name="image">Image_C_Idx_Minus</property>
                     <property name="image-position">top</property>
                     <signal name="pressed" handler="C_Idx_Plus" swapped="no"/>
                   </object>
@@ -5552,7 +5554,7 @@ direction</property>
                     <property name="halign">center</property>
                     <property name="valign">center</property>
                     <property name="margin-right">5</property>
-                    <property name="image">Image_C_Idx_Minus</property>
+                    <property name="image">Image_C_Idx_Plus</property>
                     <property name="image-position">top</property>
                     <signal name="pressed" handler="C_Idx_Minus" swapped="no"/>
                   </object>
