@@ -42,6 +42,7 @@
 #         direction                                                   #
 #   1.9 - 11 December 2026 - Fwd buttons on the left, Rev on the      #
 #         right (Run Operation, Indexing, Sync Move)                  #
+#   1.10 - 11 December 2026 - Threading: Chamfer and Chamfer depth    #
 #                                                                     #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
 #                                                                     #
@@ -339,6 +340,11 @@
     <property name="upper">179</property>
     <property name="step-increment">0.5</property>
     <property name="page-increment">5</property>
+  </object>
+  <object class="GtkAdjustment" id="Thread_Chamfer_Depth_Adj">
+    <property name="upper">999</property>
+    <property name="step-increment">0.001</property>
+    <property name="page-increment">0.01</property>
   </object>
   <object class="GtkAdjustment" id="Thread_Clearance_Adj">
     <property name="upper">999</property>
@@ -6140,7 +6146,7 @@ direction</property>
                     <property name="digits">4</property>
                     <property name="numeric">True</property>
                     <property name="update-policy">if-valid</property>
-                    <signal name="value-changed" handler="Thread_Recalc" swapped="no"/>
+                    <signal name="value-changed" handler="Thread_Final_Changed" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">1</property>
@@ -6251,6 +6257,82 @@ direction</property>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">Bevel the edge of the work with the thread cutter after the last pass, taking off the thin part-thread - at the thread's start, its finish, or both. The thread must run off the end of the work there.</property>
+                    <property name="label" translatable="yes">Chamfer</property>
+                    <property name="xalign">0</property>
+                  </object>
+                  <packing>
+                    <property name="left-attach">0</property>
+                    <property name="top-attach">13</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkComboBoxText" id="Thread_Chamfer">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">Bevel the edge of the work with the thread cutter after the last pass, taking off the thin part-thread - at the thread's start, its finish, or both. The thread must run off the end of the work there.</property>
+                    <property name="active-id">none</property>
+                    <items>
+                      <item id="none" translatable="yes">None</item>
+                      <item id="start" translatable="yes">Start</item>
+                      <item id="finish" translatable="yes">Finish</item>
+                      <item id="both" translatable="yes">Both</item>
+                    </items>
+                    <signal name="changed" handler="Thread_Chamfer_Changed" swapped="no"/>
+                  </object>
+                  <packing>
+                    <property name="left-attach">1</property>
+                    <property name="top-attach">13</property>
+                    <property name="width">2</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="Thread_Chamfer_Depth_Label">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">How far X feeds in for the chamfer, from the work surface. Follows Final depth when that changes - at the full thread depth all of the part-thread comes off.</property>
+                    <property name="label" translatable="yes">Chamfer depth</property>
+                    <property name="xalign">0</property>
+                  </object>
+                  <packing>
+                    <property name="left-attach">0</property>
+                    <property name="top-attach">14</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkSpinButton" id="Thread_Chamfer_Depth">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="tooltip-text" translatable="yes">How far X feeds in for the chamfer, from the work surface. Follows Final depth when that changes - at the full thread depth all of the part-thread comes off.</property>
+                    <property name="halign">end</property>
+                    <property name="width-chars">7</property>
+                    <property name="input-purpose">number</property>
+                    <property name="adjustment">Thread_Chamfer_Depth_Adj</property>
+                    <property name="digits">4</property>
+                    <property name="numeric">True</property>
+                    <property name="update-policy">if-valid</property>
+                  </object>
+                  <packing>
+                    <property name="left-attach">1</property>
+                    <property name="top-attach">14</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="Thread_Chamfer_Depth_UOM">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="label" translatable="yes">in</property>
+                    <property name="xalign">0</property>
+                  </object>
+                  <packing>
+                    <property name="left-attach">2</property>
+                    <property name="top-attach">14</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
                     <property name="label" translatable="yes">Passes</property>
                     <property name="xalign">0</property>
                     <attributes>
@@ -6259,7 +6341,7 @@ direction</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">13</property>
+                    <property name="top-attach">15</property>
                   </packing>
                 </child>
                 <child>
@@ -6273,7 +6355,7 @@ direction</property>
                   </object>
                   <packing>
                     <property name="left-attach">1</property>
-                    <property name="top-attach">13</property>
+                    <property name="top-attach">15</property>
                   </packing>
                 </child>
                 <child>
@@ -6287,7 +6369,7 @@ direction</property>
                   </object>
                   <packing>
                     <property name="left-attach">2</property>
-                    <property name="top-attach">13</property>
+                    <property name="top-attach">15</property>
                   </packing>
                 </child>
                 <child>
@@ -6327,7 +6409,7 @@ direction</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">14</property>
+                    <property name="top-attach">16</property>
                     <property name="width">3</property>
                   </packing>
                 </child>
@@ -6335,7 +6417,7 @@ direction</property>
                   <object class="GtkLabel" id="Thread_Instructions">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="label" translatable="yes">X feeds in, Z runs along the thread, C turns the work. Hold the cutter in the drilling spindle and start it. Begin at the thread start, Clearance off the work.</property>
+                    <property name="label" translatable="yes">X feeds in, Z runs along the thread, C turns the work. Start the cutter; begin at the thread start, Clearance off the work.</property>
                     <property name="wrap">True</property>
                     <property name="max-width-chars">40</property>
                     <property name="xalign">0</property>
@@ -6346,7 +6428,7 @@ direction</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">15</property>
+                    <property name="top-attach">17</property>
                     <property name="width">3</property>
                   </packing>
                 </child>

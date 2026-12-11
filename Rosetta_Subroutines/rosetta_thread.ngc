@@ -1,7 +1,8 @@
 ; Rosetta - threading cycle for the main panel's Threading tab.
 ; Called from MDI by Rosetta_main.py's Thread_Run - not meant to be run by hand.
 ; Created 24 September 2026
-; Modified 11 December 2026 - no final 360 deg turn of C with one start
+; Modified 11 December 2026 - no final 360 deg turn of C with one start;
+;   optional edge chamfer at the thread's start, finish or both
 ;
 ; Cuts the same passes LinuxCNC's G76 would - first pass at depth J,
 ; each later pass J deeper (G76's default R1.0 constant-depth degression,
@@ -10,6 +11,8 @@
 ; motion: the work is turned by the C axis, not a spindle, and G76 needs
 ; spindle.0 index/position feedback this machine doesn't have. Each start
 ; is cut to full depth, then C indexes 360 / starts degrees to the next.
+; Then, if asked, the thread cutter bevels the work's edge at the thread's
+; finish and/or start (a chamfer) - see the end of the sub.
 ;
 ; Everything is incremental from where the cutter is when this is called:
 ; at the start of the thread, #2 (clearance) off the work surface.
@@ -28,6 +31,10 @@
 ; #11 X in-feed feed rate, units / min
 ; #12 inverse-time feed for each helical pass, 1 / minutes
 ; #13 units - 20 inch, 21 mm
+; #14 chamfer - 0 none, 1 at the start, 2 at the finish, 3 both
+; #15 chamfer depth, from the work surface
+; #16 inverse-time feed for the chamfer's turn feeding in
+; #17 inverse-time feed for the chamfer's turn at depth
 ;
 ; Rosetta_main.py restores the operator's own G20/G21, G90/G91, G93/G94, G7/G8
 ; and F once this returns or is aborted.
@@ -38,10 +45,12 @@
 ;   1 a pass short of the final depth
 ;   2 the pass at the final depth
 ;   3 a spring pass (numbered from 1)
+;   4 a chamfer - pass number 1 at the start, 2 at the finish
 ;   8 indexing C to the next start (start = the one it's indexing to)
-;   9 finished cutting - returning C to where it began (with one start
-;     there's no C move to make: it's sent before the last pass's Z
-;     return instead, since an M67 with no move after it never happens)
+;   9 finished cutting - sent before the cycle's last move, since an M67
+;     with no move after it never happens: 9000 before the last return
+;     (C back in phase, or with one start the last pass's Z return), or
+;     9001 when there are chamfers, before the last chamfer's return
 ; M67 rather than M68, so each change lands as that move actually starts,
 ; not when the interpreter reads ahead to it. 0 = nothing reported yet.
 
@@ -68,7 +77,7 @@ o<rosetta_thread> sub
       G94 G1 X[#1 * [#2 + #<depth>]] F#11
       G93 G1 Z#3 C#4 F#12
       G94 G0 X[-#1 * [#2 + #<depth>]]
-      o122 if [[#9 EQ 1] AND [#<done> EQ 1] AND [#8 EQ 0]]
+      o122 if [[#9 EQ 1] AND [#<done> EQ 1] AND [#8 EQ 0] AND [#14 EQ 0]]
         M67 E0 Q19000
       o122 endif
       G0 Z[-#3] C#5
@@ -83,7 +92,7 @@ o<rosetta_thread> sub
       G94 G1 X[#1 * [#2 + #7]] F#11
       G93 G1 Z#3 C#4 F#12
       G94 G0 X[-#1 * [#2 + #7]]
-      o131 if [[#9 EQ 1] AND [#<spring> EQ #8]]
+      o131 if [[#9 EQ 1] AND [#<spring> EQ #8] AND [#14 EQ 0]]
         M67 E0 Q19000
       o131 endif
       G0 Z[-#3] C#5
@@ -102,5 +111,34 @@ o<rosetta_thread> sub
     o140 endif
     #<start> = [#<start> + 1]
   o110 endwhile
+
+  ; Edge chamfers (11 December 2026, Rich): the thread cutter's flank
+  ; bevels the corner of the work where the thread runs off it, taking
+  ; off the thin part-thread. X goes to the work surface, feeds in to
+  ; the chamfer depth over one turn of C (no plunge mark) and stays there
+  ; for one more, then backs out. C makes whole turns, so it stays in
+  ; phase. The finish one first, then back to the start, so the cycle
+  ; still ends where it began.
+  #<cturn> = [360 * #4 / ABS[#4]]
+  o150 if [[#14 EQ 2] OR [#14 EQ 3]]
+    M67 E0 Q[#9 * 10000 + 4002]
+    G0 Z#3
+    G94 G1 X[#1 * #2] F#11
+    G93 G1 X[#1 * #15] C#<cturn> F#16
+    G1 C#<cturn> F#17
+    G94 G0 X[-#1 * [#2 + #15]]
+    o151 if [#14 EQ 2]
+      M67 E0 Q[#9 * 10000 + 9001]
+    o151 endif
+    G0 Z[-#3]
+  o150 endif
+  o160 if [[#14 EQ 1] OR [#14 EQ 3]]
+    M67 E0 Q[#9 * 10000 + 4001]
+    G94 G1 X[#1 * #2] F#11
+    G93 G1 X[#1 * #15] C#<cturn> F#16
+    G1 C#<cturn> F#17
+    M67 E0 Q[#9 * 10000 + 9001]
+    G94 G0 X[-#1 * [#2 + #15]]
+  o160 endif
 o<rosetta_thread> endsub
 M2

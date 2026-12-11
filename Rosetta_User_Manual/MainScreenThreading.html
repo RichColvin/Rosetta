@@ -127,6 +127,14 @@
 </td></tr><tr><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px; color: #00008b; font-weight: bold;" valign="top"> Spring Passes
 </td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> Set the number of spring passes. These are passes made using the cutter at full cutter depth, and are used to clean up any cutting from the final cut depth pass. It is generally recommended that this not be too high as it can also damage the threads already made.
 </td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
+</td></tr><tr><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px; color: #00008b; font-weight: bold;" valign="top"> Chamfer
+</td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> Choose whether to chamfer (bevel) the edge of the piece after the threads are cut: <strong>None</strong>, at the <strong>Start</strong> of the thread, at its <strong>Finish</strong>, or <strong>Both</strong>.  A chamfer takes off the thin, sharp part of the first thread, which otherwise chips or tears easily.
+<p class="vspace">The thread cutter does the chamfer.  At each chosen end, X moves the cutter in to the <strong>Chamfer Depth</strong> while C turns the piece once, then C turns once more at that depth, so the side of the cutter bevels the corner of the piece.  The finish is chamfered first, then the start, so the cutter still ends back where it began.
+</p><p class="vspace"><strong>Note:</strong> a chamfer only works where the thread runs off the end of the piece.  <span style="color: red;">Do not choose an end where the thread stops short of the edge of the piece</span> - the cutter would cut a groove there instead of a bevel.
+</p></td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
+</td></tr><tr><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px; color: #00008b; font-weight: bold;" valign="top"> Chamfer Depth
+</td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> Set how far in the cutter goes for the chamfer, measured from the surface of the piece.  It is set to the <strong>Final Cut Depth</strong> whenever that changes, which takes off all of the thin part of the thread - you can then change it.  It can't be more than the maximum depth, and it is greyed out when <strong>Chamfer</strong> is None.
+</td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
 </td></tr></table>
 <p class="vspace">As you complete these entries, you will see a message just above the buttons at the bottom which identifies the total number of passes which will be made.
 </p>

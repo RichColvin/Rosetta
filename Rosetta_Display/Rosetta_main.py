@@ -47,6 +47,8 @@
 #         set Sp0's speed)
 #   1.8 - 26 November 2026 - a message box when a limit switch or the
 #         E-stop button reads open (tripped, or not plugged in)
+#   1.9 - 11 December 2026 - Threading's Chamfer (start, finish or
+#         both) and Chamfer depth
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -402,9 +404,13 @@ THREAD_DEFAULTS = {
 # THREAD_UNIT_FIELDS.
 THREAD_SAVED_SPINS = ("Thread_Starts", "Thread_TPI", "Thread_Length", "Thread_Angle",
                       "Thread_Clearance", "Thread_First_Depth", "Thread_Spring")
-THREAD_SAVED_COMBOS = ("Thread_Hand", "Thread_Side", "Thread_Dir")
+THREAD_SAVED_COMBOS = ("Thread_Hand", "Thread_Side", "Thread_Dir", "Thread_Chamfer")
 THREAD_UNIT_FIELDS = ("Thread_TPI", "Thread_Length", "Thread_Clearance",
-                      "Thread_First_Depth", "Thread_Final_Depth")
+                      "Thread_First_Depth", "Thread_Final_Depth", "Thread_Chamfer_Depth")
+
+# Thread_Chamfer's ids -> rosetta_thread.ngc's #14 (11 December 2026,
+# Rich): an edge chamfer cut with the thread cutter after the last pass.
+THREAD_CHAMFER_MODE = {"none": 0, "start": 1, "finish": 2, "both": 3}
 
 # Refuse a threading run with more passes per start than this - almost
 # certainly a mistyped First cut depth.
@@ -415,6 +421,7 @@ THREAD_MAX_PASSES_PER_START = 200
 THREAD_KIND_PASS = 1
 THREAD_KIND_FINAL = 2
 THREAD_KIND_SPRING = 3
+THREAD_KIND_CHAMFER = 4     # pass number 1 = at the start, 2 = at the finish
 THREAD_KIND_INDEX = 8
 THREAD_KIND_DONE = 9
 
@@ -3335,6 +3342,7 @@ class HandlerClass:
             return
 
         self._thread_start = None     # stat().position when Cut Thread last started
+        self._thread_chamfer = 0      # that run's chamfer (THREAD_CHAMFER_MODE value)
         self._thread_metric = self._sync_metric
         self._thread_running = False  # a Cut Thread is in progress - show its progress
         self._thread_last_code = 0    # last progress code seen from rosetta_thread.ngc
@@ -3351,7 +3359,7 @@ class HandlerClass:
 
         uom = "mm" if self._thread_metric else "in"
         for wid in ("Thread_Length_UOM", "Thread_Clearance_UOM", "Thread_First_Depth_UOM",
-                    "Thread_Final_Depth_UOM", "Thread_Max_Depth_UOM"):
+                    "Thread_Final_Depth_UOM", "Thread_Max_Depth_UOM", "Thread_Chamfer_Depth_UOM"):
             self.builder.get_object(wid).set_text(uom)
         self.builder.get_object("Thread_Lead_UOM").set_text(uom + " / rev")
         if self._thread_metric:
@@ -3362,9 +3370,11 @@ class HandlerClass:
         for wid, value in defaults.items():
             self.builder.get_object(wid).set_value(value)
         # set_value above fires Thread_Pitch_Changed, but only for values
-        # that actually changed - make sure Final depth and the
-        # calculated fields are filled in regardless.
+        # that actually changed - make sure Final depth, Chamfer depth and
+        # the calculated fields are filled in regardless.
         self.Thread_Pitch_Changed(None)
+        self.Thread_Final_Changed(None)
+        self.Thread_Chamfer_Changed(None)
 
     def _panel_state(self):
         '''
@@ -3396,7 +3406,8 @@ class HandlerClass:
                         "idx_on": b("Sp0_Set_Idx_OnOff").get_active()}
         state["Sp1"] = {"pct": b("Sp1_Set_Move_Pct").get_value(),
                         "idx_on": b("Sp1_Set_Idx_OnOff").get_active()}
-        thread = {wid: b(wid).get_value() for wid in THREAD_SAVED_SPINS + ("Thread_Final_Depth",)}
+        thread = {wid: b(wid).get_value()
+                  for wid in THREAD_SAVED_SPINS + ("Thread_Final_Depth", "Thread_Chamfer_Depth")}
         thread.update({wid: b(wid).get_active_text() for wid in THREAD_SAVED_COMBOS})
         state["threading"] = thread
         return state
@@ -3486,6 +3497,9 @@ class HandlerClass:
             # to the new maximum (Thread_Pitch_Changed).
             if same_units and "Thread_Final_Depth" in thread:
                 b("Thread_Final_Depth").set_value(thread["Thread_Final_Depth"])
+            # Chamfer depth after that, since Final depth resets it.
+            if same_units and "Thread_Chamfer_Depth" in thread:
+                b("Thread_Chamfer_Depth").set_value(thread["Thread_Chamfer_Depth"])
             self.Thread_Recalc(None)
         finally:
             self._restoring_panel = False
@@ -3559,6 +3573,27 @@ class HandlerClass:
             self.builder.get_object("Thread_Final_Depth").set_value(round(geometry[2], 4))
         self.Thread_Recalc(None)
 
+    def Thread_Final_Changed(self, widget):
+        '''
+        Final depth changed: Chamfer depth follows it (it can be changed
+        afterwards), the way Final depth follows the pitch.
+        '''
+        if self.builder.get_object("Thread_Run") is None:
+            return
+        self.builder.get_object("Thread_Chamfer_Depth").set_value(
+            self.builder.get_object("Thread_Final_Depth").get_value())
+        self.Thread_Recalc(None)
+
+    def Thread_Chamfer_Changed(self, widget):
+        '''
+        Chamfer depth is only used with a chamfer - greyed out with None.
+        '''
+        if self.builder.get_object("Thread_Run") is None:
+            return
+        on = self.builder.get_object("Thread_Chamfer").get_active_id() != "none"
+        for wid in ("Thread_Chamfer_Depth", "Thread_Chamfer_Depth_Label", "Thread_Chamfer_Depth_UOM"):
+            self.builder.get_object(wid).set_sensitive(on)
+
     def Thread_Recalc(self, widget):
         if self.builder.get_object("Thread_Run") is None:
             return
@@ -3623,6 +3658,14 @@ class HandlerClass:
         if passes - spring > THREAD_MAX_PASSES_PER_START:
             _show_settings_error(widget, "That's %d passes per start - check the first cut depth." % (passes - spring))
             return
+        chamfer = THREAD_CHAMFER_MODE.get(self.builder.get_object("Thread_Chamfer").get_active_id(), 0)
+        chamfer_depth = self._thread_value("Thread_Chamfer_Depth")
+        if chamfer and chamfer_depth <= 0:
+            _show_settings_error(widget, "Enter the chamfer depth.")
+            return
+        if chamfer and chamfer_depth > max_depth + 0.00005:
+            _show_settings_error(widget, "Chamfer depth can't be more than the max depth (%.4f)." % max_depth)
+            return
         if not self._sync_ready_to_move(widget):
             return
         if not _confirm_roles_enabled(widget, list(THREAD_AXES)):
@@ -3643,19 +3686,27 @@ class HandlerClass:
         # Time the helix to whichever of Z and C is slower at its own
         # row's Feed Rate, the same way Sync Move does (G93 inverse time).
         minutes = max(length / feeds["Z"], abs(c_travel) / feeds["C"])
+        # A chamfer feeds X in over one turn of C, then makes one more at
+        # depth - each timed to C's Feed Rate, the first slower still if
+        # X's would be exceeded.
+        turn_minutes = 360.0 / feeds["C"]
+        ramp_minutes = max(turn_minutes, chamfer_depth / feeds["X"])
 
         args = (infeed, clearance, z_sign * length, c_travel, c_return,
                 first, final, spring, starts, 360.0 / starts,
-                feeds["X"], 1.0 / minutes, 21 if self._thread_metric else 20)
+                feeds["X"], 1.0 / minutes, 21 if self._thread_metric else 20,
+                chamfer, chamfer_depth, 1.0 / ramp_minutes, 1.0 / turn_minutes)
         gcode = "o<rosetta_thread> call " + " ".join("[%.6f]" % a for a in args)
 
         self._thread_start = tuple(s.position)
+        self._thread_chamfer = chamfer
         self._thread_running = True
         self._thread_last_code = 0
         self._thread_show_status("Starting...")
         self._start_polled_mdi(widget, gcode, self._thread_finished,
                                self._mdi_progress_start("Threading", passes=passes,
-                                                        starts=starts, spring=spring))
+                                                        starts=starts, spring=spring,
+                                                        chamfer=chamfer))
 
     @staticmethod
     def _thread_ordinal(n):
@@ -3685,8 +3736,13 @@ class HandlerClass:
         elif kind == THREAD_KIND_INDEX:
             action = "indexing C to start %d of %d" % (start, starts)
             return ("Stopped while " + action if stopped else action[0].upper() + action[1:]) + "."
+        elif kind == THREAD_KIND_CHAMFER:
+            action = "chamfering the " + ("finish" if number == 2 else "start")
+            return ("Stopped while " + action if stopped else action[0].upper() + action[1:]) + "."
         elif kind == THREAD_KIND_DONE:
-            return "Done." if stopped else "Returning C to where it began."
+            if stopped and number == 0 and self._thread_chamfer:
+                return "Stopped after the thread, before the chamfer."
+            return "Done." if stopped else "Cutting done - returning."
         else:
             return None
         return ("Stopped during the " if stopped else "Running ") + phrase + "."
@@ -3731,7 +3787,10 @@ class HandlerClass:
         self._thread_show_status(text)
         self._thread_result_id = GLib.timeout_add_seconds(
             THREAD_RESULT_SECONDS, self._thread_restore_instructions)
-        finished = (int(round(self._thread_last_code)) % 10000) // 1000 == THREAD_KIND_DONE
+        kind, number = divmod(int(round(self._thread_last_code)) % 10000, 1000)
+        # With a chamfer, 9000 only means the threads are cut - 9001 comes
+        # once the chamfers are too.
+        finished = kind == THREAD_KIND_DONE and (number >= 1 or not self._thread_chamfer)
         self._mdi_progress_end(finished)
         if finished:
             self._play_sound(DONE_BEEPS, "Threading finished.")
@@ -4187,7 +4246,8 @@ class HandlerClass:
                  self._progress_duration(self._progress_estimate["time"][-1])
                  if self._progress_estimate else "none"), flush=True)
 
-    def _mdi_progress_start(self, name, length=None, passes=None, starts=None, spring=None):
+    def _mdi_progress_start(self, name, length=None, passes=None, starts=None, spring=None,
+                            chamfer=0):
         '''
         Puts a Sync Move (length = its planner length, measured with
         program-path like a program) or a Cut Thread (counted in passes,
@@ -4204,7 +4264,9 @@ class HandlerClass:
                 return None
             progress.update(start=start, length=length)
         else:
-            progress.update(passes=passes, starts=starts, spring=spring)
+            # Each chamfer counts as one more pass (chamfer: #14's 0-3).
+            progress.update(passes=passes, starts=starts, spring=spring, chamfer=chamfer,
+                            chamfers=(1 if chamfer in (1, 2) else 2 if chamfer == 3 else 0))
         self._progress_run = None
         self._progress_bar.set_fraction(0.0)
         self._progress_bar.set_text(name + " 0%")
@@ -4226,17 +4288,22 @@ class HandlerClass:
             start, rest = divmod(int(round(self._thread_last_code)), 10000)
             kind, number = divmod(rest, 1000)
             passes = progress["passes"]
+            threads = progress["starts"] * passes
             if start < 1:
                 done = 0
             elif kind == THREAD_KIND_SPRING:
                 done = (start - 1) * passes + passes - progress["spring"] + number - 1
             elif kind in (THREAD_KIND_PASS, THREAD_KIND_FINAL):
                 done = (start - 1) * passes + number - 1
+            elif kind == THREAD_KIND_CHAMFER:
+                # The finish chamfer (2) is cut before the start one (1).
+                done = threads + (1 if number == 1 and progress["chamfer"] == 3 else 0)
             elif kind == THREAD_KIND_DONE:
-                done = progress["starts"] * passes
+                # 9000 = the threads are cut; 9001 = the chamfers are too.
+                done = threads + (progress["chamfers"] if number >= 1 else 0)
             else:                               # indexing to the next start
                 done = (start - 1) * passes
-            fraction = done / float(progress["starts"] * passes)
+            fraction = done / float(threads + progress["chamfers"])
         fraction = max(0.0, min(fraction, 0.999))
         progress["fraction"] = fraction
         self._progress_bar.set_fraction(fraction)
