@@ -43,6 +43,8 @@
 #   1.9 - 11 December 2026 - Fwd buttons on the left, Rev on the      #
 #         right (Run Operation, Indexing, Sync Move)                  #
 #   1.10 - 11 December 2026 - Threading: Chamfer and Chamfer depth    #
+#   1.11 - 15 December 2026 - A, B, C Sync Move arrows swapped to     #
+#         match their Indexing arrows                                 #
 #                                                                     #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
 #                                                                     #
@@ -144,12 +146,12 @@
   <object class="GtkImage" id="Image_A_Sync_Fwd">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="pixbuf">Images/Axis-Aneg.png</property>
+    <property name="pixbuf">Images/Axis-Apos.png</property>
   </object>
   <object class="GtkImage" id="Image_A_Sync_Rev">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="pixbuf">Images/Axis-Apos.png</property>
+    <property name="pixbuf">Images/Axis-Aneg.png</property>
   </object>
   <object class="GtkImage" id="Image_B_Idx_Minus">
     <property name="visible">True</property>
@@ -164,12 +166,12 @@
   <object class="GtkImage" id="Image_B_Sync_Fwd">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="pixbuf">Images/Axis-Bpos.png</property>
+    <property name="pixbuf">Images/Axis-Bneg.png</property>
   </object>
   <object class="GtkImage" id="Image_B_Sync_Rev">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="pixbuf">Images/Axis-Bneg.png</property>
+    <property name="pixbuf">Images/Axis-Bpos.png</property>
   </object>
   <object class="GtkImage" id="Image_C_Idx_Minus">
     <property name="visible">True</property>
@@ -184,12 +186,12 @@
   <object class="GtkImage" id="Image_C_Sync_Fwd">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="pixbuf">Images/Axis-Cneg.png</property>
+    <property name="pixbuf">Images/Axis-Cpos.png</property>
   </object>
   <object class="GtkImage" id="Image_C_Sync_Rev">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="pixbuf">Images/Axis-Cpos.png</property>
+    <property name="pixbuf">Images/Axis-Cneg.png</property>
   </object>
   <object class="GtkImage" id="Image_Rev">
     <property name="visible">True</property>
