@@ -55,7 +55,7 @@
 #
 #   G-code messages in a window (16 December 2026, Rich): a program's
 #   (MSG, ...) and (DEBUG, ...) lines open a window over AXIS, with
-#   Resume and OK buttons, instead of a note in the corner of the
+#   Resume, Stop and OK buttons, instead of a note in the corner of the
 #   preview - see "G-code messages in a window" below.
 #
 #   How a move is seen: the preview (rs274.glcanon) lists every
@@ -88,7 +88,8 @@
 #   1.3 - 13 November 2026 - Run is refused while the external Pause
 #         button reads pressed
 #   1.4 - 16 December 2026 - (MSG, ...) and (DEBUG, ...) lines open a
-#         window with Resume and OK
+#         window with Resume and OK; then a Stop button (AXIS's own
+#         Stop) and lines without the leading space LinuxCNC keeps
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -464,9 +465,12 @@ def run_warn():
 #
 # Its buttons: Resume (only usable while the program is paused, e.g.
 # at the M0 after the messages - the same as AXIS's own Resume, but
-# refused while the external Pause button reads pressed) and OK (just
+# refused while the external Pause button reads pressed), Stop (usable
+# while a program or MDI command is running or paused - AXIS's own
+# Stop, so library programs and the threading checklist can say "Stop
+# to cancel" and mean a button in front of the operator) and OK (just
 # closes it; Return and Escape do the same, so a keypress never starts
-# the machine). The window doesn't block AXIS - Stop, Pause and the
+# or stops the machine). The window doesn't block AXIS - Stop, Pause and the
 # rest still work while it's open - and it closes itself if the
 # program is resumed or stopped some other way after it paused.
 #
@@ -479,7 +483,7 @@ def run_warn():
 ROSETTA_MESSAGE_GATHER_MS = 400
 ROSETTA_MESSAGE_POLL_MS = 250
 _rosetta_msg = {"lines": [], "gather": None, "top": None, "label": None,
-                "resume": None, "was_paused": False}
+                "resume": None, "stop": None, "was_paused": False}
 _rosetta_msg_stat = linuxcnc.stat()
 
 
@@ -508,7 +512,10 @@ def rosetta_error_task():
 
 
 def rosetta_queue_message(text):
-    _rosetta_msg["lines"].append(text)
+    # LinuxCNC keeps the space after "MSG," / "DEBUG," - it would
+    # leave the first line of each message further right than a
+    # wrapped second line.
+    _rosetta_msg["lines"].append(text.strip())
     if _rosetta_msg["top"] is not None:
         _rosetta_msg["label"].configure(text="\n\n".join(_rosetta_msg["lines"]))
     elif _rosetta_msg["gather"] is None:
@@ -522,9 +529,16 @@ def _rosetta_program_paused():
     return bool(st.paused) and st.task_mode in (linuxcnc.MODE_AUTO, linuxcnc.MODE_MDI)
 
 
+def _rosetta_program_busy():
+    st = _rosetta_msg_stat
+    st.poll()
+    return st.interp_state != linuxcnc.INTERP_IDLE
+
+
 def _rosetta_close_messages():
     top = _rosetta_msg["top"]
-    _rosetta_msg.update(lines=[], top=None, label=None, resume=None, was_paused=False)
+    _rosetta_msg.update(lines=[], top=None, label=None, resume=None, stop=None,
+                        was_paused=False)
     if top is not None:
         top.destroy()
 
@@ -542,6 +556,11 @@ def _rosetta_resume_from_messages():
     commands.task_resume()
 
 
+def _rosetta_stop_from_messages():
+    _rosetta_close_messages()
+    commands.task_stop()
+
+
 def _rosetta_poll_messages():
     '''
     While the window is open: Resume usable only while paused; close
@@ -552,14 +571,16 @@ def _rosetta_poll_messages():
         return
     try:
         paused = _rosetta_program_paused()
+        busy = _rosetta_program_busy()
     except Exception:
-        paused = False
+        paused = busy = False
     if paused:
         _rosetta_msg["was_paused"] = True
     elif _rosetta_msg["was_paused"]:
         _rosetta_close_messages()
         return
     _rosetta_msg["resume"].configure(state="normal" if paused else "disabled")
+    _rosetta_msg["stop"].configure(state="normal" if busy else "disabled")
     top.after(ROSETTA_MESSAGE_POLL_MS, _rosetta_poll_messages)
 
 
@@ -580,7 +601,8 @@ def rosetta_show_messages():
         try:
             _rosetta_close_messages()
         except Exception:
-            _rosetta_msg.update(lines=[], top=None, label=None, resume=None, was_paused=False)
+            _rosetta_msg.update(lines=[], top=None, label=None, resume=None, stop=None,
+                                was_paused=False)
         for text in lines:
             notifications.add("info", text)
 
@@ -603,12 +625,15 @@ def _rosetta_make_message_window():
     resume = tkinter.Button(row, text="Resume", state="disabled",
                             command=_rosetta_resume_from_messages)
     resume.pack(side="left", padx=4)
+    stop = tkinter.Button(row, text="Stop", state="disabled",
+                          command=_rosetta_stop_from_messages)
+    stop.pack(side="left", padx=4)
     ok = tkinter.Button(row, text="OK", default="active", command=_rosetta_close_messages)
     ok.pack(side="left", padx=4)
     top.bind("<Return>", lambda event: _rosetta_close_messages())
     top.bind("<Escape>", lambda event: _rosetta_close_messages())
     top.protocol("WM_DELETE_WINDOW", _rosetta_close_messages)
-    _rosetta_msg.update(top=top, label=label, resume=resume, was_paused=False)
+    _rosetta_msg.update(top=top, label=label, resume=resume, stop=stop, was_paused=False)
     top.update_idletasks()
     x = root_window.winfo_rootx() + (root_window.winfo_width() - top.winfo_reqwidth()) // 2
     y = root_window.winfo_rooty() + (root_window.winfo_height() - top.winfo_reqheight()) // 3
