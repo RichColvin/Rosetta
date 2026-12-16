@@ -90,7 +90,8 @@ o<rosetta_thread> sub
       (DEBUG, Inside thread, %d#9 starts.)
     o303 endif
   o301 endif
-  (DEBUG, Click Resume to cut the thread, or Stop to cancel.)
+  (DEBUG, Click Resume to cut the thread, Stop to cancel, or OK to close this window.)
+  (DEBUG, After OK, start the cut with the Pause/Resume button on AXIS's toolbar - or press S.)
   M0
 
   #<start> = 0

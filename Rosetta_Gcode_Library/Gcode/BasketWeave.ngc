@@ -153,7 +153,8 @@ o02 else
 o02 endif
 (DEBUG, Ensure cutter is placed at starting position on C and Z axes)
 (DEBUG, Ensure cutter is #6 out on the X axis from the surface)
-(DEBUG, Click the resume button when ready to start)
+(DEBUG, Click Resume when ready to start, Stop to cancel, or OK to close this window.)
+(DEBUG, After OK, start with the Pause/Resume button on AXIS's toolbar - or press S.)
 M0
 
 ( C direction for re-positioning; reversed for each Row of Patterns     )

@@ -89,8 +89,7 @@
 #         button reads pressed
 #   1.4 - 16 December 2026 - (MSG, ...) and (DEBUG, ...) lines open a
 #         window with Resume and OK; then a Stop button (AXIS's own
-#         Stop), lines without the leading space LinuxCNC keeps, and
-#         a note saying what OK does
+#         Stop) and lines without the leading space LinuxCNC keeps
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -471,9 +470,7 @@ def run_warn():
 # Stop, so library programs and the threading checklist can say "Stop
 # to cancel" and mean a button in front of the operator) and OK (just
 # closes it; Return and Escape do the same, so a keypress never starts
-# or stops the machine). A small note under the lines says what OK
-# will do (leave the program paused, let it carry on, or just close),
-# kept up to date with the program's state (ROSETTA_OK_NOTES). The window doesn't block AXIS - Stop, Pause and the
+# or stops the machine). The window doesn't block AXIS - Stop, Pause and the
 # rest still work while it's open - and it closes itself if the
 # program is resumed or stopped some other way after it paused.
 #
@@ -485,15 +482,8 @@ def run_warn():
 # ---------------------------------------------------------------------
 ROSETTA_MESSAGE_GATHER_MS = 400
 ROSETTA_MESSAGE_POLL_MS = 250
-# The note under the lines, by the program's state.
-ROSETTA_OK_NOTES = {
-    "paused": "OK closes this window and leaves the program paused.  "
-              "AXIS's own Resume and Stop still work.",
-    "running": "OK closes this window.  The program carries on.",
-    "idle": "OK closes this window.",
-}
 _rosetta_msg = {"lines": [], "gather": None, "top": None, "label": None,
-                "resume": None, "stop": None, "note": None, "was_paused": False}
+                "resume": None, "stop": None, "was_paused": False}
 _rosetta_msg_stat = linuxcnc.stat()
 
 
@@ -547,7 +537,7 @@ def _rosetta_program_busy():
 
 def _rosetta_close_messages():
     top = _rosetta_msg["top"]
-    _rosetta_msg.update(lines=[], top=None, label=None, resume=None, stop=None, note=None,
+    _rosetta_msg.update(lines=[], top=None, label=None, resume=None, stop=None,
                         was_paused=False)
     if top is not None:
         top.destroy()
@@ -591,9 +581,6 @@ def _rosetta_poll_messages():
         return
     _rosetta_msg["resume"].configure(state="normal" if paused else "disabled")
     _rosetta_msg["stop"].configure(state="normal" if busy else "disabled")
-    note = ROSETTA_OK_NOTES["paused" if paused else "running" if busy else "idle"]
-    if _rosetta_msg["note"].cget("text") != note:
-        _rosetta_msg["note"].configure(text=note)
     top.after(ROSETTA_MESSAGE_POLL_MS, _rosetta_poll_messages)
 
 
@@ -614,7 +601,7 @@ def rosetta_show_messages():
         try:
             _rosetta_close_messages()
         except Exception:
-            _rosetta_msg.update(lines=[], top=None, label=None, resume=None, stop=None, note=None,
+            _rosetta_msg.update(lines=[], top=None, label=None, resume=None, stop=None,
                                 was_paused=False)
         for text in lines:
             notifications.add("info", text)
@@ -633,9 +620,6 @@ def _rosetta_make_message_window():
     label = tkinter.Label(top, text="\n\n".join(_rosetta_msg["lines"]), wraplength=480,
                           justify="left", font=("Helvetica", 14))
     label.pack(padx=20, pady=(20, 12), anchor="w")
-    note = tkinter.Label(top, text="", wraplength=480, justify="left",
-                         font=("Helvetica", 11), fg="#555555")
-    note.pack(padx=20, pady=(0, 8), anchor="w")
     row = tkinter.Frame(top)
     row.pack(padx=16, pady=(0, 16), anchor="e")
     resume = tkinter.Button(row, text="Resume", state="disabled",
@@ -649,8 +633,7 @@ def _rosetta_make_message_window():
     top.bind("<Return>", lambda event: _rosetta_close_messages())
     top.bind("<Escape>", lambda event: _rosetta_close_messages())
     top.protocol("WM_DELETE_WINDOW", _rosetta_close_messages)
-    _rosetta_msg.update(top=top, label=label, resume=resume, stop=stop, note=note,
-                        was_paused=False)
+    _rosetta_msg.update(top=top, label=label, resume=resume, stop=stop, was_paused=False)
     top.update_idletasks()
     x = root_window.winfo_rootx() + (root_window.winfo_width() - top.winfo_reqwidth()) // 2
     y = root_window.winfo_rooty() + (root_window.winfo_height() - top.winfo_reqheight()) // 3
