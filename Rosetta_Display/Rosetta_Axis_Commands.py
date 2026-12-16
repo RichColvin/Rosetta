@@ -53,6 +53,11 @@
 #   instead of AXIS's "Bad character" error, and Run/Step are refused -
 #   see "Axes a program uses that this session doesn't have" below.
 #
+#   G-code messages in a window (16 December 2026, Rich): a program's
+#   (MSG, ...) and (DEBUG, ...) lines open a window over AXIS, with
+#   Resume and OK buttons, instead of a note in the corner of the
+#   preview - see "G-code messages in a window" below.
+#
 #   How a move is seen: the preview (rs274.glcanon) lists every
 #   traverse, feed and arc segment with its start and end in all nine
 #   axes (X Y Z A B C U V W). An axis counts as moved if any segment
@@ -82,6 +87,8 @@
 #         doesn't have get an explanation and can't be run
 #   1.3 - 13 November 2026 - Run is refused while the external Pause
 #         button reads pressed
+#   1.4 - 16 December 2026 - (MSG, ...) and (DEBUG, ...) lines open a
+#         window with Resume and OK
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -442,3 +449,173 @@ def run_warn():
         except Exception:
             pass
     return result
+
+
+# ---------------------------------------------------------------------
+# G-code messages in a window (16 December 2026, Rich)
+#
+# A program's (MSG, ...) and (DEBUG, ...) lines reach AXIS as
+# "operator display" messages, which AXIS shows only as small notes in
+# the corner of the preview - easy to miss when they're telling the
+# operator to set something up before an M0. Here they open a window
+# instead, centred over AXIS, with every line that arrives together
+# (within ROSETTA_MESSAGE_GATHER_MS) in one window; lines arriving
+# while it's open are added to it.
+#
+# Its buttons: Resume (only usable while the program is paused, e.g.
+# at the M0 after the messages - the same as AXIS's own Resume, but
+# refused while the external Pause button reads pressed) and OK (just
+# closes it; Return and Escape do the same, so a keypress never starts
+# the machine). The window doesn't block AXIS - Stop, Pause and the
+# rest still work while it's open - and it closes itself if the
+# program is resumed or stopped some other way after it paused.
+#
+# Only operator display messages are moved: errors, and the notes
+# Rosetta's panel sends (text_msg / error_msg, e.g. the Raspberry Pi
+# temperature warnings), stay in AXIS's notification area. AXIS's own
+# error_task (axis.py, LinuxCNC 2.9) is replaced by
+# rosetta_error_task, which does the same for everything else.
+# ---------------------------------------------------------------------
+ROSETTA_MESSAGE_GATHER_MS = 400
+ROSETTA_MESSAGE_POLL_MS = 250
+_rosetta_msg = {"lines": [], "gather": None, "top": None, "label": None,
+                "resume": None, "was_paused": False}
+_rosetta_msg_stat = linuxcnc.stat()
+
+
+def rosetta_error_task():
+    '''
+    AXIS's LivePlotter.error_task, with (MSG,...)/(DEBUG,...) lines sent
+    to rosetta_queue_message instead of the notification area.
+    '''
+    try:
+        error = e.poll()
+        while error:
+            kind, text = error
+            if kind in (linuxcnc.NML_ERROR, linuxcnc.OPERATOR_ERROR):
+                notifications.add("error", text)
+            elif kind == linuxcnc.OPERATOR_DISPLAY:
+                try:
+                    rosetta_queue_message(text)
+                except Exception:
+                    print(traceback.format_exc(), file=sys.stderr)
+                    notifications.add("info", text)
+            else:
+                notifications.add("info", text)
+            error = e.poll()
+    finally:
+        live_plotter.error_after = live_plotter.win.after(200, live_plotter.error_task)
+
+
+def rosetta_queue_message(text):
+    _rosetta_msg["lines"].append(text)
+    if _rosetta_msg["top"] is not None:
+        _rosetta_msg["label"].configure(text="\n\n".join(_rosetta_msg["lines"]))
+    elif _rosetta_msg["gather"] is None:
+        _rosetta_msg["gather"] = root_window.after(ROSETTA_MESSAGE_GATHER_MS,
+                                                   rosetta_show_messages)
+
+
+def _rosetta_program_paused():
+    st = _rosetta_msg_stat
+    st.poll()
+    return bool(st.paused) and st.task_mode in (linuxcnc.MODE_AUTO, linuxcnc.MODE_MDI)
+
+
+def _rosetta_close_messages():
+    top = _rosetta_msg["top"]
+    _rosetta_msg.update(lines=[], top=None, label=None, resume=None, was_paused=False)
+    if top is not None:
+        top.destroy()
+
+
+def _rosetta_resume_from_messages():
+    if not _rosetta_program_paused():
+        return
+    if rosetta_pause_button_pressed():
+        root_window.tk.call("nf_dialog", ".error", "Pause button pressed",
+                            "The Pause button is pressed or disconnected.  Release it, "
+                            "or check its plug and wiring, then click Resume again.",
+                            "warning", 0, "OK")
+        return
+    _rosetta_close_messages()
+    commands.task_resume()
+
+
+def _rosetta_poll_messages():
+    '''
+    While the window is open: Resume usable only while paused; close
+    the window once a pause it saw has ended (resumed or stopped).
+    '''
+    top = _rosetta_msg["top"]
+    if top is None:
+        return
+    try:
+        paused = _rosetta_program_paused()
+    except Exception:
+        paused = False
+    if paused:
+        _rosetta_msg["was_paused"] = True
+    elif _rosetta_msg["was_paused"]:
+        _rosetta_close_messages()
+        return
+    _rosetta_msg["resume"].configure(state="normal" if paused else "disabled")
+    top.after(ROSETTA_MESSAGE_POLL_MS, _rosetta_poll_messages)
+
+
+def rosetta_show_messages():
+    '''
+    Opens the window for the lines gathered so far; if it can't be
+    made, they go to AXIS's notification area as before, so nothing is
+    lost.
+    '''
+    _rosetta_msg["gather"] = None
+    if not _rosetta_msg["lines"] or _rosetta_msg["top"] is not None:
+        return
+    try:
+        _rosetta_make_message_window()
+    except Exception:
+        print(traceback.format_exc(), file=sys.stderr)
+        lines = _rosetta_msg["lines"]
+        try:
+            _rosetta_close_messages()
+        except Exception:
+            _rosetta_msg.update(lines=[], top=None, label=None, resume=None, was_paused=False)
+        for text in lines:
+            notifications.add("info", text)
+
+
+def _rosetta_make_message_window():
+    '''
+    The "Message from the program" window, holding every line gathered
+    so far. Not modal: AXIS stays usable underneath it.
+    '''
+    import tkinter
+    top = tkinter.Toplevel(root_window)
+    top.title("Message from the program")
+    top.transient(root_window)
+    top.resizable(False, False)
+    label = tkinter.Label(top, text="\n\n".join(_rosetta_msg["lines"]), wraplength=480,
+                          justify="left", font=("Helvetica", 14))
+    label.pack(padx=20, pady=(20, 12), anchor="w")
+    row = tkinter.Frame(top)
+    row.pack(padx=16, pady=(0, 16), anchor="e")
+    resume = tkinter.Button(row, text="Resume", state="disabled",
+                            command=_rosetta_resume_from_messages)
+    resume.pack(side="left", padx=4)
+    ok = tkinter.Button(row, text="OK", default="active", command=_rosetta_close_messages)
+    ok.pack(side="left", padx=4)
+    top.bind("<Return>", lambda event: _rosetta_close_messages())
+    top.bind("<Escape>", lambda event: _rosetta_close_messages())
+    top.protocol("WM_DELETE_WINDOW", _rosetta_close_messages)
+    _rosetta_msg.update(top=top, label=label, resume=resume, was_paused=False)
+    top.update_idletasks()
+    x = root_window.winfo_rootx() + (root_window.winfo_width() - top.winfo_reqwidth()) // 2
+    y = root_window.winfo_rooty() + (root_window.winfo_height() - top.winfo_reqheight()) // 3
+    top.geometry("+%d+%d" % (max(x, 0), max(y, 0)))
+    top.lift()
+    ok.focus_set()
+    _rosetta_poll_messages()
+
+
+live_plotter.error_task = rosetta_error_task
