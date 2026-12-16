@@ -60,7 +60,6 @@
 (       is set in Rosetta on the Settings screen.                       )
 (     - Check that backlash for this axis is set appropriately. This    ) 
 (       is set in Rosetta on the Settings screen.                       )
-#40 = 02.00      (Feed rate for Z reposition move, in/min or mm/min     )
 
 ( C Axis                                                                )
 (   Set the start position for C so that it is where you wish to begin  )
@@ -69,7 +68,6 @@
 (       is set in Rosetta on the Settings screen.                       )
 (     - Check that backlash for this axis is set appropriately. This    ) 
 (       is set in Rosetta on the Settings screen.                       )
-#30 = 600.00     (Feed rate for C reposition move, in/min or mm/min     )
 
 ( C & Z Axes - Synchronized Movements                                   )
 #50 = 10.00      (Feed, synchronized cutting move, in/min or mm/min     )
@@ -157,11 +155,6 @@ o02 endif
 (DEBUG, Ensure cutter is #6 out on the X axis from the surface)
 (DEBUG, Click the resume button when ready to start)
 M0
-
-( Make 1st pass around -------------------------------------------------)
-G1 X[-[#5 + #6]] F#21             (Plunge cutter into workpiece         )
-o100 call [#102] [#103] [#50] [#7] [#2] [1]
-G1 X[#5 + #6] F#20                (Withdraw cutter from workpiece       )
 
 ( C direction for re-positioning; reversed for each Row of Patterns     )
 #104 = 1
