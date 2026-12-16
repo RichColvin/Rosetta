@@ -50,7 +50,8 @@
 #   1.9 - 11 December 2026 - Threading's Chamfer (start, finish or
 #         both) and Chamfer depth
 #   1.10 - 16 December 2026 - the progress bar says "no progress
-#          shown" when the estimate gives up
+#          shown" when the estimate gives up; Cut Thread says to
+#          check the message window (its checklist) and click Resume
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -3704,7 +3705,9 @@ class HandlerClass:
         self._thread_chamfer = chamfer
         self._thread_running = True
         self._thread_last_code = 0
-        self._thread_show_status("Starting...")
+        # rosetta_thread.ngc first shows a checklist in AXIS's message
+        # window and waits at M0 (16 December 2026).
+        self._thread_show_status("Check the message window, then click Resume.")
         self._start_polled_mdi(widget, gcode, self._thread_finished,
                                self._mdi_progress_start("Threading", passes=passes,
                                                         starts=starts, spring=spring,

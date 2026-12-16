@@ -3,6 +3,9 @@
 ; Created 24 September 2026
 ; Modified 11 December 2026 - no final 360 deg turn of C with one start;
 ;   optional edge chamfer at the thread's start, finish or both
+; Modified 16 December 2026 - before anything moves, a checklist in
+;   (DEBUG, ...) lines and an M0: Rosetta_Axis_Commands.py shows them in
+;   AXIS's message window, whose Resume (or AXIS's own) starts the cut
 ;
 ; Cuts the same passes LinuxCNC's G76 would - first pass at depth J,
 ; each later pass J deeper (G76's default R1.0 constant-depth degression,
@@ -62,6 +65,33 @@ o<rosetta_thread> sub
   o100 endif
   G8 G91 G94
   M68 E0 Q0
+
+  ; The operator's checklist (Rich, 16 December 2026) - in the units
+  ; the panel shows, then wait at M0 for Resume (Stop cancels).
+  #<length> = ABS[#3]
+  (DEBUG, Before cutting the thread, check:)
+  o300 if [#13 EQ 21]
+    (DEBUG, The cutter is at the start of the thread, %.3f#2 mm off the work surface.)
+    (DEBUG, Thread length %.3f#<length> mm, final depth %.3f#7 mm.)
+  o300 else
+    (DEBUG, The cutter is at the start of the thread, %.4f#2 in off the work surface.)
+    (DEBUG, Thread length %.4f#<length> in, final depth %.4f#7 in.)
+  o300 endif
+  o301 if [#1 LT 0]
+    o302 if [#9 EQ 1]
+      (DEBUG, Outside thread, one start.)
+    o302 else
+      (DEBUG, Outside thread, %d#9 starts.)
+    o302 endif
+  o301 else
+    o303 if [#9 EQ 1]
+      (DEBUG, Inside thread, one start.)
+    o303 else
+      (DEBUG, Inside thread, %d#9 starts.)
+    o303 endif
+  o301 endif
+  (DEBUG, Click Resume to cut the thread, or Stop to cancel.)
+  M0
 
   #<start> = 0
   o110 while [#<start> LT #9]
