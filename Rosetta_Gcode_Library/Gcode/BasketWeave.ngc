@@ -159,7 +159,12 @@ o02 endif
 M0
 
 ( Make 1st pass around -------------------------------------------------)
+G1 X[-[#5 + #6]] F#21             (Plunge cutter into workpiece         )
 o100 call [#102] [#103] [#50] [#7] [#2] [1]
+G1 X[#5 + #6] F#20                (Withdraw cutter from workpiece       )
+
+( C direction for re-positioning; reversed for each Row of Patterns     )
+#104 = 1
 
 ( Loop: repeat number of Rows of Patterns times ------------------------)
 #501 = 1
@@ -180,10 +185,11 @@ o01 while [#501 lt [#4 + 1]]
       ( If not the last pass, re-position the cutter for the next cut   )
       ( in the wave.                                                    )
       o0112 if [#502 lt #3]
-         o200 call [#102 / #3] [#103 / #3] [#51] [#7]
+         o200 call [#104 * #102 / #3] [#103 / #3] [#51] [#7]
       o0112 endif
       #502 = [#502 + 1]
    o011 endwhile
+   #104 = [-#104]                 (Reverse C re-positioning for next Row)
    #501 = [#501 + 1]
 o01 endwhile
 
