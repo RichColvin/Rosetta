@@ -47,6 +47,14 @@
 #
 #   Needs LinuxCNC running (INI_FILE_NAME in the environment, and its
 #   status for the tool table) - the panel's own environment has both.
+#
+#   It gives up after ESTIMATE_TIME_LIMIT_SECONDS (writing "gave_up"
+#   and no moves, so the panel shows no percentage), and stops at once
+#   if the panel that started it has gone. A program that never ends -
+#   BasketWeave.ngc 1.2 lost its loop counters, 16 December 2026 - kept
+#   this running at full speed on one core, using more memory all the
+#   time, long after LinuxCNC was closed, and the Pi overheated.
+#
 #   The first move is from where the machine is now, so the panel runs
 #   this as a program starts, not when it's loaded (a jog in between
 #   would change that move's length and shift every total after it).
@@ -60,6 +68,8 @@
 #
 # Version
 #   1.0 - 20 October 2026
+#   1.1 - 16 December 2026 - gives up after a time limit, and stops
+#         if the panel that started it has gone
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -100,6 +110,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 
 import gcode
 import linuxcnc
@@ -108,6 +119,11 @@ from rs274.interpret import Translated, ArcsToSegmentsMixin, StatMixin
 AXES = "XYZABCUVW"
 ANGULAR = (3, 4, 5)        # A, B, C positions in a 9-axis tuple
 TINY = 1e-9
+
+# Longest this may take. Ordinary programs take a few seconds; past
+# this the program is either very long or never ends (an o-word loop
+# whose counter never changes), and the panel shows no percentage.
+ESTIMATE_TIME_LIMIT_SECONDS = 120
 
 
 class EstimateCanon(Translated, ArcsToSegmentsMixin, StatMixin):
@@ -130,6 +146,9 @@ class EstimateCanon(Translated, ArcsToSegmentsMixin, StatMixin):
         self.lines = []
         self.lengths = []
         self.times = []
+        self.deadline = time.monotonic() + ESTIMATE_TIME_LIMIT_SECONDS
+        self.parent = os.getppid()
+        self.gave_up = None         # why it stopped early, if it did
 
     # Calls that need an answer or that matter here; everything else
     # the interpreter calls is accepted and ignored (__getattr__).
@@ -146,6 +165,18 @@ class EstimateCanon(Translated, ArcsToSegmentsMixin, StatMixin):
         pass
 
     def check_abort(self):
+        '''
+        Called by the interpreter as it goes, even in a loop that makes
+        no moves. Raising KeyboardInterrupt stops it, as AXIS's preview
+        does for its own time limit.
+        '''
+        if os.getppid() != self.parent:
+            self.gave_up = "the panel that started it has closed"
+            raise KeyboardInterrupt
+        if time.monotonic() > self.deadline:
+            self.gave_up = ("took longer than %d seconds - a very long program, "
+                            "or one that never ends" % ESTIMATE_TIME_LIMIT_SECONDS)
+            raise KeyboardInterrupt
         return False
 
     def __getattr__(self, name):
@@ -273,8 +304,15 @@ def main():
         code, seq = gcode.parse(program, canon, initcodes)
         if code > gcode.MIN_ERROR:
             result["error"] = "line %d: %s" % (seq, gcode.strerror(code))
+    except KeyboardInterrupt:
+        pass
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
+    if canon.gave_up:
+        if os.getppid() != canon.parent:
+            sys.exit(1)             # nobody to read the answer
+        result["gave_up"] = canon.gave_up
+        canon.lines, canon.lengths, canon.times = [], [], []
     result.update({"line": canon.lines, "length": canon.lengths, "time": canon.times})
 
     with open(output + ".part", "w") as f:

@@ -49,6 +49,8 @@
 #         E-stop button reads open (tripped, or not plugged in)
 #   1.9 - 11 December 2026 - Threading's Chamfer (start, finish or
 #         both) and Chamfer depth
+#   1.10 - 16 December 2026 - the progress bar says "no progress
+#          shown" when the estimate gives up
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -4105,6 +4107,10 @@ class HandlerClass:
                     data = json.load(f)
                 if data.get("error"):
                     print("Program progress: " + data["error"])
+                if data.get("gave_up"):
+                    print("Program progress: estimate gave up - " + data["gave_up"])
+                    if self._progress_run is not None:
+                        self._progress_run["no_estimate"] = True
                 if data["time"] and data["time"][-1] > 0:
                     self._progress_estimate = data
                     print("Program progress: %d moves, estimated %s"
@@ -4194,7 +4200,11 @@ class HandlerClass:
         self._progress_collect()
         data = self._progress_estimate
         if data is None:
-            self._progress_bar.set_text(self._progress_with_pass("Program 0% - working it out"))
+            if run.get("no_estimate"):
+                text = "Program running - no progress shown"
+            else:
+                text = "Program 0% - working it out"
+            self._progress_bar.set_text(self._progress_with_pass(text))
             return
         if run["part_way"] is None and run["first_line"]:
             run["part_way"] = run["first_line"] not in data["line"][:PROGRESS_START_MOVES]
