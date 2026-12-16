@@ -108,13 +108,13 @@ o100 sub
    o101 while [#199 lt [#5 + 1]]
       o102 if [#4 eq 1]            (Starting on the headstock side      )
          o1021 if [#6 eq 1]
-            G1 C[#1] Z[#2] F[#3]
             G1 C[#1] Z[-#2] F[#3]
+            G1 C[#1] Z[#2] F[#3]
          o1021 endif
       o102 else                    (Starting on the tailstock side      )
          o1022 if [#6 eq 1]
-            G1 C[#1] Z[-#2] F[#3]
             G1 C[#1] Z[#2] F[#3]
+            G1 C[#1] Z[-#2] F[#3]
          o1022 endif
      o102 endif
      #199 = [#199 + 1]
