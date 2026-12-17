@@ -13,6 +13,8 @@
 ( BASKET WEAVE PATTERN                                                  )
 (=======================================================================)
 ( Version 1.0, 17 December 2026, R. Colvin                              )
+( Compatibility: No issues with any version of Rosetta have been        )
+(   identified.                                                         )
 (=======================================================================)
 ( Gcode for use on a rose engine using the Rosetta configuration of     )
 ( LinuxCNC.  Licensing for the use of this program is at the bottom of  )
