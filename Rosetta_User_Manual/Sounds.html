@@ -33,13 +33,13 @@
 <p class="vspace"><span class="rosetta">Rosetta</span> is setup to make these sounds when certain conditions.
 </p>
 <h1 id="The-Sounds-and-What-Makes-Them-Happen">The Sounds and What Makes Them Happen</h1>
-<table border="1" style="margin-bottom: 24px; margin-top: 6px;" width="100%"><tr><td align="center" bgcolor="#00416a" rowspan="2" valign="bottom" width="24%"> <span style="color: white;"> <strong>Sound</strong></span>
-</td><td align="center" bgcolor="#00416a" rowspan="2" valign="bottom" width="33%"> <span style="color: white;"> <strong>Sounds when</strong></span>
-</td><td align="center" bgcolor="#00416a" rowspan="2" valign="bottom" width="33%"> <span style="color: white;"> <strong>Does not sound when</strong></span>
-</td><td align="center" bgcolor="#00416a" colspan="3" valign="bottom"> <span style="color: white;"> <strong>Can be Played On</strong></span>
-</td></tr><tr><td align="center" bgcolor="#00416a" valign="bottom" width="65px"> <span style="color: white;"> <strong>Signal Tower</strong></span>
-</td><td align="center" bgcolor="#00416a" valign="bottom" width="65px"> <span style="color: white;"> <strong>Monitor Speaker</strong></span>
-</td><td align="center" bgcolor="#00416a" valign="bottom" width="65px"> <span style="color: white;"> <strong>Both</strong></span>
+<table border="1" style="margin-bottom: 24px; margin-top: 6px;" width="100%"><tr><td align="center" bgcolor="#191970" rowspan="2" valign="bottom" width="24%"> <span style="color: white;"> <strong>Sound</strong></span>
+</td><td align="center" bgcolor="#191970" rowspan="2" valign="bottom" width="33%"> <span style="color: white;"> <strong>Sounds when</strong></span>
+</td><td align="center" bgcolor="#191970" rowspan="2" valign="bottom" width="33%"> <span style="color: white;"> <strong>Does not sound when</strong></span>
+</td><td align="center" bgcolor="#191970" colspan="3" valign="bottom"> <span style="color: white;"> <strong>Can be Played On</strong></span>
+</td></tr><tr><td align="center" bgcolor="#191970" valign="bottom" width="65px"> <span style="color: white;"> <strong>Signal Tower</strong></span>
+</td><td align="center" bgcolor="#191970" valign="bottom" width="65px"> <span style="color: white;"> <strong>Monitor Speaker</strong></span>
+</td><td align="center" bgcolor="#191970" valign="bottom" width="65px"> <span style="color: white;"> <strong>Both</strong></span>
 </td></tr><tr><td style="padding-left: 5px; vertical-align: top;" valign="top"> <strong>Fault siren</strong>
 <p class="vspace">One steady, 3-second sound
 </p></td><td style="padding-left: 5px; vertical-align: top;" valign="top">
@@ -96,7 +96,7 @@
 <h1 id="Notes">Notes</h1>
 <ol><li value="1"> <a id="Note_01"></a>The default gcode directory which is checked is:
 </li></ol>
-<table border="0" style="width: calc(100% - 100px); margin-left: 50px;"><tr><td style="font-family: Courier;" valign="top"> ~/<wbr>linuxcnc/<wbr>configs/<wbr>Rosetta/<wbr>gcode/
+<table border="0" style="width: calc(100% - 100px); margin-left: 50px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top"> ~/<wbr>linuxcnc/<wbr>configs/<wbr>Rosetta/<wbr>gcode/
 </td></tr></table>
 <ol><li value="2"> <a id="Note_02"></a>This is due to these conditions for sounding an error are identified before LinuxCNC has started up and loaded the HAL; thusly, there is no ability to send a sound to the signal tower.
 </li><li value="3"> <a id="Note_03"></a>The sound heard from the signal tower will typically be different from the sound heard on the monitor speaker.  This is because there are options for changing the tone and/or harmonics on the monitor’s speaker, and these are not available on the signal tower (which is either on or off).

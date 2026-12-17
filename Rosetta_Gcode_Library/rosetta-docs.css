@@ -20,6 +20,17 @@
   src: url("fonts/LibreBaskerville-Italic.ttf") format("truetype");
   font-weight: 400 700; font-style: italic; font-display: swap;
 }
+/* The text font, Libre Caslon Text (Colvin Tools house style), also from fonts/. */
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/LibreCaslonText.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/LibreCaslonText-Italic.woff2") format("woff2");
+  font-weight: 400 700; font-style: italic; font-display: swap;
+}
 .rosetta { font-family: "Libre Baskerville", Baskerville, Georgia, serif; font-size: .95em; line-height: 1; }
 
 :root {
@@ -41,7 +52,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--backdrop);
-  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", Arial, sans-serif;
+  font: 17px/1.55 "Libre Caslon Text", "Big Caslon", Georgia, serif;
 }
 
 /* Hyphenation, as in the Sharpening Handbook: on for running text
@@ -139,7 +150,7 @@ h4 { font-size: 18px; }
 p { margin: .6em 0; }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 1.4em 0; clear: both; }
 img { max-width: 100%; height: auto; }
-code, pre, kbd { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: .92em; }
+code, pre, kbd { font-family: "Courier New", "DejaVu Sans Mono", monospace; font-size: .92em; }
 pre { background: var(--panel); padding: 12px 14px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; }
 
 /* "On this page" */

@@ -30,13 +30,13 @@
   <div class="content">
 
 <h1 id="Axes-Colors">Axes Colors</h1>
-<table style="border-collapse: collapse; border: 1px solid black; margin-right: 15px; margin-bottom: 12px; float: left;"><tr><td align="center" bgcolor="#00416a" rowspan="2" style="border: 1px solid black;" valign="bottom" width="60px"> <span style="color: white;"> <strong>Color</strong></span>
-</td><td align="center" bgcolor="#00416a" colspan="3" rowspan="2" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Axis</strong></span>
-</td><td align="center" bgcolor="#00416a" colspan="4" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Movement Control</strong></span>
-</td></tr><tr><td align="center" bgcolor="#00416a" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Neg</strong></span>
-</td><td align="center" bgcolor="#00416a" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Pos</strong></span>
-</td><td align="center" bgcolor="#00416a" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Neg</strong></span>
-</td><td align="center" bgcolor="#00416a" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Pos</strong></span>
+<table style="border-collapse: collapse; border: 1px solid black; margin-right: 15px; margin-bottom: 12px; float: left;"><tr><td align="center" bgcolor="#191970" rowspan="2" style="border: 1px solid black;" valign="bottom" width="60px"> <span style="color: white;"> <strong>Color</strong></span>
+</td><td align="center" bgcolor="#191970" colspan="3" rowspan="2" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Axis</strong></span>
+</td><td align="center" bgcolor="#191970" colspan="4" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Movement Control</strong></span>
+</td></tr><tr><td align="center" bgcolor="#191970" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Neg</strong></span>
+</td><td align="center" bgcolor="#191970" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Pos</strong></span>
+</td><td align="center" bgcolor="#191970" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Neg</strong></span>
+</td><td align="center" bgcolor="#191970" style="border: 1px solid black;" valign="bottom"> <span style="color: white;"> <strong>Pos</strong></span>
 </td></tr><tr><td style="border: 1px solid black; vertical-align: middle; padding: 5px;" valign="top"> <span style="color: #E5A50A;">Yellow</span>
 </td><td style="border: 1px solid black; width: 30px; text-align: center; vertical-align: middle;" valign="top"> <span style="color: #E5A50A;"><strong><span class="pmL1">X</span></strong></span>
 </td><td style="border: 1px solid black; width: 30px; text-align: center; vertical-align: middle;" valign="top"> <span style="color: #E5A50A;"><strong><span class="pmL1">U</span></strong></span>
@@ -72,7 +72,7 @@
 </p>
 <p class="vspace">Every axis has a row of controls on the user screens, but only the <a href="AxisSelection.html">axes selected for use</a> can be operated - the others are grayed out.  For example, in the screen shown below, the user has selected to use the X, Z, U, V, W, and C axes, so the A and B rows are grayed out.
 </p>
-<p class="vspace">The table at the bottom of the user screen titled, <span style="color: #00008b;"> Axis Assignments</span>, shows the current axis assignments.  It is updated the next time <span class="rosetta">Rosetta</span> is started after the selected axes are changed.
+<p class="vspace">The table at the bottom of the user screen titled, <span style="color: #191970;"> Axis Assignments</span>, shows the current axis assignments.  It is updated the next time <span class="rosetta">Rosetta</span> is started after the selected axes are changed.
 </p>
 
 <table border="0" width="100%"><tr><td valign="top">
@@ -102,13 +102,13 @@ With LinuxCNC, synchronized motion of the spindles cannot be achieved using Sp0 
 <h2 id="Using-the-Sync-Move-Tab">Using the Sync Move Tab</h2>
 <p>To drive synchronized movement on selected axes, follow these steps:
 </p>
-<table border="1" width="100%"><tr><td style="width: 20px; background-color: #00008b; vertical-align: bottom; text-align: center;" valign="top"> <span style="color: white;"> Step</span>
-</td><td style="background-color: #00008b; vertical-align: bottom; text-align: center;" valign="top"> <span style="color: white;"> Action</span>
-</td><td style="width: 30px; background-color: #00008b; vertical-align: bottom; text-align: center;" valign="top"> <span style="color: white;"> Value Saved?</span>
+<table border="1" width="100%"><tr><td style="width: 20px; background-color: #191970; vertical-align: bottom; text-align: center;" valign="top"> <span style="color: white;"> Step</span>
+</td><td style="background-color: #191970; vertical-align: bottom; text-align: center;" valign="top"> <span style="color: white;"> Action</span>
+</td><td style="width: 30px; background-color: #191970; vertical-align: bottom; text-align: center;" valign="top"> <span style="color: white;"> Value Saved?</span>
 </td></tr><tr><td style="vertical-align: top; text-align: center;" valign="top"> 1
 </td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> The axis must be ENAbled. (This can be done automatically if <strong>Axis Not Enabled</strong> is set to <strong>Enable it automatically</strong>.)
 <p class="vspace">The ENAble status for an axis is not saved when exiting <span class="rosetta">Rosetta</span>.  It will always default to not enabled.
-</p></td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: red;">No</span>
+</p></td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: #CD3C21;">No</span>
 </td></tr><tr><td style="vertical-align: top; text-align: center;" valign="top"> 2
 </td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> The feed rate for each axis must be a non-zero, positive number.  
 <p class="vspace">Note:  all the selected axes start and finish together.  The move takes as long as whichever axis needs the most time at its own feed rate, so no axis moves faster than the feed rate you set for it.
@@ -144,7 +144,7 @@ With LinuxCNC, synchronized motion of the spindles cannot be achieved using Sp0 
 </p>
 <p class="vspace">You can turn the machine off, or press E-Stop, while the move is paused (for example, to replace a broken belt).  When the machine is back on, <strong>Continue</strong> still finishes the move from where the axes stopped.
 </p>
-<p class="vspace"><span style="color: red;"><strong>Do not move an axis of a paused Sync Move (by jogging, indexing, or running a program) unless you mean to leave its path.</strong></span> <strong>Continue</strong> goes straight from wherever the axes are to the Sync Move's end point.  If an axis was moved off the path, <span class="rosetta">Rosetta</span> says which one and asks before continuing; choose <strong>Return to Start</strong> instead if you are not sure the way is clear.
+<p class="vspace"><span style="color: #CD3C21;"><strong>Do not move an axis of a paused Sync Move (by jogging, indexing, or running a program) unless you mean to leave its path.</strong></span> <strong>Continue</strong> goes straight from wherever the axes are to the Sync Move's end point.  If an axis was moved off the path, <span class="rosetta">Rosetta</span> says which one and asks before continuing; choose <strong>Return to Start</strong> instead if you are not sure the way is clear.
 </p>
 <p class="vspace"><strong><ins>Notes</ins>:</strong>
 </p><ol><li>Stopping a Sync Move with LinuxCNC's own <strong>Stop</strong> button (or the Esc key) also lets you use <strong>Continue</strong> or <strong>Return to Start</strong> afterwards.

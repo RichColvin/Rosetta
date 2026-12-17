@@ -41,7 +41,7 @@
 <p class="vspace">Under each axis's name is the channel it is plugged into, as set on the <a href="AxisSelection.html">Axis Selection</a> page - for example, <strong>Ch 02</strong>.  <strong>no channel</strong> means the axis is not assigned to a channel, and <strong>(off)</strong> means its channel is in the expansion box, which is not ticked as connected.
 </p>
 <h2 id="Scale-Calculator">Scale Calculator</h2>
-<p>The rows above <strong>Scale Used</strong>, those with a coloured background, are used to work out what Scale Used should be based on how the axis is built.  They are only a calculator:  LinuxCNC never uses them.  Instead, it uses the value in <b>Scale Used</b>.  Each value is saved as soon as you change it.
+<p>The rows above <strong>Scale Used</strong>, those with a colored background, are used to work out what Scale Used should be based on how the axis is built.  They are only a calculator:  LinuxCNC never uses them.  Instead, it uses the value in <b>Scale Used</b>.  Each value is saved as soon as you change it.
 </p><ul><li><strong>Pulses / rev</strong> - the microsteps per motor turn that the axis's stepper drive is set to, by its switches SW5-SW8 (see <a href="SwitchSettingsOnTheDM542Ts.html">Switch Settings on the DM542Ts</a>).
 </li><li><strong>Gearing Ratio</strong> - how many times the motor turns for one turn of the leadscrew, the rotary axis, or the spindle.  For a 9:1 gearing ratio, enter 9; if the motor drives it directly, enter 1.  It stays blank until you enter it.
 </li><li><strong>Leadscrew Movement / rev</strong> (linear axes only) - how far one turn of the leadscrew moves the slide.  Enter it as the leadscrew gives it and choose <strong>in</strong> or <strong>mm</strong> beside it - for example 0.1 in for a 10 TPI Hardinge cross slide, or 2 mm for a metric leadscrew.  Each axis has its own choice, whatever the Measurement System; Calculated Scale is worked out in the Measurement System's units.  For a leadscrew with more than one start, this is the thread pitch times the number of starts.
@@ -60,8 +60,8 @@
 <table class="equation"><tr><td class="eq-lhs"><math display="inline"><mstyle displaystyle="true"><mrow><mtext>Calculated</mtext><mspace width="0.167em"></mspace><mtext>Scale</mtext></mrow></mstyle></math></td><td class="eq-rhs"><math display="inline"><mstyle displaystyle="true"><mrow><mo>=</mo><mfrac><mn>1,600</mn><mn>2</mn></mfrac></mrow></mstyle></math></td></tr><tr><td class="eq-lhs"></td><td class="eq-rhs"><math display="inline"><mstyle displaystyle="true"><mrow><mo>=</mo><mn>800</mn><mspace width="0.167em"></mspace><mfrac><mtext>pulses</mtext><mtext>mm</mtext></mfrac></mrow></mstyle></math></td></tr><tr><td class="eq-lhs"></td><td class="eq-rhs"><math display="inline"><mstyle displaystyle="true"><mrow><mo>=</mo><mn>800</mn><mspace width="0.167em"></mspace><mfrac><mtext>pulses</mtext><mtext>mm</mtext></mfrac><mspace width="0.3em"></mspace><mo>×</mo><mspace width="0.3em"></mspace><mn>25.4</mn><mspace width="0.167em"></mspace><mfrac><mtext>mm</mtext><mtext>in</mtext></mfrac></mrow></mstyle></math></td></tr><tr><td class="eq-lhs"></td><td class="eq-rhs"><math display="inline"><mstyle displaystyle="true"><mrow><mo>=</mo><mn>20,320</mn><mspace width="0.167em"></mspace><mfrac><mtext>pulses</mtext><mtext>in</mtext></mfrac></mrow></mstyle></math></td></tr></table>
 <p class="vspace">The scale calculator's values are saved with each axis, so <strong>Export</strong> and <strong>Import</strong> (and Save All Settings As / Load) carry them with the axis's other settings - handy when one axis drives different devices, such as a cross slide one day and a curvilinear slide the next.
 </p>
-<ul><li><span style="color: red;">Do not forget to click Save All Settings after Use.</span>  Like the other values on this page, Scale Used is only kept when you click <strong>Save All Settings</strong>.
-</li><li><span style="color: red;">Do not change Pulses / rev here without setting the drive's switches to match.</span>  Changing it here changes nothing on the drive - it only changes Calculated Scale.
+<ul><li><span style="color: #CD3C21;">Do not forget to click Save All Settings after Use.</span>  Like the other values on this page, Scale Used is only kept when you click <strong>Save All Settings</strong>.
+</li><li><span style="color: #CD3C21;">Do not change Pulses / rev here without setting the drive's switches to match.</span>  Changing it here changes nothing on the drive - it only changes Calculated Scale.
 </li></ul><p class="note"><strong>Note:</strong> Calculated Scale is a starting point.  Once an axis has been checked by measuring (see <a href="ScaleSettingsForADevice.html">Scale Settings for a Device</a>), Scale Used may be a little different from it - that is expected.  If they are more than 5% apart, the warnings line says so (see below).
 </p>
 <p class="vspace"><a id="Scale"></a>
@@ -83,9 +83,9 @@
 </td></tr></table>
 
 <h4>Example 1:  6,400 Microsteps per Revolution</h4>
-<table border="1" cellpadding="5" style="border-collapse: collapse; margin-left: 40px;"><tr><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>Example</strong></span>
-</td><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>Scale</strong></span>
-</td><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>Fastest speed</strong></span>
+<table border="1" cellpadding="5" style="border-collapse: collapse; margin-left: 40px;"><tr><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Example</strong></span>
+</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Scale</strong></span>
+</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Fastest speed</strong></span>
 </td></tr><tr><td valign="top"> Axis X which has 
 <ul style="margin-top: 0; margin-bottom: 0;">
 <li>6:1 gearing ratio</li>
@@ -102,9 +102,9 @@
 </td></tr></table>
 
 <h4>Example 2:  1,600 Microsteps per Revolution</h4>
-<table border="1" cellpadding="5" style="border-collapse: collapse; margin-left: 40px;"><tr><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>Example</strong></span>
-</td><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>Scale</strong></span>
-</td><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>Fastest speed</strong></span>
+<table border="1" cellpadding="5" style="border-collapse: collapse; margin-left: 40px;"><tr><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Example</strong></span>
+</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Scale</strong></span>
+</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Fastest speed</strong></span>
 </td></tr><tr><td valign="top"> Axis X which has 
 <ul style="margin-top: 0; margin-bottom: 0;">
 <li>6:1 gearing ratio</li>
@@ -120,7 +120,7 @@
 </td></tr></table>
 <p class="vspace">If an axis's <strong>Max Speed</strong> is set to be more than the fastest speed shown in the tables above, the warnings line (see below) says <strong>Max Speed is more than the step timing allows at this Scale</strong>.  Either lower Max Speed, or set the drive to fewer microsteps (half the microsteps = half the Scale = twice the fastest speed) and change the Scale to match.
 </p>
-<ul><li><span style="color: red;">Do not change the microstep switches on a stepper drive without changing that axis's Scale to match.</span>  If you do, every move on that axis is the wrong size - half, or double, or maybe far more than what you want.
+<ul><li><span style="color: #CD3C21;">Do not change the microstep switches on a stepper drive without changing that axis's Scale to match.</span>  If you do, every move on that axis is the wrong size - half, or double, or maybe far more than what you want.
 </li></ul><p class="vspace">The microstep switches are <strong>SW5 - SW8</strong> on each stepper drive.  The setting for each number of microsteps is on page 6 of the <a class="online" href="https://rosetta.colvintools.com/Rosetta_Support_Manual/Images/DM542T_V4.0.pdf" rel="noopener" target="_blank" title="Opens on the Internet">User Manual for the DM542T</a> - see also <a href="SwitchSettingsOnTheDM542Ts.html">Switch Settings on the DM542Ts</a>.
 </p><p class="note"><strong>Note:</strong> Fewer microsteps let an axis go faster, but it moves less smoothly at slow speeds.  For most rose engine work - slow, smooth movement - leave the drives as they were set up.  If an axis needs to go faster, use the <a href="ScaleAndMicrosteps.html">Microstep Calculator</a> to choose the setting and the Scale to match.  The motor itself can also run out of torque at high speed, before this limit is reached.  To understand why, see <a class="online" href="https://otbok.info/index.php?n=Main.StepperMotor#Microstepping" rel="noopener" target="_blank" title="Opens on the Internet">Stepper Motor:  Microstepping and Speed</a> in the Ornamental Turning Book of Knowledge.
 </p>
@@ -160,7 +160,7 @@
 <p>Just under the Backlash row, each group has a line which is usually empty.  If a value does not fit with another, a warning appears there in orange, naming the axis - for example:
 </p>
 
-<table border="0" style="width: calc(100% - 60px); margin-left: 40px;"><tr><td style="font-family: Courier; color: #c06000; font-weight: bold;" valign="top"> C: Stepgen Max Accel is below 1.5 x Max Acceleration
+<table border="0" style="width: calc(100% - 60px); margin-left: 40px;"><tr><td style="font-family: 'Courier New', Courier, monospace; color: #c06000; font-weight: bold;" valign="top"> C: Stepgen Max Accel is below 1.5 x Max Acceleration
 </td></tr></table>
 <p class="vspace">The warnings are:
 </p><ul><li><strong>Max Speed is more than the step timing allows at this Scale</strong> - the stepper drive cannot be sent pulses fast enough for that speed.  Lower Max Speed (or, for a spindle, Max Vel).
@@ -178,9 +178,9 @@
 <p class="vspace">Most people never need to change these.  Each is explained in the column to the right of its row.
 </p>
 <h2 id="Linear-and-Rotary-Angular-axes">Linear and Rotary/Angular axes</h2>
-<table border="1" cellpadding="5" style="border-collapse: collapse;"><tr><td style="background-color: #00416a; width: 20%;" valign="top"> <span style="color: white;"> <strong>Row</strong></span>
-</td><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>What it is</strong></span>
-</td><td style="background-color: #00416a; width: 30%;" valign="top"> <span style="color: white;"> <strong>Normally set to</strong></span>
+<table border="1" cellpadding="5" style="border-collapse: collapse;"><tr><td style="background-color: #191970; width: 20%;" valign="top"> <span style="color: white;"> <strong>Row</strong></span>
+</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>What it is</strong></span>
+</td><td style="background-color: #191970; width: 30%;" valign="top"> <span style="color: white;"> <strong>Normally set to</strong></span>
 </td></tr><tr><td valign="top"> Stepgen Max Vel
 </td><td valign="top"> The step generator's own speed limit.  Keep it at or above Max Speed.
 </td><td valign="top"> 1.25 x Max Speed
@@ -201,8 +201,8 @@
 <p>The spindles' advanced settings are for indexing (turning the spindle to a set angle):
 </p>
 
-<table border="1" cellpadding="5" style="border-collapse: collapse;"><tr><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>Row</strong></span>
-</td><td style="background-color: #00416a;" valign="top"> <span style="color: white;"> <strong>What it is</strong></span>
+<table border="1" cellpadding="5" style="border-collapse: collapse;"><tr><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Row</strong></span>
+</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>What it is</strong></span>
 </td></tr><tr><td valign="top"> Indexing Max Output
 </td><td valign="top"> The fastest the spindle turns while indexing.  Keep it at or below Max Vel.
 </td></tr><tr><td valign="top"> P, I, D
@@ -216,7 +216,7 @@
 </p>
 <p class="vspace">The Defaults button does not change the values shown above the Advanced settings twistie:  That includes <strong>Scale Used</strong>, <strong>Max Speed</strong>, <strong>Max Acceleration</strong>, <strong>Backlash</strong>, and the scale calculator values.
 </p>
-<ul><li><span style="color: red;">Do not forget to click Save All Settings after Restore Defaults.</span>  Like the other values on this page, the restored values are only kept when you click <strong>Save All Settings</strong>.
+<ul><li><span style="color: #CD3C21;">Do not forget to click Save All Settings after Restore Defaults.</span>  Like the other values on this page, the restored values are only kept when you click <strong>Save All Settings</strong>.
 </li></ul><p class="vspace"><strong><ins>Notes</ins>:</strong>
 </p><ol><li>More information is available at:
 <ul><li><a class="online" href="https://linuxcnc.org/docs/html/man/man9/pid.9.html" rel="noopener" target="_blank" title="Opens on the Internet">LinuxCNC PID Component Reference</a>

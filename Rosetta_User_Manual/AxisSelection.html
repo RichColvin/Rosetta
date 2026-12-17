@@ -49,12 +49,12 @@
 The spindles are specialized rotary axes.
 </p><ul><li><strong>Sp0</strong> is used for the primary spindle
 </li><li><strong>Sp1</strong> is used for the rosette phaser / multiplier.
-</li></ul><p class="vspace">Whilst these are the traditional interpretations of those axes, there is nothing particularly critical about them except that some are linear, and others rotary.  So, if you need to implement a device which has 3 axes rotating around the spindle axis, you can use A, B, &amp; C to do that -- you'll just have to keep everything straight.
+</li></ul><p class="vspace">While these are the traditional interpretations of those axes, there is nothing particularly critical about them except that some are linear, and others rotary.  So, if you need to implement a device which has 3 axes rotating around the spindle axis, you can use A, B, &amp; C to do that -- you'll just have to keep everything straight.
 </p>
 <table border="0" style="width: 250px; "><tr><td valign="top">
 <hr/>
 </td></tr></table>
-<p>Additionally, you can select which channel (i.e., which plug) on the boxes is used for each axis - see <a href="#Changing-an-Axis-Assignment">Changing an Axis Assignment</a> below. The only limitation is that <span style="color: red;">Sp1 cannot be used when Sp0 is not also in use</span>.
+<p>Additionally, you can select which channel (i.e., which plug) on the boxes is used for each axis - see <a href="#Changing-an-Axis-Assignment">Changing an Axis Assignment</a> below. The only limitation is that <span style="color: #CD3C21;">Sp1 cannot be used when Sp0 is not also in use</span>.
 </p>
 <div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/REBSettings-AxisSelection.png" width="375px"/><br/><span class="caption"><strong><em>Axis Selection Screen</em></strong></span></span></div>
 <p><span class="rosetta">Rosetta</span> handles up to 10 channels - 6 on the base box and 4 more on the optional expansion box (see <a href="#ExpansionBox">Base Box and Expansion Box</a> below) - and any of the following can be assigned to them.
@@ -72,8 +72,8 @@ The spindles are specialized rotary axes.
 <p class="note"><strong>Move the motor cables to match.</strong>  A swap changes two channels, so two motor cables need to move: each motor must be plugged into the channel its axis is now on.  An axis's settings (scale, speeds, tuning) belong to the axis, not to the plug, so they move with it.
 </p>
 <p>A red warning means the choices can't be used yet, and nothing is saved until it is cleared:
-</p><ul><li><span style="color: red;"><strong>Sp1 needs Sp0!</strong></span> - Sp1 is on a channel in use, but Sp0 isn't (Sp1's speed is set as a percentage of Sp0's).  This happens when the expansion box isn't connected, Sp1 is on the base box and Sp0 is on the expansion box.  Choose Sp0 for one of the base box's channels, or Sp1 for an expansion box channel.
-</li><li><span style="color: red;"><strong>Duplicate!</strong></span> - two channels have the same axis.  Choosing an axis never does this, but a settings file changed by hand can.  Choose a different axis for one of them.
+</p><ul><li><span style="color: #CD3C21;"><strong>Sp1 needs Sp0!</strong></span> - Sp1 is on a channel in use, but Sp0 isn't (Sp1's speed is set as a percentage of Sp0's).  This happens when the expansion box isn't connected, Sp1 is on the base box and Sp0 is on the expansion box.  Choose Sp0 for one of the base box's channels, or Sp1 for an expansion box channel.
+</li><li><span style="color: #CD3C21;"><strong>Duplicate!</strong></span> - two channels have the same axis.  Choosing an axis never does this, but a settings file changed by hand can.  Choose a different axis for one of them.
 </li></ul>
 <h2 id="Spindles">Spindles</h2>
 <p>The two spindles, Sp0 and Sp1, are used when you use the options on the main panel:
@@ -84,9 +84,9 @@ The spindles are specialized rotary axes.
 </li><li>The spindles will need to use one of the rotary/angular axes (A, B, or C) for their motion.
 </li></ol><p class="vspace"><a id="ExpansionBox"></a>
 </p><h2 id="Base-Box-and-Expansion-Box">Base Box and Expansion Box</h2>
-<table style="margin-left: 20px; margin-bottom: 10px; border-collapse: collapse; border: 1px solid black;"><tr><td style="width: 150px; border: 1px solid black; padding: 5px; background-color: #00008b; text-align: left;" valign="top"> <span style="color: white;"><strong>Item</strong></span>
-</td><td style="width: 110px; border: 1px solid black; padding: 5px; background-color: #00008b; text-align: center;" valign="top"> <span style="color: white;"><strong>Base Box</strong></span>
-</td><td style="width: 110px; border: 1px solid black; padding: 5px; background-color: #00008b; text-align: center;" valign="top"> <span style="color: white;"><strong>Expansion Box</strong></span>
+<table style="margin-left: 20px; margin-bottom: 10px; border-collapse: collapse; border: 1px solid black;"><tr><td style="width: 150px; border: 1px solid black; padding: 5px; background-color: #191970; text-align: left;" valign="top"> <span style="color: white;"><strong>Item</strong></span>
+</td><td style="width: 110px; border: 1px solid black; padding: 5px; background-color: #191970; text-align: center;" valign="top"> <span style="color: white;"><strong>Base Box</strong></span>
+</td><td style="width: 110px; border: 1px solid black; padding: 5px; background-color: #191970; text-align: center;" valign="top"> <span style="color: white;"><strong>Expansion Box</strong></span>
 </td></tr><tr><td style="border: 1px solid black; padding: 5px;" valign="top"> Channels (plugs)
 </td><td style="border: 1px solid black; padding: 5px; text-align: center;" valign="top"> 00 - 05
 </td><td style="border: 1px solid black; padding: 5px; text-align: center;" valign="top"> 06 - 09
@@ -95,15 +95,15 @@ The spindles are specialized rotary axes.
 </td><td style="border: 1px solid black; padding: 5px; text-align: center;" valign="top"> 4 - 6
 </td></tr><tr><td style="border: 1px solid black; padding: 5px;" valign="top"> E-stop button
 </td><td style="border: 1px solid black; padding: 5px; text-align: center;" valign="top"> Yes
-</td><td style="border: 1px solid black; padding: 5px; text-align: center; background-color: #d3d3d3;" valign="top"> n/a
+</td><td style="border: 1px solid black; padding: 5px; text-align: center; background-color: #E6E6E6;" valign="top"> n/a
 </td></tr><tr><td style="border: 1px solid black; padding: 5px;" valign="top"> Signal tower
 </td><td style="border: 1px solid black; padding: 5px; text-align: center;" valign="top"> Yes
-</td><td style="border: 1px solid black; padding: 5px; text-align: center; background-color: #d3d3d3;" valign="top"> n/a
+</td><td style="border: 1px solid black; padding: 5px; text-align: center; background-color: #E6E6E6;" valign="top"> n/a
 </td></tr></table>
 <p class="vspace">Each plug's number matches its channel number.  On the Axis Selection screen, the base box's channels are on the left and the expansion box's on the right, each laid out the way the plugs are on the box (Top and Bottom rows).  The E-stop button and signal tower plug into the base box only.
 </p>
 <p class="vspace"><strong>Connected</strong> - tick the Connected box next to "Expansion Box" only if the expansion box is plugged in.
-</p><ul><li>With it ticked, LinuxCNC looks for the expansion box when it starts.  <span style="color: red;">If it can't find it, LinuxCNC will fail to start.</span>  If that happens, untick Connected and start <span class="rosetta">Rosetta</span> again.
+</p><ul><li>With it ticked, LinuxCNC looks for the expansion box when it starts.  <span style="color: #CD3C21;">If it can't find it, LinuxCNC will fail to start.</span>  If that happens, untick Connected and start <span class="rosetta">Rosetta</span> again.
 </li><li>Turn on both boxes before starting <span class="rosetta">Rosetta</span>.
 </li><li>Ticking or unticking Connected takes effect the next time <span class="rosetta">Rosetta</span> starts.
 </li></ul><p class="vspace"><strong>Without the expansion box</strong> its channels (and limit jacks 4 to 6) are greyed out, and the axes assigned to them can't be used.  They keep their assignments, ready for when an expansion box is connected.  To use one of those axes, choose it on a base box channel - the two swap, as described in <a href="#Changing-an-Axis-Assignment">Changing an Axis Assignment</a>.  For example, if Sp0 is on channel 06 and W is on channel 04, choosing Sp0 for channel 04 puts W on channel 06.
