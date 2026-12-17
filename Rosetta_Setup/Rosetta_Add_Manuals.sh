@@ -17,7 +17,7 @@
 #   Rosetta_Add_Manuals.sh
 #
 # Purpose:
-#   Adds "Rosetta User Manual" and "Rosetta Gcode Library" - the
+#   Adds "Rosetta User Manual" and "Rosetta G-code Library" - the
 #   offline copies of the manuals in Rosetta_User_Manual/ and
 #   Rosetta_Gcode_Library/, which arrive with every git pull - once
 #   per machine, in two places:
@@ -54,6 +54,9 @@
 #   1.1 - 24 November 2026 - also finds a Rosetta submenu named
 #         menulibre-rosetta (a machine whose submenu was made by
 #         hand in MenuLibre after the Rosetta renaming)
+#   1.2 - 17 December 2026 - "Rosetta G-code Library" (was Gcode); a
+#         machine that already has the icons gets the new name with
+#         --force
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -91,7 +94,7 @@ DESKTOP_ENTRY
 
 ENTRIES=(
     "rosetta-user-manual.desktop|Rosetta User Manual|The Rosetta User Manual (works without the Internet)|Rosetta_User_Manual/index.html|Rosetta_User_Manual.png"
-    "rosetta-gcode-library.desktop|Rosetta Gcode Library|The Rosetta Gcode Library (works without the Internet)|Rosetta_Gcode_Library/index.html|Rosetta_Gcode_Library.png"
+    "rosetta-gcode-library.desktop|Rosetta G-code Library|The Rosetta G-code Library (works without the Internet)|Rosetta_Gcode_Library/index.html|Rosetta_Gcode_Library.png"
 )
 
 all_done=true

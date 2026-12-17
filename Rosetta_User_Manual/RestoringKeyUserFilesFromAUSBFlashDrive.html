@@ -20,7 +20,7 @@
   </a>
   <nav class="site-nav" aria-label="Manuals">
     <a href="index.html">Contents</a>
-    <a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
   </nav>
 </header>
 <main class="page">
@@ -31,7 +31,7 @@
 
 <p class="vspace">The Restore from USB command copies a backup made by <a href="BackingUpKeyUserFilesToAUSBMemoryStick.html">Back Up to USB</a> from a USB flash drive back onto the Raspberry Pi.  Use it, for example, after the Raspberry Pi's memory card has been replaced, or to move your own files onto a new <span class="rosetta">Rosetta</span> system.
 </p>
-<p class="vspace">It puts back the same files Back Up to USB copies: your settings files, your gcode programs, your HAL additions and tool table, and your subroutines and user M-codes.  See <a href="BackingUpKeyUserFilesToAUSBMemoryStick.html#WhatGetsCopied">What Gets Copied</a> for the full list.
+<p class="vspace">It puts back the same files Back Up to USB copies: your settings files, your G-code programs, your HAL additions and tool table, and your subroutines and user M-codes.  See <a href="BackingUpKeyUserFilesToAUSBMemoryStick.html#WhatGetsCopied">What Gets Copied</a> for the full list.
 </p>
 <hr/>
 <h1 id="Before-you-start">Before you start</h1>
@@ -58,7 +58,7 @@
 <p>When the restore finishes, <span class="rosetta">Rosetta</span> <strong>ejects</strong> the USB flash drive.  Ejecting means the Raspberry Pi has finished with the flash drive and has disconnected from it, so that it is safe to pull out.  The flash drive is still plugged in, but the Raspberry Pi can no longer use it:  it no longer shows in the File Manager, or in the Back Up to USB or Restore from USB windows.
 </p>
 <ul><li><span style="color: #CD3C21;">Do not pull the USB flash drive out while the restore is running.</span>  Wait until <span class="rosetta">Rosetta</span> says <strong>It is now safe to remove the USB stick.</strong>
-</li></ul><p class="vspace">To use the USB flash drive again - for example, to make another backup, to restore a backup, or to copy a gcode program from it - you have to take it out and put it back in:
+</li></ul><p class="vspace">To use the USB flash drive again - for example, to make another backup, to restore a backup, or to copy a G-code program from it - you have to take it out and put it back in:
 </p><ol><li>Pull the USB flash drive out of the Raspberry Pi.
 </li><li>Wait about 5 seconds.
 </li><li>Plug the USB flash drive back into the Raspberry Pi.
@@ -69,7 +69,7 @@
 </p>
 <hr/>
 <h1 id="What-the-restore-does-not-change">What the restore does not change</h1>
-<ul><li>Files on the Raspberry Pi that are not in the backup are left as they are.  For example, a gcode program you saved after the backup was made is kept.
+<ul><li>Files on the Raspberry Pi that are not in the backup are left as they are.  For example, a G-code program you saved after the backup was made is kept.
 </li><li>Backups made before Rose Engine Butler was renamed <span class="rosetta">Rosetta</span> (in a folder named REB_Backup on the USB flash drive) can be restored too.  Their old file names are changed to the new ones as they are copied.
 </li></ul><hr/>
 <h1 id="A-backup-from-a-different-machine">A backup from a different machine</h1>

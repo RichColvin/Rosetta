@@ -17,7 +17,7 @@
 #   rosetta_manuals.py
 #
 # Purpose:
-#   Opens a page of the User Manual or Gcode Library in the browser -
+#   Opens a page of the User Manual or G-code Library in the browser -
 #   the copy on this machine (Rosetta_User_Manual/ and
 #   Rosetta_Gcode_Library/ in the repo, which arrive with every git
 #   pull), so no Internet connection is needed. If that page's file

@@ -20,7 +20,7 @@
   </a>
   <nav class="site-nav" aria-label="Manuals">
     <a href="index.html">Contents</a>
-    <a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
   </nav>
 </header>
 <main class="page">
@@ -30,13 +30,13 @@
   <div class="content">
 
 <table border="0" style="width: 300px; float: right; background-color: LightGray; padding: 5px; margin-left: 10px; margin-bottom: 10px;"><tr><td valign="top">
-<p><span style="color: #191970;"> <span class="pmL2">Gcode Example</span> <br class="clearboth"/></span>
+<p><span style="color: #191970;"> <span class="pmL2">G-code Example</span> <br class="clearboth"/></span>
 <strong>m3 s5 $1</strong>
 </p><div class="indent">run the rosette phaser/<wbr>multiplier ($1) in the forward direction (m3) at a feed rate of 5 rpm (s5)
 </div></td></tr></table>
 <p class="vspace">There are two spindles catered for on this system:
-</p><ul><li>Sp0 = the main spindle (also known as $0 with Gcode commands), and
-</li><li>Sp1 = the rosette phaser/multiplier (also known as $1 with Gcode commands)
+</p><ul><li>Sp0 = the main spindle (also known as $0 with G-code commands), and
+</li><li>Sp1 = the rosette phaser/multiplier (also known as $1 with G-code commands)
 </li></ul><p class="vspace">However, there are two modes of operation for the spindles, and this is a system-driven function.
 </p>
 <h2 id="Traditional-Usage">Traditional Usage</h2>
@@ -118,7 +118,7 @@
 </p>
 <p class="vspace">Using the configuration shown to the right, you can make threads (for example).  X would typically be unused, though the <a href="MainScreenThreading.html">threading</a> function uses it to move the cutter away from / into the piece.
 </p>
-<p class="vspace">This synchronized movement is performed via gCode, or from the main screen's <a href="MainScreenSynchronizedMovement.html">Sync Move</a> and <a href="MainScreenThreading.html">Threading</a> tabs.  For threads, use the <strong>Threading</strong> tab.  (LinuxCNC's own threading commands, G33 and G76, cannot be used on <span class="rosetta">Rosetta</span> - they expect the work to be turned by the Sp0 spindle, not by an axis such as C.)
+<p class="vspace">This synchronized movement is performed via G-code, or from the main screen's <a href="MainScreenSynchronizedMovement.html">Sync Move</a> and <a href="MainScreenThreading.html">Threading</a> tabs.  For threads, use the <strong>Threading</strong> tab.  (LinuxCNC's own threading commands, G33 and G76, cannot be used on <span class="rosetta">Rosetta</span> - they expect the work to be turned by the Sp0 spindle, not by an axis such as C.)
 </p>
 <h3 id="Connections_">Connections</h3>
 <p>For this, the spindles are connected to the jacks on the panel which are configured for use as rotary axes.

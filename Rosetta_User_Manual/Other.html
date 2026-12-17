@@ -20,7 +20,7 @@
   </a>
   <nav class="site-nav" aria-label="Manuals">
     <a href="index.html">Contents</a>
-    <a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
   </nav>
 </header>
 <main class="page">
@@ -63,7 +63,7 @@
 </td><td valign="top">
 </td></tr></table>
 <h2 id="Startup-File-Check">Startup File Check</h2>
-<p>When <span class="rosetta">Rosetta</span> is started, it checks to determine if you are using a <a href="RunningGcodePrograms.html#Naming-Your-Gcode-Programs">reserved file name</a> for a gcode program’s name.
+<p>When <span class="rosetta">Rosetta</span> is started, it checks to determine if you are using a <a href="RunningGcodePrograms.html#Naming-Your-Gcode-Programs">reserved file name</a> for a G-code program’s name.
 </p>
 <p class="vspace">This selection determines what happens if a reserved file name is found. 
 </p>
@@ -82,7 +82,7 @@
 </p><ul><li>using the index operation,
 </li><li>using the synchronized movement,
 </li><li>using the cut thread operation, or
-</li><li>running a Gcode program (when you click Run), 
+</li><li>running a G-code program (when you click Run), 
 </li></ul><p class="vspace">Without its ENA on, an axis stops with a <a href="Troubleshooting.html#ferror">Joint following error</a> as soon as it has to move, and a spindle does not turn, so its index never finishes.
 </p>
 <p class="vspace">The options available for these scenarios are:
@@ -90,7 +90,7 @@
 <ul><li><strong>Ask</strong> (the default) - a pop-up box names the axes which are not enabled, and offers two buttons:
 <ul><li><strong>Enable ... and Run</strong> (on the main screen, <strong>Enable ... and Move</strong>) - turns those ENA buttons on, the same as clicking them, then carries on.  This is the default button, so pressing Enter chooses it.
 </li><li><strong>Cancel</strong> - leaves them off, and nothing moves.
-</li></ul></li><li><strong>Enable it automatically</strong> - the ENA buttons are turned on with no box, and <span class="rosetta">Rosetta</span> carries on.  For a Gcode program, a short note in the bottom right corner of the LinuxCNC window says which axes were enabled.
+</li></ul></li><li><strong>Enable it automatically</strong> - the ENA buttons are turned on with no box, and <span class="rosetta">Rosetta</span> carries on.  For a G-code program, a short note in the bottom right corner of the LinuxCNC window says which axes were enabled.
 </li></ul><div class="note"><p><strong>Notes:</strong></p>
 <ol><li>If the system is set to automatically enable an axis when needed, that axis cannot be enabled if it is not configured for use.  See also, <a href="AxisSelection.html">Axis Selection</a>.
 </li><li>This choice is saved as soon as you make it, and takes effect the next time <span class="rosetta">Rosetta</span> starts.

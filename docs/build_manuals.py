@@ -32,15 +32,17 @@
 #     - each page's version line under the title in the header (between
 #       <!--version--> and <!--/version-->). User Manual: the same text
 #       as the programs show, OS_Version_Label in
-#       Rosetta_Display/Rosetta_Panel_v1.ui. Gcode Library: "Programs
+#       Rosetta_Display/Rosetta_Panel_v1.ui. G-code Library: "Programs
 #       updated" and the newest date among its programs' versions.
-#     - Gcode Library: on each page that downloads Gcode/X.ngc, X.ngc's
+#     - G-code Library: on each page that downloads Gcode/X.ngc, X.ngc's
 #       version and compatibility (between <!--program-version--> and
 #       <!--/program-version-->, added above the download link), read
 #       from the program's header lines
 #         ( Version 1.0, 17 December 2026 ... )
 #         ( Compatibility: ... )   - and any following "(   ..." lines
 #       A program with no Compatibility line gets DEFAULT_COMPATIBILITY.
+#     - G-code Library contents page: " - ver x.x" beside each link to a
+#       program's page (<span class="program-ver">).
 #   Running it twice changes nothing the second time. Standard library
 #   only, so it runs on the Pi or a Mac.
 #
@@ -52,10 +54,11 @@
 #   1.3 - 03 December 2026 - "Rosetta" in its own font: a
 #         <span class="rosetta"> joins its word to the text either side
 #         in the search index, and the Previous / Next links show it too
-#   1.4 - 17 December 2026 - Gcode Library programs are versioned on
+#   1.4 - 17 December 2026 - G-code Library programs are versioned on
 #         their own: each program page shows its program's Version and
 #         Compatibility (from the .ngc file's header), and the library's
-#         header shows the date of its newest program, not the O/S
+#         header shows the date of its newest program, not the O/S;
+#         its contents page shows each program's version beside its link
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -71,7 +74,7 @@ from html.parser import HTMLParser
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANUALS = (("Rosetta_User_Manual", "User Manual"),
-           ("Rosetta_Gcode_Library", "Gcode Library"))
+           ("Rosetta_Gcode_Library", "G-code Library"))
 PANEL_UI = os.path.join(REPO, "Rosetta_Display", "Rosetta_Panel_v1.ui")
 LIBRARY = "Rosetta_Gcode_Library"
 DEFAULT_COMPATIBILITY = "No issues with any version of Rosetta have been identified."
@@ -201,9 +204,10 @@ def program_info(ngc):
 
 
 def stamp_library():
-    '''Program versions on the Gcode Library's pages; returns its version line.'''
+    '''Program versions on the G-code Library's pages; returns its version line.'''
     base = os.path.join(REPO, LIBRARY)
     newest = None
+    versions = {}
     for f in sorted(os.listdir(base)):
         if not f.endswith(".html"):
             continue
@@ -214,6 +218,7 @@ def stamp_library():
         if not info:
             continue
         ver, date, compat = info
+        versions[f] = ver
         when = datetime.datetime.strptime(date, "%d %B %Y")
         newest = max(newest or when, when)
         block = ('<p class="program-version"><strong>Version %s</strong> - %s<br/>'
@@ -226,6 +231,14 @@ def stamp_library():
         new = replace_block(new, "program-version", block) or new
         if new != text:
             open(path, "w", encoding="utf-8").write(new)
+    index = os.path.join(base, "index.html")
+    text = open(index, encoding="utf-8").read()
+    new = text
+    for f, ver in versions.items():
+        new = re.sub(r'(<a href="%s">[^<]*</a>)(?: <span class="program-ver">[^<]*</span>)?' % re.escape(f),
+                     lambda m: '%s <span class="program-ver">- ver %s</span>' % (m.group(1), ver), new)
+    if new != text:
+        open(index, "w", encoding="utf-8").write(new)
     return "Programs updated " + newest.strftime("%d %B %Y") if newest else ""
 
 
@@ -303,7 +316,7 @@ def main():
         print("%s: %d pages, %d in contents order, search index %d KB"
               % (folder, len(pages), len(order), len(js) // 1024))
     print("Version line:", labels["Rosetta_User_Manual"] or "(not found)")
-    print("Gcode Library line:", labels[LIBRARY] or "(no program versions found)")
+    print("G-code Library line:", labels[LIBRARY] or "(no program versions found)")
 
 
 if __name__ == "__main__":

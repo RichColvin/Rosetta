@@ -51,6 +51,7 @@
 #         scheduled and the signatures update themselves
 #   1.2 - 04 December 2026 - checks the service that stops LinuxCNC
 #         cleanly at shutdown
+#   1.3 - 17 December 2026 - "G-code Library" (was Gcode)
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -107,7 +108,7 @@ SUBMENU_PROGRAMS = (
     ("Rosette Designer", "Rosetta_Rosette_Designer.sh"),
     ("Geometric Chuck Designer", "Rosetta_GeoChuck_Designer.sh"),
     ("User Manual", "Rosetta_User_Manual/index.html"),
-    ("Gcode Library", "Rosetta_Gcode_Library/index.html"),
+    ("G-code Library", "Rosetta_Gcode_Library/index.html"),
 )
 
 # What should be on the desktop: (what, program it runs)
@@ -115,7 +116,7 @@ DESKTOP_PROGRAMS = (
     ("Rosetta", "Rosetta_Launch.sh"),
     ("Rosetta Settings", "Rosetta_Settings.sh"),
     ("User Manual", "Rosetta_User_Manual/index.html"),
-    ("Gcode Library", "Rosetta_Gcode_Library/index.html"),
+    ("G-code Library", "Rosetta_Gcode_Library/index.html"),
 )
 
 # Menus the install hides: (what, file in ~/.local/share)
@@ -134,7 +135,7 @@ MARKERS = (
     ("Rosette Designer menu entry", "rosette-designer-added"),
     ("Shut Down menu entry and launcher", "shut-down-added-2"),
     ("Geometric Chuck Designer menu entry", "geochuck-designer-added"),
-    ("User Manual and Gcode Library icons", "manuals-added"),
+    ("User Manual and G-code Library icons", "manuals-added"),
     ("Weekly virus scan", "virus-scan-added"),
     ("Shutdown service", "shutdown-service-added"),
 )

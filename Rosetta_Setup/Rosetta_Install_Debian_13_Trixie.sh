@@ -58,7 +58,7 @@
 #   2.3 - 17 November 2026 - Step 14: adds the Geometric Chuck Designer
 #         to the Applications menu (Rosetta_Add_GeoChuck_Designer.sh).
 #   2.4 - 21 November 2026 - Step 15: adds the offline User Manual and
-#         Gcode Library icons to the desktop and the Applications menu
+#         G-code Library icons to the desktop and the Applications menu
 #         (Rosetta_Add_Manuals.sh).
 #   2.5 - 22 November 2026 - Step 11 also names the computer after
 #         the serial number, e.g. rosetta-003
@@ -391,7 +391,7 @@ echo -e "${TITLE}                                                               
 $HOME/linuxcnc/configs/Rosetta/Rosetta_Setup/Rosetta_Add_GeoChuck_Designer.sh
 
 echo -e "${TITLE}#######################################################################${NOCOLOR}"
-echo -e "${TITLE}Step 16 - Add the User Manual and Gcode Library icons                  ${NOCOLOR}"
+echo -e "${TITLE}Step 16 - Add the User Manual and G-code Library icons                  ${NOCOLOR}"
 echo -e "${TITLE}                                                                       ${NOCOLOR}"
 # Machines installed before this step get it from
 # Rosetta_Update_Settings.py on their next update.

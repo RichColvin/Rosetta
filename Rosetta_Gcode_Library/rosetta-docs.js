@@ -1,4 +1,4 @@
-/* Rosetta manuals - shared script (User Manual and Gcode Library; keep
+/* Rosetta manuals - shared script (User Manual and G-code Library; keep
    the two copies identical). No other files or Internet needed, so it
    works from the Pi's disk (file://) as well as on the website.
 

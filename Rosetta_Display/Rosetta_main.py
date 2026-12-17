@@ -35,7 +35,7 @@
 #         other move buttons; MDI mode checked by task_mode (was
 #         task_state); spindle speed changes wait for MDI mode and say
 #         so when they can't (two "Must be in MDI mode" messages)
-#   1.4 - 21 November 2026 - User Manual and Gcode Library buttons
+#   1.4 - 21 November 2026 - User Manual and G-code Library buttons
 #         open this machine's copy (rosetta_manuals.py), not the
 #         website
 #   1.5 - 21 November 2026 - Ornamental Turner's Handy Book button
@@ -121,7 +121,7 @@ SERIAL_PATH = os.path.expanduser("~/.config/Rosetta/serial")
 # to another address is a change here only. Since 04 November 2026 they're
 # on rosetta.colvintools.com - except the forum, which must stay at
 # colvintools.com/Rosetta/Forum: under rosetta.colvintools.com its users
-# can't log in. The User Manual and Gcode Library buttons open the copies
+# can't log in. The User Manual and G-code Library buttons open the copies
 # on this machine instead (rosetta_manuals.py, since 21 November 2026).
 WEBSITE_URL = "https://rosetta.colvintools.com/"
 USER_FORUM_URL = "https://colvintools.com/Rosetta/Forum/"
@@ -1518,7 +1518,7 @@ class HandlerClass:
 #######################################################################
 # OpenGcodeLibrary
 # Purpose:              This is used to open the Rosetta
-#                       Gcode library web page.
+#                       G-code Library web page.
 # Updated:              ver 1.0, 21 July 2026
 # ---------------------------------------------------------------------
 # Called from:

@@ -20,7 +20,7 @@
   </a>
   <nav class="site-nav" aria-label="Manuals">
     <a href="index.html">Contents</a>
-    <a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
   </nav>
 </header>
 <main class="page">
@@ -32,7 +32,7 @@
 <p><span class="rosetta">Rosetta</span> is not a single program; rather, it is a set of programs:  some reside on the <span class="rosetta">Rosetta</span> system box(es), while others reside on an Internet site.  Each program has its own job, its own icon, and its own entry on the <strong>Applications</strong> menu (click on <strong>Applications</strong>, then the arrow to the right of <span class="rosetta">Rosetta</span>).  
 </p>
 <p class="vspace">The programs are related, but they are independent: each one is started on its own, and none of them starts the others.
-<p class="vspace"><strong><span class="rosetta">Rosetta</span></strong> and <strong><span class="rosetta">Rosetta</span> Settings</strong>, the two you use every day, also have icons on the desktop.  So do the <strong><span class="rosetta">Rosetta</span> User Manual</strong> and <strong><span class="rosetta">Rosetta</span> Gcode Library</strong> (see <a href="#Manuals-on-the-Raspberry-Pi-and-the-Internet">Manuals on the Raspberry Pi and the Internet</a>, below).  
+<p class="vspace"><strong><span class="rosetta">Rosetta</span></strong> and <strong><span class="rosetta">Rosetta</span> Settings</strong>, the two you use every day, also have icons on the desktop.  So do the <strong><span class="rosetta">Rosetta</span> User Manual</strong> and <strong><span class="rosetta">Rosetta</span> G-code Library</strong> (see <a href="#Manuals-on-the-Raspberry-Pi-and-the-Internet">Manuals on the Raspberry Pi and the Internet</a>, below).  
 </p>
 </p>
 <p class="vspace">Knowing which program does what is the key to finding your way around the system.  For example, if you are looking for a setting and cannot find it on the <span class="rosetta">Rosetta</span> screen, it is almost certainly in the <strong><span class="rosetta">Rosetta</span> Settings</strong> program.
@@ -54,7 +54,7 @@
 </li><li><a href="MainScreenIndexing.html">Index</a> an axis
 </li><li><a href="MainScreenSynchronizedMovement.html">Synchronize movement on multiple axes</a>
 </li><li><a href="MainScreenThreading.html">Perform a threading operation</a>
-</li><li><a href="RunningGcodePrograms.html">Run Gcode programs</a>, including ones from the <a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a>
+</li><li><a href="RunningGcodePrograms.html">Run G-code programs</a>, including ones from the <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
 </li></ul></td><td style="vertical-align: top; border: 1px solid black; padding: 8px;" valign="top"> <strong>Use it to:</strong>
 <ul><li>Choose which axis or spindle is on each plug (<a href="AxisSelection.html">Axis Selection</a>)
 </li><li>Maintain axis and stepper motor configuration settings
@@ -98,13 +98,13 @@
 </p>
 <hr/>
 <h1 id="Manuals-on-the-Raspberry-Pi-and-the-Internet">Manuals on the Raspberry Pi and the Internet</h1>
-<p>These two manuals are installed on your <span class="rosetta">Rosetta</span>, so they can be used without an Internet connection, and each update of the <span class="rosetta">Rosetta</span> software brings their latest version. Open them with the <strong><span class="rosetta">Rosetta</span> User Manual</strong> and <strong><span class="rosetta">Rosetta</span> Gcode Library</strong> icons on the desktop, from <strong>Applications</strong> &gt; <strong><span class="rosetta">Rosetta</span></strong>, or from the Help tab on <span class="rosetta">Rosetta</span>&rsquo;s main screen. The same pages you find on the <span class="rosetta">Rosetta</span> system are also on the <span class="rosetta">Rosetta</span> website.
+<p>These two manuals are installed on your <span class="rosetta">Rosetta</span>, so they can be used without an Internet connection, and each update of the <span class="rosetta">Rosetta</span> software brings their latest version. Open them with the <strong><span class="rosetta">Rosetta</span> User Manual</strong> and <strong><span class="rosetta">Rosetta</span> G-code Library</strong> icons on the desktop, from <strong>Applications</strong> &gt; <strong><span class="rosetta">Rosetta</span></strong>, or from the Help tab on <span class="rosetta">Rosetta</span>&rsquo;s main screen. The same pages you find on the <span class="rosetta">Rosetta</span> system are also on the <span class="rosetta">Rosetta</span> website.
 </p>
 <ul><li><span style="color: #191970;"><strong>User Manual</strong></span> - the documentation you are now viewing (on the Internet: <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" rel="noopener" target="_blank" title="Opens on the Internet">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>).
-</li><li><span style="color: #191970;"><strong><a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a></strong></span> - a library of Gcode programs which should be useful to the ornamental turner (on the Internet: <a class="online" href="https://rosetta.colvintools.com/Rosetta_Gcode_Library/" rel="noopener" target="_blank" title="Opens on the Internet">https://rosetta.colvintools.com/Rosetta_Gcode_Library/</a>).
+</li><li><span style="color: #191970;"><strong><a href="../Rosetta_Gcode_Library/index.html">G-code Library</a></strong></span> - a library of G-code programs which should be useful to the ornamental turner (on the Internet: <a class="online" href="https://rosetta.colvintools.com/Rosetta_Gcode_Library/" rel="noopener" target="_blank" title="Opens on the Internet">https://rosetta.colvintools.com/Rosetta_Gcode_Library/</a>).
 <ul><li>These have been vetted and documented to assist you in using them.
-</li><li>To use one of the Gcode programs, save it to your gcode library (we strongly recommend you use ~/linuxcnc/configs/Rosetta/gcode).
-</li></ul></li></ul><div class="indent">Some of these programs you will run as is; others you might modify or use as the basis for building your own Gcode programs. The online LinuxCNC <a class="online" href="https://linuxcnc.org/docs/html/gcode.html" rel="noopener" target="_blank" title="Opens on the Internet">Gcode Quick Reference</a> is good if you do decide to make your own Gcode program.
+</li><li>To use one of the G-code programs, save it to your G-code library (we strongly recommend you use ~/linuxcnc/configs/Rosetta/gcode).
+</li></ul></li></ul><div class="indent">Some of these programs you will run as is; others you might modify or use as the basis for building your own G-code programs. The online LinuxCNC <a class="online" href="https://linuxcnc.org/docs/html/gcode.html" rel="noopener" target="_blank" title="Opens on the Internet">G-code Quick Reference</a> is good if you do decide to make your own G-code program.
 </div>
 <hr/>
 <h1 id="Websites-on-the-Internet">Websites on the Internet</h1>
@@ -129,7 +129,7 @@
 </p>
 <p class="vspace"><span style="color: #191970;"><strong>LinuxCNC</strong></span> - LinuxCNC (initially called Enhanced Machine Controller, or EMC2) was built by the  <a class="online" href="https://www.nist.gov/" rel="noopener" target="_blank" title="Opens on the Internet">U.S. National Institute of Standards and Technology</a> in  <a class="online" href="https://web.archive.org/web/20201208080506/https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5331.pdf" rel="noopener" target="_blank" title="Opens on the Internet">1993</a> to reduce the cost for implementing an automation system for manufacturing.
 </p>
-<ul><li>LinuxCNC implements a very powerful, standardized version of Gcode.  The standard, RS274/NGC, is also defined by the International Standard, ISO 6983-1:2009.  This enables you to develop your own Gcode programs and execute them on LinuxCNC.
+<ul><li>LinuxCNC implements a very powerful, standardized version of Gcode.  The standard, RS274/NGC, is also defined by the International Standard, ISO 6983-1:2009.  This enables you to develop your own G-code programs and execute them on LinuxCNC.
 </li><li>LinuxCNC is now an  <a class="online" href="https://en.wikipedia.org/wiki/Open-source_software" rel="noopener" target="_blank" title="Opens on the Internet">open-source software</a> application which continues to be maintained and upgraded by a community of devotees.
 </li></ul><hr/>
 <h2 id="More-Than-a-Few-Add-ons">More Than a Few Add-ons</h2>
@@ -148,7 +148,7 @@
 </div><div class="img imgonly"><span class="rfloat"> <img alt="" src="Images/REB_Update.png" width="50px"/></span></div>
 <ul><li><span style="color: #191970;"><strong>Fixes to the Update Process</strong></span> - As with many operating systems, there are occasional issues encountered with the upgrade process (sudo apt update / sudo apt upgrade).  When we encounter these, we add the fix for that issue into the <span class="rosetta">Rosetta</span> Upgrade program (the big green arrow) so that you do not have to research the needed actions.  It may require you to run the Upgrade program twice, but the issue will be resolved for you.
 </li></ul><div class="img imgonly"><span class="rfloat"> <img alt="" src="Images/REB_Update.png" width="50px"/></span></div>
-<ul><li><span style="color: #191970;"><strong><span class="rosetta">Rosetta</span> Code Updates</strong></span> - We expect to provide updates over time. The <span class="rosetta">Rosetta</span> Upgrade program (the big green arrow) will pull these down to your system, and will make any updates to the on-board files for you. The on-board User Manual will also be updated so that it will match the code installed on your system, and the Gcode Library will also be udated with any newly published objects.
+<ul><li><span style="color: #191970;"><strong><span class="rosetta">Rosetta</span> Code Updates</strong></span> - We expect to provide updates over time. The <span class="rosetta">Rosetta</span> Upgrade program (the big green arrow) will pull these down to your system, and will make any updates to the on-board files for you. The on-board User Manual will also be updated so that it will match the code installed on your system, and the G-code Library will also be udated with any newly published objects.
 </li></ul><h2 id="And-Some-Bases-to-Help-Users">And Some Bases to Help Users</h2>
 <ul><li><span style="color: #191970;"><strong><span class="rosetta">Rosetta</span> User Manual</strong></span> - the on-line <a href="index.html">user manual</a> for <span class="rosetta">Rosetta</span> is provided for helping users of the system.
 </li><li><span style="color: #191970;"><strong><span class="rosetta">Rosetta</span> Support Manual</strong></span> - the on-line <a class="online" href="https://rosetta.colvintools.com/Rosetta_Support_Manual/" rel="noopener" target="_blank" title="Opens on the Internet">support manual</a> for <span class="rosetta">Rosetta</span> is where we document a lot of technical details to keep those documents readily at hand.
@@ -169,7 +169,7 @@
 <ul><li><span style="color: #191970;"><strong><span class="rosetta">Rosetta</span> Configuration Application</strong></span> - A rose engine's user needs the ability to reconfigure the system as necessary for the art to be produced.  These changes can necessitate changes to the way LinuxCNC is configured.  Traditionally, that was done by editing a text file, and requires a good knowledge of what to change (and what to not change).
 </li></ul><div class="indent">The <span class="rosetta">Rosetta</span> Settings program (the big gear) makes all this much easier, and has protections built in to help ensure you do not make settings which would make your system work poorly (or not work).
 </div><div class="img imgonly"><span class="rfloat"> <img alt="" src="Images/REB_Backup.png" width="50px"/></span></div>
-<ul><li><span style="color: #191970;"><strong><span class="rosetta">Rosetta</span> Backup Application</strong></span> - There are a number of files you would probably hate to lose:  these include your current settings, and any Gcode programs you are using.  This program makes it easy to copy those files to a <a class="online" href="https://en.wikipedia.org/wiki/USB_flash_drive" rel="noopener" target="_blank" title="Opens on the Internet">USB flash drive</a>.
+<ul><li><span style="color: #191970;"><strong><span class="rosetta">Rosetta</span> Backup Application</strong></span> - There are a number of files you would probably hate to lose:  these include your current settings, and any G-code programs you are using.  This program makes it easy to copy those files to a <a class="online" href="https://en.wikipedia.org/wiki/USB_flash_drive" rel="noopener" target="_blank" title="Opens on the Internet">USB flash drive</a>.
 </li><li><span style="color: #191970;"><strong>LinuxCNC User Manual</strong></span> - the on-line <a class="online" href="https://www.linuxcnc.org/docs/html/" rel="noopener" target="_blank" title="Opens on the Internet">user manual</a> for LinuxCNC is very good.  It applies to the base system, and we doubt you will ever need it, but it can be useful for the <span class="rosetta">Rosetta</span> user also.
 </li><li><span style="color: #191970;"><strong>LinuxCNC User Forum</strong></span> - the on-line <a class="online" href="https://forum.linuxcnc.org/" rel="noopener" target="_blank" title="Opens on the Internet">user forum</a> for LinuxCNC is also very good.  It applies to the base system, and we doubt you will ever need it, but it can be useful for the <span class="rosetta">Rosetta</span> user also.
 </li></ul>

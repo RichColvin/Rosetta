@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Running Gcode Programs – Rosetta User Manual</title>
+<title>Running G-code Programs – Rosetta User Manual</title>
 <link rel="stylesheet" href="rosetta-docs.css">
 <script src="search-index.js" defer></script>
 <script src="rosetta-docs.js" defer></script>
@@ -20,18 +20,18 @@
   </a>
   <nav class="site-nav" aria-label="Manuals">
     <a href="index.html">Contents</a>
-    <a href="../Rosetta_Gcode_Library/index.html">Gcode Library</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
   </nav>
 </header>
 <main class="page">
-  <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Running Gcode Programs</span></p>
-  <h1>Running Gcode Programs</h1>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Storing-a-Gcode-Program-on-Rosetta">Storing a Gcode Program on <span class="rosetta">Rosetta</span></a></li><li class="toc-l0"><a href="#Naming-Your-Gcode-Programs">Naming Your Gcode Programs</a></li><li class="toc-l0"><a href="#Editing-a-Gcode-Program">Editing a Gcode Program</a></li><li class="toc-l0"><a href="#Running-a-Gcode-Program">Running a Gcode Program</a></li><li class="toc-l1"><a href="#If-an-axis-is-not-available-for-use">If an axis is not available for use</a></li><li class="toc-l1"><a href="#If-an-axis-is-not-enabled">If an axis is not enabled</a></li><li class="toc-l0"><a href="#Using-AI-to-Create-a-Gcode-Program">Using AI to Create a Gcode Program</a></li><li class="toc-l0"><a href="#Notes">Notes</a></li></ul></nav>
+  <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Running G-code Programs</span></p>
+  <h1>Running G-code Programs</h1>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Storing-a-Gcode-Program-on-Rosetta">Storing a G-code Program on <span class="rosetta">Rosetta</span></a></li><li class="toc-l0"><a href="#Naming-Your-Gcode-Programs">Naming Your G-code Programs</a></li><li class="toc-l0"><a href="#Editing-a-Gcode-Program">Editing a G-code Program</a></li><li class="toc-l0"><a href="#Running-a-Gcode-Program">Running a G-code Program</a></li><li class="toc-l1"><a href="#If-an-axis-is-not-available-for-use">If an axis is not available for use</a></li><li class="toc-l1"><a href="#If-an-axis-is-not-enabled">If an axis is not enabled</a></li><li class="toc-l0"><a href="#Using-AI-to-Create-a-Gcode-Program">Using AI to Create a G-code Program</a></li><li class="toc-l0"><a href="#Notes">Notes</a></li></ul></nav>
   <div class="content">
 
-<p>With LinuxCNC, you can download a Gcode program from the <a href="../Rosetta_Gcode_Library/index.html"><span class="rosetta">Rosetta</span> Gcode library</a> (<a href="../Rosetta_Gcode_Library/index.html">rosetta.colvintools.com/Rosetta_Gcode_Library</a>) and run that, or run a Gcode program you created.
+<p>With LinuxCNC, you can download a G-code program from the <a href="../Rosetta_Gcode_Library/index.html"><span class="rosetta">Rosetta</span> G-code Library</a> (<a href="../Rosetta_Gcode_Library/index.html">rosetta.colvintools.com/Rosetta_Gcode_Library</a>) and run that, or run a G-code program you created.
 </p>
-<h1 id="Storing-a-Gcode-Program-on-Rosetta">Storing a Gcode Program on <span class="rosetta">Rosetta</span></h1>
+<h1 id="Storing-a-Gcode-Program-on-Rosetta">Storing a G-code Program on <span class="rosetta">Rosetta</span></h1>
 <p>It is recommended that you store the programs in the default directory already setup:
 </p>
 
@@ -39,17 +39,17 @@
 </td></tr></table>
 <p class="note"><strong>Note:</strong> ~ means your home folder - <strong>Home</strong> in the file manager (/home/rosetta on a <span class="rosetta">Rosetta</span>).</p>
 <div class="note"><p><strong>Key Notes:</strong></p>
-<ol><li>Storing gcode files in this directory (or a sub-directory of this directory) will ensure the <a href="BackingUpKeyUserFilesToAUSBMemoryStick.html">backup program</a> will copy them to a USB flash drive.
-</li><li>Gcode programs in other directories are not backed up using the <a href="BackingUpKeyUserFilesToAUSBMemoryStick.html">backup program</a>.
-</li><li>The Gcode files for LinuxCNC have a file type of <strong>.ngc</strong>.
+<ol><li>Storing G-code files in this directory (or a sub-directory of this directory) will ensure the <a href="BackingUpKeyUserFilesToAUSBMemoryStick.html">backup program</a> will copy them to a USB flash drive.
+</li><li>G-code programs in other directories are not backed up using the <a href="BackingUpKeyUserFilesToAUSBMemoryStick.html">backup program</a>.
+</li><li>The G-code files for LinuxCNC have a file type of <strong>.ngc</strong>.
 </li></ol></div>
 <table border="0" width="100%"><tr><td valign="top">
 <hr/>
 </td></tr></table>
-<h1 id="Naming-Your-Gcode-Programs">Naming Your Gcode Programs</h1>
-<p>A few file names are reserved for the <span class="rosetta">Rosetta</span> system's own use.  LinuxCNC looks in the <strong>gcode</strong> directory first when it needs one of its own files, so a program of yours with one of these names could be used in place of the system's file, and features such as the <strong>Threading</strong> tab would not work correctly.
+<h1 id="Naming-Your-Gcode-Programs">Naming Your G-code Programs</h1>
+<p>A few file names are reserved for the <span class="rosetta">Rosetta</span> system's own use.  LinuxCNC looks in the <strong>G-code</strong> directory first when it needs one of its own files, so a program of yours with one of these names could be used in place of the system's file, and features such as the <strong>Threading</strong> tab would not work correctly.
 </p>
-<p class="vspace">When you name a Gcode program,
+<p class="vspace">When you name a G-code program,
 </p>
 <ul><li><span style="color: #CD3C21;">do not start the file's name with <strong><span class="rosetta">Rosetta</span></strong> or <strong>rosetta</strong> (in upper or lower case, or any mix of the two).</span>  For example, <strong>Rosetta_Flower.ngc</strong> and <strong>rosetta_test.ngc</strong> should be renamed, to be something like <strong>Flower.ngc</strong> and <strong>test.ngc</strong>.
 </li><li><span style="color: #CD3C21;">do not name it <strong>M100</strong> through <strong>M199</strong>.</span>  LinuxCNC treats files with these names as custom M-codes.
@@ -63,14 +63,14 @@
 </li></ul><p class="vspace">A short sound plays with the message if startup is aborted - see <a href="Sounds.html">Sounds</a>.
 </p>
 <div class="note"><p><strong>Key Note:</strong></p>
-<ol><li>Updating the <span class="rosetta">Rosetta</span> system never changes or removes the files in the <strong>gcode</strong> directory.
+<ol><li>Updating the <span class="rosetta">Rosetta</span> system never changes or removes the files in the <strong>G-code</strong> directory.
 </li></ol></div><hr/>
-<h1 id="Editing-a-Gcode-Program">Editing a Gcode Program</h1>
+<h1 id="Editing-a-Gcode-Program">Editing a G-code Program</h1>
 <div class="img imgcaption"><span class="frame lfloat"> <img alt="" src="Images/Thunar.png" width="65px"/><br/><span class="caption"><strong><em>Thunar</em></strong></span></span></div>
 <div class="img imgcaption"><span class="frame rfloat"> <img alt="" src="Images/Thunar-Desktop.png" width="300px"/><br/><span class="caption"><strong><em>Thunar</em></strong></span></span></div>
 <p>You can list all the programs in the directory noted above using the file manager, Thunar.  The easiest way to start using Thunar is hover your mouse at the bottom middle of the screen.  When the bar pops up, click on the icon which looks like a file cabinet.
 </p>
-<p class="vspace">Once Thunar is started, you can use the icons on the left side of the screen for <strong>Places</strong>, navigate to where the Gcode programs are stored.  Click on <strong>Home</strong> then navigate down to
+<p class="vspace">Once Thunar is started, you can use the icons on the left side of the screen for <strong>Places</strong>, navigate to where the G-code programs are stored.  Click on <strong>Home</strong> then navigate down to
 </p>
 
 <table border="0" style="width: calc(100% - 40px); margin-left: 40px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top"> ~/<wbr>linuxcnc/<wbr>configs/<wbr>Rosetta/<wbr>gcode/
@@ -84,20 +84,20 @@
 <table border="0" width="100%"><tr><td valign="top">
 <hr/>
 </td></tr></table>
-<h1 id="Running-a-Gcode-Program">Running a Gcode Program</h1>
-<p>To run a Gcode program, LinuxCNC must be in a started mode<sup><a href="#Note_02">②</a></sup>.
+<h1 id="Running-a-Gcode-Program">Running a G-code Program</h1>
+<p>To run a G-code program, LinuxCNC must be in a started mode<sup><a href="#Note_02">②</a></sup>.
 </p>
 <ol><li value="1"> Press the <strong>O</strong> button<sup><a href="#Note_01">①</a></sup> on the keyboard to open the program, or
 </li></ol><div class="indent">Click on <strong><ins>F</ins>ile</strong> on the top menu bar, then
 </div><div class="indent">Click on <strong><ins>O</ins>pen</strong>
-</div><ol><li value="2"> The <strong>Open</strong> window starts in the directory where Gcode programs are stored:
+</div><ol><li value="2"> The <strong>Open</strong> window starts in the directory where G-code programs are stored:
 </li></ol>
 <table border="0" style="width: calc(100% - 40px); margin-left: 40px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top"> ~/<wbr>linuxcnc/<wbr>configs/<wbr>Rosetta/<wbr>gcode/
 </td></tr></table>
-<ol><li value="3"> Click on the Gcode program you wish to run, and click the <strong><ins>O</ins>pen</strong> button.  After opening the file, the image on the <strong>Preview</strong> tab should be updated to show a simulation of the movement path.  This is an approximation, but may be useful for you.
-<ul><li>If you open a program from a different directory, the <strong>Open</strong> window will start there for the rest of the session.  It starts in the <strong>gcode</strong> directory again each time LinuxCNC is started.
-</li><li>You may notice an error.  For example, if the Gcode program is expecting to use the B axis but you do not have your system configured to use the B axis, this will generate an error.
-</li><li>You will have to correct any errors for LinuxCNC to load the Gcode program.
+<ol><li value="3"> Click on the G-code program you wish to run, and click the <strong><ins>O</ins>pen</strong> button.  After opening the file, the image on the <strong>Preview</strong> tab should be updated to show a simulation of the movement path.  This is an approximation, but may be useful for you.
+<ul><li>If you open a program from a different directory, the <strong>Open</strong> window will start there for the rest of the session.  It starts in the <strong>G-code</strong> directory again each time LinuxCNC is started.
+</li><li>You may notice an error.  For example, if the G-code program is expecting to use the B axis but you do not have your system configured to use the B axis, this will generate an error.
+</li><li>You will have to correct any errors for LinuxCNC to load the G-code program.
 </li></ul></li></ol>
 
 <div style="float: right; width: 50px;
@@ -110,13 +110,13 @@
     <img alt="" src="Images/RoseEngineButler-RunGcode-Run.png" width="30px"/>
 </div>
 <ol><li value="4"> Press the <strong>R</strong> button<sup><a href="#Note_01">①</a></sup> on the keyboard to run the program, or click on the <strong>Go</strong> button.  This is the one shown in the image to the right.
-<ul><li>If you prefer to step the Gcode program one step at a time, either press the <strong>T</strong> button<sup><a href="#Note_01">①</a></sup>, or use the button to the right of the <strong>Go</strong> button.  If you experience errors with what is happening, this may be useful for you.
+<ul><li>If you prefer to step the G-code program one step at a time, either press the <strong>T</strong> button<sup><a href="#Note_01">①</a></sup>, or use the button to the right of the <strong>Go</strong> button.  If you experience errors with what is happening, this may be useful for you.
 </li></ul></li></ol><div class="note"><p><strong>Key Note:</strong></p>
-<ol><li>If you open a program from a different directory, the <strong>Open</strong> window will open that directory for the rest of the session.  It will reset to defaulting in the <strong>gcode</strong> directory again each time LinuxCNC is started.
+<ol><li>If you open a program from a different directory, the <strong>Open</strong> window will open that directory for the rest of the session.  It will reset to defaulting in the <strong>G-code</strong> directory again each time LinuxCNC is started.
 </li></ol></div>
 <table style="width: 100%;">
 	<tr>
-		<td>Once the gcode program is loaded, you can choose to step through it one line at a time.   This uses the button shown on the right.
+		<td>Once the G-code program is loaded, you can choose to step through it one line at a time.   This uses the button shown on the right.
 		</td>
 		<td>
     <img alt="" src="Images/RoseEngineButler-RunGcode-Step.png" style="width: 60px;
@@ -127,7 +127,7 @@
 		</td>
 	</tr>
 	<tr>
-		<td>Once the gcode program is running, you can pause it.  This uses the button shown on the right. 
+		<td>Once the G-code program is running, you can pause it.  This uses the button shown on the right. 
 		</td>
 		<td>
     <img alt="" src="Images/RoseEngineButler-RunGcode-Pause.png" style="width: 60px;
@@ -138,7 +138,7 @@
 		</td>
 	</tr>
 	<tr>
-		<td>Once the gcode program is running, you can also stop it.  This uses the button shown on the right. 
+		<td>Once the G-code program is running, you can also stop it.  This uses the button shown on the right. 
 		</td>
 		<td>
     <img alt="" src="Images/RoseEngineButler-RunGcode-Stop.png" style="width: 60px;
@@ -151,7 +151,7 @@
 </table>
 
 <h2 id="If-an-axis-is-not-available-for-use">If an axis is not available for use</h2>
-<p>When you click <strong><ins>O</ins>pen</strong> to open the gcode program you wish to run, <span class="rosetta">Rosetta</span> will check to confirm that the needed axes are configured for use.  If an axis has not been assigned to one of the available channels, the gcode program cannot run.
+<p>When you click <strong><ins>O</ins>pen</strong> to open the G-code program you wish to run, <span class="rosetta">Rosetta</span> will check to confirm that the needed axes are configured for use.  If an axis has not been assigned to one of the available channels, the G-code program cannot run.
 </p>
 <p class="vspace">For example,
 </p><ul><li>If your <span class="rosetta">Rosetta</span> system is setup as:
@@ -161,7 +161,7 @@
 </li><li>Channel 03 - U axis
 </li><li>Channel 04 - Sp0
 </li><li>Channel 05 - Sp1
-</li></ul></li><li>And the gcode program you wish to run needs X, Z, and C to run,
+</li></ul></li><li>And the G-code program you wish to run needs X, Z, and C to run,
 </li></ul><p class="vspace">The program cannot be executed as there is no C axis.
 </p>
 <p class="vspace">To remediate this, 
@@ -182,7 +182,7 @@
 <table border="0" width="100%"><tr><td valign="top">
 <hr/>
 </td></tr></table>
-<h1 id="Using-AI-to-Create-a-Gcode-Program">Using AI to Create a Gcode Program</h1>
+<h1 id="Using-AI-to-Create-a-Gcode-Program">Using AI to Create a G-code Program</h1>
 <p>The Claude code program was installed on the <span class="rosetta">Rosetta</span> system.  To use it, on the Raspberry Pi, you will need a Claude coding license which is typically included in the Pro plan, but not the free plan.  The free plan level can be used on a web browser to do similar work.
 </p>
 <p class="vspace">Other AI programs may also work; however, we have not tested those.
