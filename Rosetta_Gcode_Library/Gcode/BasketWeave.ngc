@@ -12,66 +12,46 @@
 (=======================================================================)
 ( BASKET WEAVE PATTERN                                                  )
 (=======================================================================)
-( Version 1.3, 16 December 2026, R. Colvin                              )
+( Version 1.0, 17 December 2026, R. Colvin                              )
 (=======================================================================)
 ( Gcode for use on a rose engine using the Rosetta configuration of     )
-( LinuxCNC.                                                             )
-( Licensing for the use of this program is at the bottom of this file.  )
+( LinuxCNC.  Licensing for the use of this program is at the bottom of  )
+( this file.                                                            )
 (=======================================================================)
-( *** OPERATOR NOTE ***                                                 )
-( The Rosetta configuration of LinuxCNC will need to have these axis    )
-( selections: C, X, & Z                                                 )
-
-( Starting position for the cutting is with the cutter at the starting  )
-( position along the Z axis, and 0.100 in out from the surface on the X )
-( axis.                                                                 )
+( *** OPERATOR NOTES ***                                                )
+(  1. Rosetta configuration of LinuxCNC will need to have these axis    )
+(     selections: C, X, & Z                                             )
+(  2. Starting position for the cutting is with the cutter at the       )
+(     starting position along the Z axis, and 0.100 in out from the     )
+(     surface on the X axis.                                            )
+(  3. Value for #5 should be set by the operator based on the wood      )
+(     density.                                                          )
+(  4. For incremental passes to achieve desired depth, either           )
+(      a. Change starting position of cutter to be 0.100 - desired      )
+(         increased depth, or                                           )
+(      b. Change the value for #5 below.                                )
 (=======================================================================)
 ( USER PARAMETERS - PATTERN                                             )
 (   Ensure the USER PARAMETERS below are good values for your           )
 (   desired pattern and machine.                                        ) 
-
-#1 = 02.000      (Diameter of piece in inches.  If machine setup is     )
-                 (using G21, then this is in mm.                        )
-#2 = 12          (Number of waves - number of boxes around perimeter    )
-#3 = 3           (Number of cuts per wave, typ. 3 or 4                  )
-#4 = 2           (Rows of Patterns                                      )
-#5 = 0.010       (Depth of cut, in or mm                                )
-#6 = 0.100       (Distance to plunge/withdraw on X, in or mm            )
-
-(-- Starting side for cutting the pattern                               )
-#7 = 1           (Starting side                                         )
-                 ( 1 = left; headstock side, moving towards tailstock   )
-                 ( 2 = right; tailstock side, moving towards headstock  )
+#1 = 01.125      ( Diameter of piece in inches.  If machine setup is    )
+                 ( using G21, then this is in mm.                       )
+#2 = 12          ( Number of waves - number of boxes around perimeter   )
+#3 = 3           ( Number of cuts per wave, typ. 3 or 4                 )
+#4 = 5           ( Rows of Patterns                                     )
+#5 = 0.010       ( Starting depth of cut, in or mm                      )
+#6 = 0.100       ( Starting position for X distance to operator         )
+#7 = 1           ( Starting side for cutting the pattern                )
+                 (   1 = left; headstock side, moving towards tailstock )
+                 (   2 = right; tailstock side, moving towards headstock)
+#8 = 1           ( Pattern to cut                                       )
+                 (   1 = 90° sawtooth                                   )
 
 (=======================================================================)
 ( GLOBAL PARAMETERS                                                     )
-( X Axis                                                                )
-(   The X axis is used to plunge the cutter into the workpiece, and     )
-(   withdraw it from the piece between repositioning moves.  Starting   )
-(   position for X is at the withdrawn position, so that when plunged   )
-(   to #6 + #5 distance, it is at the desired depth.                    )
-#20 = 10.000     (Feed rate for withdraw, in/min or mm/min              )
-#21 =  1.000     (Feed rate for plunge, in/min or mm/min                )
-
-( Z Axis                                                                )
-(   Set the start position for Z so that it is where you wish to begin  )
-(   cutting the pattern.  Be sure to account for backlash.              )
-(     - Check that the scale for the Z axis is appropriately set. This  ) 
-(       is set in Rosetta on the Settings screen.                       )
-(     - Check that backlash for this axis is set appropriately. This    ) 
-(       is set in Rosetta on the Settings screen.                       )
-
-( C Axis                                                                )
-(   Set the start position for C so that it is where you wish to begin  )
-(   cutting the pattern.                                                )
-(     - Check that the scale for the C axis is appropriately set. This  ) 
-(       is set in Rosetta on the Settings screen.                       )
-(     - Check that backlash for this axis is set appropriately. This    ) 
-(       is set in Rosetta on the Settings screen.                       )
-
 ( C & Z Axes - Synchronized Movements                                   )
-#50 = 10.00      (Feed, synchronized cutting move, in/min or mm/min     )
-#51 = 02.00      (Feed, repositioning move, in/min or mm/min            )
+#50 = 10.00      ( Feed, synchronized cutting move, in/min or mm/min    )
+#51 = 02.00      ( Feed, repositioning move, in/min or mm/min           )
 
 (=======================================================================)
 ( OTHER PARAMETERS                                                      )
@@ -84,34 +64,37 @@
 
 (=======================================================================)
 ( CALCULATED VALUES                                                     )
-#101 = [#1 / 2]                      (Piece's radius, inch or mm        )
-#102 = [[360 / #2] / 2]              (Spindle Amplitude, deg            )
-#103 = [#101 * #102 * [#90 / 180]]   (Z Amplitude = chord length for    )
-                                     (Spindle Amplitude, inch or mm     )
+#101 = [#1 / 2]                      ( Piece's radius, inch or mm       )
+#102 = [[360 / #2] / 2]              ( Spindle Amplitude, deg           )
+#103 = [#101 * #102 * [#90 / 180]]   ( Z Amplitude = chord length for   )
+                                     ( Spindle Amplitude, inch or mm    )
 
 (=======================================================================)
-( SUBROUTINE:  CutAPass                                                 )
+( SUBROUTINE:  0100 - Cut a Pass                                        )
 (   This subroutine is used to make a cutting pass around the body of   )
 (   the object.                                                         )
 (   PARAMETERS:                                                         )
 (     #1 - C axis distance                                              )
 (     #2 - Z axis distance                                              )
-(     #3 - Feed rate                                                    )
+(     #3 - Feed rate for cutting                                        )
 (     #4 - Direction, e.g., towards headstock or tailstock              )
 (           1 = towards tailstock                                       )
 (           2 = towards headstock                                       )
 (     #5 - Waves to cut                                                 )
 (     #6 - Pattern to cut                                               )
 (           1 = 90° sawtooth                                            )
+(     #7 - Starting depth of cut                                        )
 o100 sub
+   G1 X[-[#7]] F1                  ( Plunge the cutter in               )
+
    #199 = 1
    o101 while [#199 lt [#5 + 1]]
-      o102 if [#4 eq 1]            (Starting on the headstock side      )
+      o102 if [#4 eq 1]            ( Starting on the headstock side     )
          o1021 if [#6 eq 1]
             G1 C[#1] Z[-#2] F[#3]
             G1 C[#1] Z[#2] F[#3]
          o1021 endif
-      o102 else                    (Starting on the tailstock side      )
+      o102 else                    ( Starting on the tailstock side     )
          o1022 if [#6 eq 1]
             G1 C[#1] Z[#2] F[#3]
             G1 C[#1] Z[-#2] F[#3]
@@ -119,10 +102,12 @@ o100 sub
      o102 endif
      #199 = [#199 + 1]
    o101 endwhile
+
+   G1 X[#7] F20                    ( Retract the cutter                 )
 o100 endsub
 
 (=======================================================================)
-( SUBROUTINE:  Reposition                                               )
+( SUBROUTINE:  o200 - Reposition for next wave                          )
 (   This subroutine is used to reposition the cutter for the next set   )
 (   of waves for the object.                                            )
 (   PARAMETERS:                                                         )
@@ -133,19 +118,20 @@ o100 endsub
 (           1 = towards tailstock                                       )
 (           2 = towards headstock                                       )
 o200 sub
-   o201 if [#4 eq 1]              (Starting on the headstock side       )
+   o201 if [#4 eq 1]              ( Starting on the headstock side      )
       G1 C[#1] Z[-#2] F[#3]
-   o201 else                      (Starting on the tailstock side       )
-      G1 CC[#1] Z[#2] F[#3]
-   O201 endif
+   o201 else                      ( Starting on the tailstock side      )
+      G1 C[#1] Z[#2] F[#3]
+   o201 endif
 o200 endsub
 
 (=======================================================================)
 ( MAIN PROGRAM                                                          )
 ( Machine / mode setup                                                  )
-G91                               (Use incremental mode for all moves   )
+G91                               ( Use incremental mode for all moves  )
 
-( Send messages to the operator to ensure everything is ready to start--)
+( Send messages to the operator to ensure everything is ready to start  )
+( NOTE debug commands send text to the pop-up window for the operator   ) 
 o02 if [#7 eq 1]
    (DEBUG, Starting position is on the headstock side, moving towards the tailstock)
 o02 else
@@ -157,35 +143,51 @@ o02 endif
 (DEBUG, After OK, start with the Pause/Resume button on AXIS's toolbar - or press S.)
 M0
 
-( C direction for re-positioning; reversed for each Row of Patterns     )
-#104 = 1
+#104 = 1                          ( C direction for re-positioning;     )
+                                  ( reversed each Row of Patterns       )
+                                  
+#105 = 0.0000                     ( Cumulative Z distance moved - used  )
+                                  ( for return to start                 )
+#106 = 0.0000                     ( Cumulative C distance moved - used  )
+                                  ( for return to start                 )
 
+#501 = 1                          ( Loop counter for o01                )
 ( Loop: repeat number of Rows of Patterns times ------------------------)
-#501 = 1
 o01 while [#501 lt [#4 + 1]]
 
    ( Loop: repeat for the number of Cuts Per Wave ----------------------)
-   #502 = 1
+   #502 = 1                       ( Loop counter for o011               )
    o011 while [#502 lt [#3 + 1]]
   
-      ( Plunge the cutter into the workpiece ---------------------------)
-      G1 X[-[#5 + #6]] F#21
-
       ( Cut the Waves all the way around -------------------------------)
-      o100 call [#102] [#103] [#50] [#7] [#2] [1]
+      o100 call [#102] [#103] [#50] [#7] [#2] [#8] [#5 + #6]
 
-      G1 X[#5 + #6] F#20            (Withdraw cutter from workpiece     )
+      ( Re-position the cutter for the next cut in the wave.            )
+      o200 call [#104 * #102 / #3] [#103 / #3] [#51] [#7]
 
-      ( If not the last pass, re-position the cutter for the next cut   )
-      ( in the wave.                                                    )
-      o0112 if [#502 lt #3]
-         o200 call [#104 * #102 / #3] [#103 / #3] [#51] [#7]
-      o0112 endif
-      #502 = [#502 + 1]
+      #502 = [#502 + 1]           ( Increment loop counter for o011     )
    o011 endwhile
-   #104 = [-#104]                 (Reverse C re-positioning for next Row)
-   #501 = [#501 + 1]
+   
+   #104 = [-#104]                 ( Reverse C axis re-positioning for   )
+                                  ( next Row                            )
+   
+   #105 = [#105 + #103]           ( Increment cumulative Z distance     )
+                                  ( moved                               )
+   #106 = [#106 + [#102 * #104]]  ( Increment cumulative C distance     )
+                                  ( moved                               )
+   
+   #501 = [#501 + 1]              ( Increment loop counter for o01      )
 o01 endwhile
+
+( Make a final cut of the Waves all the way around ---------------------)
+o100 call [#102] [#103] [#50] [#7] [#2] [#8] [#5 + #6]
+
+( Move back to start ---------------------------------------------------)
+o99 if [#7 eq 1]                  ( Move cutter back towards headstock  )
+   G1 C[#106] Z[#105] F20
+o99 else                          ( Move cutter back towards tailstock  )
+   G1 C[#106] Z[-#105] F20
+o99 endif
 
 (-- PROGRAM END --------------------------------------------------------)
 M2
