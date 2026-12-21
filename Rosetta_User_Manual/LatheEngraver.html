@@ -48,13 +48,15 @@
 </table>
 <p>LatheEngraver can change the letters for you as it writes the file.  The settings are not on the <strong>Rose Engine</strong> tab where you make designs;  they are in OctoPrint’s Settings window:
 </p><ol><li>Log in to OctoPrint, and click on the <strong>wrench</strong> (Settings) at the top of the page.
-</li><li>In the list on the left side of the Settings window, under <strong>Plugins</strong>, click on <strong>Rose Engine</strong>.
-</li><li>Scroll down to <strong>General Gcode options</strong>.
+</li><li>In the list on the left side of the Settings window, scroll down to <strong>Rose Engine</strong> (under <strong>Plugins</strong>), and click on it.
+</li><li>On the right side, scroll down to <strong>General Gcode options</strong>.
 </li><li>In <strong>Axis mapping</strong>, choose the letters and sign for each of these three rules, clicking on <strong>Add</strong> after each one:
-<ul><li>Z becomes X, with Same sign
+<ul><li>A becomes C, with Same sign
 </li><li>X becomes Z, with Same sign
-</li><li>A becomes C, with Same sign
-</li></ul></li><li>If your <span class="rosetta">Rosetta</span> is set to Imperial, tick <strong>Convert to Inches (G20)</strong>.  This is a convenience:  each file says which units it uses, so <span class="rosetta">Rosetta</span> runs either kind correctly.
+</li><li>Z becomes X, with Same sign
+</li></ul>When you are done, it should look like this:<br/>
+<img alt="Axis mapping in LatheEngraver, listing three rules: A to C, X to Z, and Z to X, all with the same sign" src="Images/LatheEngraver-AxisMapping.png" style="max-width: 100%; border: 1px solid darkgray; margin-top: 6px; margin-bottom: 6px;"/>
+</li><li>If your <span class="rosetta">Rosetta</span> is set to Imperial, tick <strong>Convert to Inches (G20)</strong>.  This is a convenience:  each file says which units it uses, so <span class="rosetta">Rosetta</span> runs either kind correctly.
 </li><li>If you have entered backlash values in the plugin, set them to 0 before saving a design for <span class="rosetta">Rosetta</span>.  They are written into the file, and <span class="rosetta">Rosetta</span> makes its own <a href="RosetteDesigner.html#Backlash">backlash</a> correction.
 </li><li>Click on <strong>Save</strong> at the bottom of the Settings window.
 </li></ol><p class="note"><strong>Note:</strong> <span style="color: #CD3C21;">do not leave out the X and Z rules.</span>  Without them, a rocking design moves the cutter into and out of the work instead of toward and away from its center.
@@ -75,7 +77,7 @@
 <ol><li><strong>Rename the file</strong> so it ends in <strong>.ngc</strong> instead of <strong>.gcode</strong>.  <span class="rosetta">Rosetta</span>’s Open window lists only .ngc files unless you choose <strong>All files</strong>.
 </li><li><strong>Open it in an editor</strong>, such as Geany (see <a href="RunningGcodePrograms.html#Editing-a-Gcode-Program">Editing a G-code Program</a>).
 </li><li><strong>Check the first few lines.</strong>  They list the changes LatheEngraver made, and should include:
-<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top">( Original Z axis is now X with same sign )<br/>( Original X axis is now Z with same sign )<br/>( Original A axis is now C with same sign )
+<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top">( Original A axis is now C with same sign )<br/>( Original X axis is now Z with same sign )<br/>( Original Z axis is now X with same sign )
 </td></tr></table>
 If any is missing, add that rule in LatheEngraver and save the design again.
 </li><li><strong>Add M2 as the last line.</strong>  M2 tells LinuxCNC the program has ended.  Without it, LinuxCNC gives the error <em>File ended with no percent sign (%) or program end (M2)</em>.  The end of the file should be:
