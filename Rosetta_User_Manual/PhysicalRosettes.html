@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Physical Rosettes – Rosetta User Manual</title>
+<link rel="stylesheet" href="rosetta-docs.css">
+<script src="search-index.js" defer></script>
+<script src="rosetta-docs.js" defer></script>
+<link rel="icon" type="image/png" href="Images/RosettaLogo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rosetta Manual">
+<meta name="theme-color" content="#191970">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="Images/RosettaLogo-White.png" alt="" width="44" height="44">
+    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.30 - 16 December 2026<!--/version--></span></span>
+  </a>
+  <nav class="site-nav" aria-label="Manuals">
+    <a href="index.html">Contents</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
+  </nav>
+</header>
+<main class="page">
+  <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <a href="RosetteDesigner.html">Rosette Designer</a> <span aria-hidden="true">›</span> <span>Making Physical Rosettes</span></p>
+  <h1>Making Physical Rosettes</h1>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Which-File-to-Use">Which File to Use</a></li><li class="toc-l0"><a href="#Printing-It-Yourself">Option 1:  3D Printing It Yourself</a></li><li class="toc-l0"><a href="#Using-an-Outside-Service">Option 2:  Using an Outside Service</a></li><li class="toc-l1"><a href="#Having-It-3D-Printed">Having It 3D Printed</a></li><li class="toc-l1"><a href="#Having-It-Laser-Cut">Having It Laser Cut</a></li><li class="toc-l0"><a href="#When-the-Rosette-Arrives">Checking the Finished Rosette</a></li></ul></nav>
+  <div class="content">
+
+<p>A rosette designed in the <a href="RosetteDesigner.html">Rosette Designer</a> doesn’t have to stay in software.  You can also have it as a physical rosette, to use on a rose engine.  There are two ways to get one made:
+</p><ol><li><a href="#Printing-It-Yourself">3D print it yourself</a>.
+</li><li><a href="#Using-an-Outside-Service">Send it to an outside service</a>, which can 3D print it or laser cut it for you.
+</li></ol><p>Either way, start by designing the rosette and saving it as a file.
+</p>
+<hr/>
+<h1 id="Which-File-to-Use">Which File to Use</h1>
+<table border="1" cellpadding="6"><tr style="background-color: #191970; color: #FFFFFF;"><th>How it will be made</th><th>File</th><th>Button in the Rosette Designer</th><th>Rosettes it can make</th></tr>
+<tr><td>3D printed</td><td>STL</td><td><a href="RosetteDesigner.html#Print"><strong>Save for 3D Printing...</strong></a></td><td>Rocking and pumping</td></tr>
+<tr><td>Laser cut</td><td>SVG</td><td><a href="RosetteDesigner.html#SVG"><strong>Save as SVG...</strong></a></td><td>Rocking only</td></tr>
+</table>
+<p>A pumping rosette’s pattern is in the height of its rim, so it can’t be cut from a flat sheet.  It has to be 3D printed.
+</p>
+<p>Before saving, set the rosette’s diameter, center bore, phasing holes, and mounting slots to suit your rose engine.  Measure one of your own rosettes if you are not sure of them.  <a href="RosetteDesigner.html#The-Settings">The Settings</a> explains each one.
+</p>
+<p>The Rosette Designer saves the files in the <strong>Rosettes</strong> folder in Documents.  To move them to another computer, use a USB flash drive; <a href="BackingUpKeyUserFilesToAUSBMemoryStick.html">Back Up to USB</a> copies that folder too.
+</p>
+<hr/>
+<h1 id="Printing-It-Yourself">Option 1:  3D Printing It Yourself</h1>
+<ol><li>In the Rosette Designer, press <strong>Save for 3D Printing...</strong> and save the rosette as an STL file.
+</li><li>Open the STL file in your printer’s slicer.  The file is in millimeters.
+</li><li>Check the rosette’s size in the slicer against the size shown in the Rosette Designer.
+</li><li>Lay the rosette flat on the printer’s bed, and print it.
+</li><li>Try the center bore and the holes on your rose engine.  If they are too tight, raise <strong>Printed hole allowance</strong>, save the file again, and reprint.
+</li></ol><p class="note"><strong>Note:</strong> print a pumping rosette at the smallest layer height your printer can.  Its patterned rim is built up in layers, and thick layers leave ridges that the rubber will follow.  See <a href="RosetteDesigner.html#Things-to-Know">Things to Know</a>.
+</p>
+<hr/>
+<h1 id="Using-an-Outside-Service">Option 2:  Using an Outside Service</h1>
+<p>If you don’t have a 3D printer, or would like the rosette laser cut, send the file to a company that does this work.
+</p>
+<p>We have tested this with <a class="online" href="https://mandalaroseworks.com" rel="noopener" target="_blank" title="Opens on the Internet">Mandala Rose Works</a>, using their <a class="online" href="https://mandalaroseworks.com/pages/custom-projects" rel="noopener" target="_blank" title="Opens on the Internet">Custom Projects</a> page.  There you upload your file, choose the material, and see a price.  They check the file before you pay.  Other services which accept STL or SVG files should work in much the same way.
+</p>
+<h2 id="Having-It-3D-Printed">Having It 3D Printed</h2>
+<ol><li>In the Rosette Designer, press <strong>Save for 3D Printing...</strong> and save the rosette as an STL file.
+</li><li>On the <a class="online" href="https://mandalaroseworks.com/pages/custom-projects" rel="noopener" target="_blank" title="Opens on the Internet">Custom Projects</a> page, choose <strong>3D Printing</strong>.
+</li><li>Upload the STL file.
+</li><li>Choose the material, color, and finish, then review the price and place the order.
+</li></ol><h2 id="Having-It-Laser-Cut">Having It Laser Cut</h2>
+<ol><li>In the Rosette Designer, press <strong>Save as SVG...</strong> and save the rosette as an SVG file.
+</li><li>On the <a class="online" href="https://mandalaroseworks.com/pages/custom-projects" rel="noopener" target="_blank" title="Opens on the Internet">Custom Projects</a> page, choose <strong>Laser &amp; Router Cutting</strong>.
+</li><li>Upload the SVG file.
+</li><li>If the service shows the rosette’s size, check it against the size the Rosette Designer gave when it saved the file.  If it doesn’t, include the size in the order’s notes.
+</li><li>Choose the material, then review the price and place the order.
+</li></ol><ul><li><strong>Every line is a cut.</strong>  The file has lines of one color only, which Mandala Rose Works treats as lines to cut.  Another service may use colors differently, so check its instructions.
+</li><li><strong>The width of the cut isn’t allowed for in the file.</strong>  Ask the service whether they allow for it.  If they don’t, the bore and holes will be slightly large, and the rosette slightly small.
+</li></ul><p class="note"><strong>Note:</strong> these steps describe the Mandala Rose Works web site as of December 2026.  Their pages, materials, and prices may change.
+</p>
+<hr/>
+<h1 id="When-the-Rosette-Arrives">Checking the Finished Rosette</h1>
+<p>However it was made, check the rosette before cutting good material with it:
+</p><ol><li>Measure its diameter, and check that it fits the arbor and that the phasing holes and mounting slots line up.
+</li><li>Smooth any roughness on the edge or rim that the rubber will ride on, without changing the pattern.
+</li><li>Try it on a <a class="online" href="https://otbok.info/PaperChuck/" rel="noopener" target="_blank" title="Opens on the Internet">paper chuck</a> first.  For a shape that isn’t the same both ways round, this also shows which face goes toward you.
+</li></ol>
+  </div>
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="RosetteDesigner.html"><span>Previous</span>Rosette Designer</a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="GeometricChuckDesigner.html"><span>Next</span>Geometric Chuck Designer</a></nav><!--/pager-->
+</main>
+<footer class="site-footer">
+  <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
+     The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
+  <div class="footer-links">
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
+      <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
+    <div class="footer-contact">Questions or comments?<br>
+      <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>
+  </div>
+  <p class="copyright">Copyright © 2026 Colvin Tools and Brainwave Embedded.</p>
+</footer>
+</body>
+</html>
