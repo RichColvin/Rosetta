@@ -46,13 +46,17 @@
 <tr><td>Pumping - along the lathe’s bed</td><td>X</td><td>Z</td></tr>
 <tr><td>Turning the work</td><td>A</td><td>C</td></tr>
 </table>
-<p>LatheEngraver can change the letters for you as it writes the file.  In its Rose Engine plugin’s settings, under <strong>General Gcode options</strong>:
-</p><ol><li>In <strong>Axis mapping</strong>, add these three rules:
+<p>LatheEngraver can change the letters for you as it writes the file.  The settings are not on the <strong>Rose Engine</strong> tab where you make designs;  they are in OctoPrint’s Settings window:
+</p><ol><li>Log in to OctoPrint, and click on the <strong>wrench</strong> (Settings) at the top of the page.
+</li><li>In the list on the left side of the Settings window, under <strong>Plugins</strong>, click on <strong>Rose Engine</strong>.
+</li><li>Scroll down to <strong>General Gcode options</strong>.
+</li><li>In <strong>Axis mapping</strong>, choose the letters and sign for each of these three rules, clicking on <strong>Add</strong> after each one:
 <ul><li>Z becomes X, with Same sign
 </li><li>X becomes Z, with Same sign
 </li><li>A becomes C, with Same sign
 </li></ul></li><li>If your <span class="rosetta">Rosetta</span> is set to Imperial, tick <strong>Convert to Inches (G20)</strong>.  This is a convenience:  each file says which units it uses, so <span class="rosetta">Rosetta</span> runs either kind correctly.
 </li><li>If you have entered backlash values in the plugin, set them to 0 before saving a design for <span class="rosetta">Rosetta</span>.  They are written into the file, and <span class="rosetta">Rosetta</span> makes its own <a href="RosetteDesigner.html#Backlash">backlash</a> correction.
+</li><li>Click on <strong>Save</strong> at the bottom of the Settings window.
 </li></ol><p class="note"><strong>Note:</strong> <span style="color: #CD3C21;">do not leave out the X and Z rules.</span>  Without them, a rocking design moves the cutter into and out of the work instead of toward and away from its center.
 </p>
 <hr/>
