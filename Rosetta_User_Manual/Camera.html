@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using LatheEngraver to Add a Camera to Your System – Rosetta User Manual</title>
+<link rel="stylesheet" href="rosetta-docs.css">
+<script src="search-index.js" defer></script>
+<script src="rosetta-docs.js" defer></script>
+<link rel="icon" type="image/png" href="Images/RosettaLogo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rosetta Manual">
+<meta name="theme-color" content="#191970">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="Images/RosettaLogo-White.png" alt="" width="44" height="44">
+    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.31 - 21 December 2026<!--/version--></span></span>
+  </a>
+  <nav class="site-nav" aria-label="Manuals">
+    <a href="index.html">Contents</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
+  </nav>
+</header>
+<main class="page">
+  <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Using LatheEngraver to Add a Camera to Your System</span></p>
+  <h1>Using LatheEngraver to Add a Camera to Your System</h1>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#What-You-Need">What You Need</a></li><li class="toc-l0"><a href="#Adding-the-Camera">Step 1:  Adding the Camera to OctoPrint</a></li><li class="toc-l1"><a href="#With-LatheEngraver">If You Have LatheEngraver</a></li><li class="toc-l1"><a href="#With-OctoPrint-by-Itself">If You Have OctoPrint by Itself (OctoPi)</a></li><li class="toc-l1"><a href="#Checking-the-Camera">Checking the Camera</a></li><li class="toc-l0"><a href="#Setting-Up-OctoPod">Step 2:  Setting Up OctoPod</a></li><li class="toc-l0"><a href="#Things-to-Know">Things to Know</a></li></ul></nav>
+  <div class="content">
+
+<p>A camera lets you watch the cutting from your phone or tablet.  <span class="rosetta">Rosetta</span> doesn’t have a camera of its own, but <a class="online" href="https://otbok.info/LatheEngraver/" rel="noopener" target="_blank" title="Opens on the Internet">LatheEngraver</a> runs on <a class="online" href="https://octoprint.org" rel="noopener" target="_blank" title="Opens on the Internet">OctoPrint</a>, and OctoPrint can have a camera attached to it.  The free <a class="online" href="https://apps.apple.com/us/app/octopod-for-octoprint/id1412557625" rel="noopener" target="_blank" title="Opens on the Internet">OctoPod</a> app shows that camera on an iPhone or iPad.
+</p>
+<p>If you don’t have a LatheEngraver, OctoPrint by itself works the same way.
+</p>
+<div class="note" style="border: 3px solid #CD3C21; padding: 10px 16px;"><p><span style="color: #CD3C21; font-size: 1.2em;"><strong>IMPORTANT:  Use a separate Raspberry Pi</strong></span></p>
+<p><strong>LatheEngraver or OctoPrint must run on its own Raspberry Pi.  Do NOT install it on <span class="rosetta">Rosetta</span>’s Raspberry Pi, and do NOT connect its Raspberry Pi to the network switch inside the <span class="rosetta">Rosetta</span> system.</strong>
+</p><ol><li><strong>OctoPod would not find it.</strong>  Nothing on that switch can be reached from the rest of your network, so your phone or tablet could not see the camera.
+</li><li><strong>It could easily cause problems for LinuxCNC.</strong>  LinuxCNC has to exchange messages with the controller boards at exact times.  OctoPrint and its camera’s video could delay those messages, and that can stop a cut part way through.
+</li></ol><p>Connect the OctoPrint Raspberry Pi to your home network instead, by Wi-Fi or by a cable to your home router.
+</p></div>
+<hr/>
+<h1 id="What-You-Need">What You Need</h1>
+<ul><li>A second Raspberry Pi, with its own power supply, running LatheEngraver or OctoPrint.  To set up OctoPrint by itself, see <a class="online" href="https://octoprint.org/download/" rel="noopener" target="_blank" title="Opens on the Internet">OctoPrint’s download page</a>.
+</li><li>A USB camera (webcam).
+</li><li>An iPhone or iPad on the same home network.  OctoPod isn’t made for Android;  there, or on a computer, you can open OctoPrint in a web browser to see the camera.
+</li></ul>
+<hr/>
+<h1 id="Adding-the-Camera">Step 1:  Adding the Camera to OctoPrint</h1>
+<h2 id="With-LatheEngraver">If You Have LatheEngraver</h2>
+<p>This uses <strong>octoprint_deploy</strong>, the program which installs LatheEngraver on a Raspberry Pi.  On the LatheEngraver’s Raspberry Pi:
+</p><ol><li>Unplug the camera, if it is plugged in.
+</li><li>Open a terminal in the folder where octoprint_deploy was downloaded (usually the home folder), and type:
+<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top">sudo octoprint_deploy/octoprint_deploy.sh
+</td></tr></table>
+</li><li>Type the number shown beside <strong>Add USB Camera</strong>, and press Enter.
+</li><li>Type the number of your LatheEngraver’s OctoPrint in the list, and press Enter.
+</li><li>Answer <strong>y</strong> when asked if the camera is unplugged.  Then plug it in when told to - you have one minute.
+</li><li>Enter the resolution and framerate, or press Enter at each to use the values shown (640x480 and 5).  Start with those;  higher values need more from the Raspberry Pi and your Wi-Fi.
+</li><li>When it is finished, choose <strong>Quit</strong>.
+</li></ol><p class="note"><strong>Note:</strong> if it says the camera’s serial number was not detected, always plug the camera into that same USB socket.
+</p>
+<h2 id="With-OctoPrint-by-Itself">If You Have OctoPrint by Itself (OctoPi)</h2>
+<ol><li>Shut down the OctoPrint Raspberry Pi, plug in the camera, and start it again.  OctoPi normally finds a USB camera by itself.
+</li></ol>
+<h2 id="Checking-the-Camera">Checking the Camera</h2>
+<ol><li>In a web browser, open OctoPrint the way you normally do, such as <em>http://latheengraver.local:5000</em> or <em>http://octopi.local</em>, and log in.
+</li><li>Click on the <strong>Control</strong> tab.  The camera’s picture should be there.
+</li><li>If it isn’t, restart OctoPrint, and look again.  If it is still missing, click on the <strong>wrench</strong> (Settings), then <strong>Classic Webcam</strong> in the list on the left side, and check the <strong>Stream URL</strong>:
+<ul><li>With LatheEngraver, usually <em>http://latheengraver.local:8001?action=stream</em>
+</li><li>With OctoPi, usually <em>/webcam/?action=stream</em>
+</li></ul></li></ol><p>Get the picture working here first.  OctoPod takes its camera settings from OctoPrint.
+</p>
+<hr/>
+<h1 id="Setting-Up-OctoPod">Step 2:  Setting Up OctoPod</h1>
+<ol><li>Connect the iPhone or iPad to the same home network as the OctoPrint Raspberry Pi.
+</li><li>Install <a class="online" href="https://apps.apple.com/us/app/octopod-for-octoprint/id1412557625" rel="noopener" target="_blank" title="Opens on the Internet">OctoPod for OctoPrint</a> from the App Store, and open it.  If it asks to find devices on your local network, allow it.
+</li><li>Go to <strong>Settings</strong>, then <strong>Printers</strong>, and tap <strong>+</strong> at the top right.  (OctoPod was written for 3D printers, so it calls each OctoPrint a printer.)
+</li><li>Choose <strong>OctoPrint - Application Key</strong>.
+</li><li>Enter a <strong>Printer Name</strong>, such as <em>Rosetta Camera</em>.
+</li><li>Tap <strong>Scan</strong> and choose your OctoPrint from the list.  If it isn’t listed, type the address you use in the web browser as the <strong>Hostname</strong>, including <strong>http://</strong> and any number at the end, such as <em>http://latheengraver.local:5000</em>.
+</li><li>Make sure <strong>Show Camera</strong> is on.
+</li><li>Tap <strong>Request</strong>.  Then, in the web browser where you are logged in to OctoPrint, allow the request when it appears.
+</li><li>Save, if OctoPod has not already done so, and go to its main screen.  The camera’s picture should be there.
+</li></ol>
+<hr/>
+<h1 id="Things-to-Know">Things to Know</h1>
+<ul><li><strong>The camera is only for watching.</strong>  OctoPod is connected to OctoPrint, not to <span class="rosetta">Rosetta</span>, so its buttons can’t pause or stop <span class="rosetta">Rosetta</span>.  <span style="color: #CD3C21;">Do not leave the machine running unattended because you can see it on your phone.</span>
+</li><li><strong>To be told when a program finishes or something goes wrong</strong>, use <span class="rosetta">Rosetta</span>’s own <a href="InputsOutputsSound.html#PhoneAlerts">Phone Alerts</a>.  They don’t need OctoPrint.
+</li><li><strong>If OctoPod can’t find OctoPrint</strong>, check that the phone or tablet is on your home Wi-Fi rather than cellular data or a guest network, and that the OctoPrint Raspberry Pi isn’t plugged into the switch inside <span class="rosetta">Rosetta</span>.
+</li><li><strong>Away from home</strong>, OctoPod can’t reach the camera unless you set up a safe way in.  Don’t open OctoPrint to the Internet through your router;  see <a class="online" href="https://octoprint.org/blog/2018/09/03/safe-remote-access/" rel="noopener" target="_blank" title="Opens on the Internet">OctoPrint’s guide to safe remote access</a>.
+</li></ul><p class="note"><strong>Note:</strong> these steps describe LatheEngraver, OctoPrint, and OctoPod as of December 2026.  Later versions may differ.
+</p>
+  </div>
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="SwitchSettingsOnTheDM542Ts.html"><span>Previous</span>DIP Switch Settings on the DM542T Stepper Motor Drives</a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="RosettaMainScreen.html"><span>Next</span>Main Screen</a></nav><!--/pager-->
+</main>
+<footer class="site-footer">
+  <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
+     The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
+  <div class="footer-links">
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
+      <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
+    <div class="footer-contact">Questions or comments?<br>
+      <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>
+  </div>
+  <p class="copyright">Copyright © 2026 Colvin Tools and Brainwave Embedded.</p>
+</footer>
+</body>
+</html>
