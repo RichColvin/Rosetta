@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Designs from LatheEngraver – Rosetta User Manual</title>
+<link rel="stylesheet" href="rosetta-docs.css">
+<script src="search-index.js" defer></script>
+<script src="rosetta-docs.js" defer></script>
+<link rel="icon" type="image/png" href="Images/RosettaLogo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rosetta Manual">
+<meta name="theme-color" content="#191970">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="Images/RosettaLogo-White.png" alt="" width="44" height="44">
+    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.31 - 21 December 2026<!--/version--></span></span>
+  </a>
+  <nav class="site-nav" aria-label="Manuals">
+    <a href="index.html">Contents</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
+  </nav>
+</header>
+<main class="page">
+  <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <a href="RunningGcodePrograms.html">Running G-code Programs</a> <span aria-hidden="true">›</span> <span>Using Designs from LatheEngraver</span></p>
+  <h1>Using Designs from LatheEngraver</h1>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Setting-Up-LatheEngraver">Setting Up LatheEngraver</a></li><li class="toc-l0"><a href="#Saving-the-Design">Saving the Design</a></li><li class="toc-l0"><a href="#Changing-the-File">Changing the File</a></li><li class="toc-l0"><a href="#Running-It">Running It</a></li></ul></nav>
+  <div class="content">
+
+<p><a class="online" href="https://otbok.info/LatheEngraver/" rel="noopener" target="_blank" title="Opens on the Internet">LatheEngraver</a> is a computer-controlled embellishing tool for woodturners, designed by Paul Paukstelis.  Its Rose Engine software can save a design as a G-code file, and <span class="rosetta">Rosetta</span> can run that file after a few changes.
+</p>
+<p>In short:
+</p><ol><li><a href="#Setting-Up-LatheEngraver">Change the axes in LatheEngraver</a> to match LinuxCNC:  <strong>Z becomes X, X becomes Z, and A becomes C</strong>.  You only do this once.
+</li><li><a href="#Saving-the-Design">Save the design</a> in LatheEngraver.
+</li><li><a href="#Changing-the-File">Change the file</a>:  rename it from <strong>.gcode</strong> to <strong>.ngc</strong>, and add <strong>M2</strong> as its last line.
+</li><li><a href="#Running-It">Run it on a paper chuck first</a>.
+</li></ol>
+<hr/>
+<h1 id="Setting-Up-LatheEngraver">Setting Up LatheEngraver</h1>
+<p>LatheEngraver and <span class="rosetta">Rosetta</span> use different letters for the same movements:
+</p>
+<table border="1" cellpadding="6"><tr style="background-color: #191970; color: #FFFFFF;"><th>Movement</th><th>LatheEngraver</th><th>Rosetta</th></tr>
+<tr><td>Rocking - toward and away from the center of the work</td><td>Z</td><td>X</td></tr>
+<tr><td>Pumping - along the lathe’s bed</td><td>X</td><td>Z</td></tr>
+<tr><td>Turning the work</td><td>A</td><td>C</td></tr>
+</table>
+<p>LatheEngraver can change the letters for you as it writes the file.  In its Rose Engine plugin’s settings, under <strong>General Gcode options</strong>:
+</p><ol><li>In <strong>Axis mapping</strong>, add these three rules:
+<ul><li>Z becomes X, with Same sign
+</li><li>X becomes Z, with Same sign
+</li><li>A becomes C, with Same sign
+</li></ul></li><li>If your <span class="rosetta">Rosetta</span> is set to Imperial, tick <strong>Convert to Inches (G20)</strong>.  This is a convenience:  each file says which units it uses, so <span class="rosetta">Rosetta</span> runs either kind correctly.
+</li><li>If you have entered backlash values in the plugin, set them to 0 before saving a design for <span class="rosetta">Rosetta</span>.  They are written into the file, and <span class="rosetta">Rosetta</span> makes its own <a href="RosetteDesigner.html#Backlash">backlash</a> correction.
+</li></ol><p class="note"><strong>Note:</strong> <span style="color: #CD3C21;">do not leave out the X and Z rules.</span>  Without them, a rocking design moves the cutter into and out of the work instead of toward and away from its center.
+</p>
+<hr/>
+<h1 id="Saving-the-Design">Saving the Design</h1>
+<ol><li>Load or create the design on LatheEngraver’s Rose Engine tab.
+</li><li>Set <strong>RPM</strong> to the speed you want the work to turn.  The speed is saved in the file.
+</li><li>Press the button <strong>Write rosette data to a gcode file</strong>.  The file’s name is the date and time followed by <strong>_RE.gcode</strong>, such as <em>20261221-1217_RE.gcode</em>.  It turns the work once.
+</li><li>Download the file from OctoPrint’s list of files, and copy it to <span class="rosetta">Rosetta</span>’s G-code folder, or a folder inside it:
+</li></ol>
+<table border="0" style="width: calc(100% - 40px); margin-left: 40px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top"> ~/<wbr>linuxcnc/<wbr>configs/<wbr>Rosetta/<wbr>gcode/
+</td></tr></table>
+<p class="note"><strong>Note:</strong> use only that button.  The Geometric Chuck section’s <strong>To Gcode</strong> button writes a file which uses a Y axis, and <span class="rosetta">Rosetta</span> doesn’t have one.  Files made with the recording buttons don’t have their axes changed.
+</p>
+<hr/>
+<h1 id="Changing-the-File">Changing the File</h1>
+<ol><li><strong>Rename the file</strong> so it ends in <strong>.ngc</strong> instead of <strong>.gcode</strong>.  <span class="rosetta">Rosetta</span>’s Open window lists only .ngc files unless you choose <strong>All files</strong>.
+</li><li><strong>Open it in an editor</strong>, such as Geany (see <a href="RunningGcodePrograms.html#Editing-a-Gcode-Program">Editing a G-code Program</a>).
+</li><li><strong>Check the first few lines.</strong>  They list the changes LatheEngraver made, and should include:
+<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top">( Original Z axis is now X with same sign )<br/>( Original X axis is now Z with same sign )<br/>( Original A axis is now C with same sign )
+</td></tr></table>
+If any is missing, add that rule in LatheEngraver and save the design again.
+</li><li><strong>Add M2 as the last line.</strong>  M2 tells LinuxCNC the program has ended.  Without it, LinuxCNC gives the error <em>File ended with no percent sign (%) or program end (M2)</em>.  The end of the file should be:
+<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top">G94 G90<br/>M2
+</td></tr></table>
+</li><li><strong>If your <span class="rosetta">Rosetta</span> has no B axis</strong>, remove the B values.  LatheEngraver writes one on every line, even when B doesn’t move, and LinuxCNC won’t run a program which names an axis you don’t have.  Use the editor’s Replace to change every <strong>B0.000000</strong> (<strong>B0.0000</strong> in a millimeter file) to nothing.  If B has other values, the design tilts the cutter, and needs a B axis.
+</li><li>Save the file.
+</li></ol>
+<hr/>
+<h1 id="Running-It">Running It</h1>
+<p>The program needs X, Z, and C (and B, unless you removed it) assigned to channels in <a href="AxisSelection.html">Axis Selection</a>.
+</p>
+<p>Every movement in the file is measured from where the cutter is when you press <strong>Go</strong>.  The program doesn’t bring the cutter to the work, cut deeper on each pass, or back the cutter out at the end.  You do those steps:
+</p><ol><li>Open the program (see <a href="RunningGcodePrograms.html#Running-a-Gcode-Program">Running a G-code Program</a>), and check the shape on the <strong>Preview</strong> tab.
+</li><li>With the cutter clear of the work, run it once and watch which way each axis moves.
+</li><li>Try it on a <a class="online" href="https://otbok.info/index.php?n=Main.PaperChuck" rel="noopener" target="_blank" title="Opens on the Internet">paper chuck</a>.
+</li><li>Jog the cutter to where the pattern should start, at the depth for the first pass, and run the program.  It turns the work once and ends where it began.
+</li><li>For a deeper cut, jog the cutter in a little and run it again.
+</li><li>Back the cutter out when you are done.
+</li></ol><p>If the pattern is a mirror image, or moves in where it should move out, change that axis’s rule in LatheEngraver from <strong>Same</strong> to <strong>Inverse</strong>, and save the design again.
+</p>
+<p class="note"><strong>Note:</strong> the same design makes a different shape at a different distance from the center of the work, just as a rosette does.  If the paper pattern doesn’t look like LatheEngraver’s drawing, check how far the cutter was from the center when you started.
+</p>
+<p class="note"><strong>Note:</strong> these steps describe LatheEngraver’s Rose Engine plugin as of December 2026.  Later versions may differ.
+</p>
+  </div>
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="RunningGcodePrograms.html"><span>Previous</span>Running G-code Programs</a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="E-Stop.html"><span>Next</span>E-Stop (F1)</a></nav><!--/pager-->
+</main>
+<footer class="site-footer">
+  <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
+     The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
+  <div class="footer-links">
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
+      <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
+    <div class="footer-contact">Questions or comments?<br>
+      <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>
+  </div>
+  <p class="copyright">Copyright © 2026 Colvin Tools and Brainwave Embedded.</p>
+</footer>
+</body>
+</html>
