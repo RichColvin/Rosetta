@@ -31,7 +31,13 @@
 
 <p><a class="online" href="https://otbok.info/LatheEngraver/" rel="noopener" target="_blank" title="Opens on the Internet">LatheEngraver</a> is a computer-controlled embellishing tool for woodturners, designed by Paul Paukstelis.  Its Rose Engine software can save a design as a G-code file, and <span class="rosetta">Rosetta</span> can run that file after a few changes.
 </p>
-<p>In short:
+<p>Here is an example.  This design uses a rosette named <em>The_Met</em>, rocking only.  LatheEngraver saved it as a G-code file, and <span class="rosetta">Rosetta</span> ran that file with a pen on a paper chuck:
+</p>
+<table border="0" cellpadding="6"><tr><td align="center" valign="bottom"><img alt="LatheEngraver’s drawing of the design: six smooth lobes with small waves between them, Rock Rosette set to The_Met.svg and Rock amplitude set to 1" src="Images/The_Met-LatheEngraver.png" width="285"/><br/><span class="caption"><strong><em>The design in LatheEngraver</em></strong></span></td>
+<td align="center" valign="bottom"><img alt="The same pattern drawn in blue ink on paper: six smooth lobes with small waves between them" src="Images/The_MET-PaperChuck.jpg" width="380"/><br/><span class="caption"><strong><em>The pattern on the paper chuck</em></strong></span></td></tr></table>
+<p>The six smooth lobes, and the small waves between them, are the same in both.  The dot on the left side of the paper is where the pen started and finished.
+</p>
+<p>In short, the steps are:
 </p><ol><li><a href="#Setting-Up-LatheEngraver">Change the axes in LatheEngraver</a> to match LinuxCNC:  <strong>Z becomes X, X becomes Z, and A becomes C</strong>.  You only do this once.
 </li><li><a href="#Saving-the-Design">Save the design</a> in LatheEngraver.
 </li><li><a href="#Changing-the-File">Change the file</a>:  rename it from <strong>.gcode</strong> to <strong>.ngc</strong>, and add <strong>M2</strong> as its last line.
@@ -65,12 +71,15 @@ When you are done, it should look like this (with the box ticked for Imperial):<
 <h1 id="Saving-the-Design">Saving the Design</h1>
 <ol><li>Load or create the design on LatheEngraver’s Rose Engine tab.
 </li><li>Set <strong>RPM</strong> to the speed you want the work to turn.  The speed is saved in the file.
-</li><li>Press the button <strong>Write rosette data to a gcode file</strong>.  The file’s name is the date and time followed by <strong>_RE.gcode</strong>, such as <em>20261221-1217_RE.gcode</em>.  It turns the work once.
-</li><li>Download the file from OctoPrint’s list of files, and copy it to <span class="rosetta">Rosetta</span>’s G-code folder, or a folder inside it:
+</li><li>Scroll the right side of the LatheEngraver page to the bottom, and click on <strong>Recording Controls</strong> to open that section.
+</li><li>Press the button on the right, <strong>Write rosette data to a gcode file</strong>.  This saves the design as a G-code file which turns the work once.
+</li><li>On the left side of the page, find the new file under <strong>Files</strong>.  Its name is the date and time followed by <strong>_RE.gcode</strong>, such as <em>20261221-1418_RE.gcode</em>.
+</li><li>Click on the left-most icon for that file to download it.  If you do this in the web browser on your <span class="rosetta">Rosetta</span> Raspberry Pi, the file is saved on that Pi, in <strong>~/Downloads/</strong> unless you have changed the browser’s settings.  If you use another computer, the file is saved on that computer, and you need to copy it to the Pi.
+</li><li>Move the file from <strong>~/Downloads/</strong> to <span class="rosetta">Rosetta</span>’s G-code folder, or a folder inside it:
 </li></ol>
 <table border="0" style="width: calc(100% - 40px); margin-left: 40px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top"> ~/<wbr>linuxcnc/<wbr>configs/<wbr>Rosetta/<wbr>gcode/
 </td></tr></table>
-<p class="note"><strong>Note:</strong> use only that button.  The Geometric Chuck section’s <strong>To Gcode</strong> button writes a file which uses a Y axis, and <span class="rosetta">Rosetta</span> doesn’t have one.  Files made with the recording buttons don’t have their axes changed.
+<p class="note"><strong>Note:</strong> use only the <strong>Write rosette data to a gcode file</strong> button.  The Geometric Chuck section’s <strong>To Gcode</strong> button writes a file which uses a Y axis, and <span class="rosetta">Rosetta</span> doesn’t have one.  Files made with the other buttons in Recording Controls don’t have their axes changed.
 </p>
 <hr/>
 <h1 id="Changing-the-File">Changing the File</h1>
