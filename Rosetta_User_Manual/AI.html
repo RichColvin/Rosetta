@@ -54,6 +54,11 @@
 <h2 id="Troubleshoot-errors-and-tune-the-machine">Troubleshoot errors and tune the machine</h2>
 <p>When LinuxCNC stops with a message such as <em>"Joint 5 following error"</em>, tell Claude what you were doing and what the message said. It can explain the likely causes in plain terms - for example, that a following error right at the start of a program often just means that axis wasn't enabled - and walk you through the fix. It can also help you work out settings such as an axis's Scale from your motor, drive and leadscrew or gearing, and suggest sensible Max Speed and Max Acceleration values to try in the <a href="AxisAndStepperMotorTuning.html">Axis and Stepper Motor Tuning</a> tab.
 </p>
+<p class="vspace">When you use Claude on the web, it knows nothing about <span class="rosetta">Rosetta</span> or your machine until you tell it. Start by saying what you are using, describe the problem, and attach <span class="rosetta">Rosetta</span>’s two main settings files, Rosetta.hal and Rosetta.ini (both are in the ~/<wbr>linuxcnc/<wbr>configs/<wbr>Rosetta folder). For example:
+</p>
+<div class="indent"><em>I am using Rosetta, which is outlined in this GitHub repository: <a class="online" href="https://github.com/RichColvin/Rosetta" rel="noopener" target="_blank" title="Opens on the Internet">https://github.com/RichColvin/Rosetta</a>. I am having a problem with the ___ (for example, the C axis), which is that it ___ (what happens, and when). Attached are my Rosetta.hal and Rosetta.ini files.</em>
+</div><p class="vspace">Claude Code on the Raspberry Pi doesn't need this introduction: it can already read these files and <span class="rosetta">Rosetta</span>’s own notes.
+</p>
 <h2 id="Learn">Learn</h2>
 <p>Ask about anything: what G93 inverse-time mode is for, how the Indexing tab's Div setting works, or how a rose engine pumping pattern is built up. Claude answers at whatever level you ask for.
 </p>
