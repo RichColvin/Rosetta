@@ -114,6 +114,8 @@
 #   1.27 - 21 November 2026 - notes' User Manual buttons open this
 #         machine's copy of the manual (rosetta_manuals.py), not
 #         the website
+#   1.28 - 21 December 2026 - Save as SVG: a rocking rosette's outline
+#         at true size, for laser cutters and CNC routers (Rich)
 #
 # Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
 #
@@ -352,6 +354,17 @@ NOTES = (
      "ridges: print at the smallest layer height your printer can, and use a rubber that rides over "
      "what ridges remain, e.g. one with a roller bearing on its nose.",
      "Print"),
+    ("SVG",
+     "Save as SVG saves a rocking rosette's outline - its edge, centre bore, phasing holes and mounting "
+     "slots - at true size, for a laser cutter, a CNC router or a drawing program. It goes in the "
+     "Rosettes folder in Documents, and its size and mounting are the same settings as Save for 3D "
+     "Printing's.\n\n"
+     "It is lines only. The width of the laser's or router's cut isn't allowed for: set that in its own "
+     "software, cutting outside the edge and inside the holes. Check the size there too, since some "
+     "programs scale an SVG.\n\n"
+     "A pumping rosette's pattern is in its height, so it can't be saved as an SVG. With Both, the "
+     "rocking rosette is saved.",
+     "SVG"),
 )
 NOTES_HEADING_COLOUR = "#1a5fb4"     # as Rosetta Settings' notes
 
@@ -644,7 +657,10 @@ class DesignerWindow(Gtk.Window):
                  "Save a program that turns C once, so the cutter draws a circle round C's axis - "
                  "its diameter shows whether the cutter is at the start radius."),
                 ("Save for 3D Printing...", self._on_print,
-                 "Save the rosette itself as STL and STEP files, to 3D print it or have it made.")):
+                 "Save the rosette itself as STL and STEP files, to 3D print it or have it made."),
+                ("Save as SVG...", self._on_svg,
+                 "Save the rosette's outline as an SVG file, at true size, for a laser cutter, a CNC "
+                 "router or a drawing program (rocking rosettes only).")):
             button = Gtk.Button(label=label)
             button.set_tooltip_text(tip)
             button.connect("clicked", handler)
@@ -1495,6 +1511,24 @@ class DesignerWindow(Gtk.Window):
         self.design = dialog.design
         self._save_last_design()
 
+    def _on_svg(self, widget):
+        """Save as SVG: a rocking rosette's outline, bore, holes and
+        slots (rosetta_rosette_3d.svg_text - Rich, 21 December 2026)."""
+        self._commit_typing()
+        self._changed()
+        if "X" not in r3d.print_axes(self.design):
+            self._message(Gtk.MessageType.INFO, Gtk.ButtonsType.OK, "An SVG can't show a pumping rosette",
+                          "An SVG is a flat outline, and a pumping rosette's pattern is in the height of "
+                          "its rim - its outline is a plain circle. Use Save for 3D Printing instead, or "
+                          "set Motion to Rocking to save this pattern as a rocking rosette.")
+            return
+        print_axis = self.design["print_axis"]
+        dialog = PrintDialog(self, self.design, svg=True)
+        dialog.run_dialog()
+        # With Both, 3D Printing's own choice of rosette stays as it was.
+        self.design = dict(dialog.design, print_axis=print_axis)
+        self._save_last_design()
+
     def _check_circle_values(self):
         """(start radius, X advance, C deg/min) - radius None unless X
         rocks on the face, where the start radius matters."""
@@ -1528,12 +1562,20 @@ class PrintDialog(Gtk.Dialog):
     machine ratio, thickness, bore and phasing holes, a drawing of it
     seen from the top as printed, the checks, and Save. The settings
     are the design's print_* keys, kept with the design.
+
+    svg=True is Save as SVG (21 December 2026): the same window and
+    settings without the ones a flat outline doesn't have, always for
+    the rocking rosette.
     """
 
-    def __init__(self, parent, design):
-        Gtk.Dialog.__init__(self, title="Save for 3D Printing", transient_for=parent, modal=True)
+    def __init__(self, parent, design, svg=False):
+        Gtk.Dialog.__init__(self, title="Save as SVG" if svg else "Save for 3D Printing",
+                            transient_for=parent, modal=True)
         self.parent_window = parent
+        self.svg = svg
         self.design = dict(design)
+        if svg:
+            self.design["print_axis"] = "X"
         self.units = design["units"]
         self.loading = False
         self.geo = None
@@ -1567,7 +1609,7 @@ class PrintDialog(Gtk.Dialog):
 
         axes = r3d.print_axes(self.design)
         self.axis = {}
-        if len(axes) > 1:
+        if len(axes) > 1 and not svg:
             box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
             group = None
             for axis, text in (("X", "Rocking (X)"), ("Z", "Pumping (Z)")):
@@ -1609,6 +1651,8 @@ class PrintDialog(Gtk.Dialog):
                 ("print_bore", "Centre bore (%s)" % unit, "The diameter of the hole in the middle."),
                 ("print_rim_width", "Rim width (%s)" % unit, "How wide the pumping rosette's patterned "
                                                             "rim is, in from its edge.")):
+            if svg and key != "print_bore":
+                continue
             self.spins[key] = spin(key, *ranges[key])
             label = add(text, self.spins[key], tip)
             if key == "print_rim_width":
@@ -1668,21 +1712,22 @@ class PrintDialog(Gtk.Dialog):
             else:
                 self.spins[key] = spin(key, *ranges[key])
             add(text, self.spins[key], tip)
-        self.spins["print_hole_allowance"] = spin("print_hole_allowance", *ranges["print_hole_allowance"])
-        allowance_label = add("Printed hole allowance (%s)" % unit, self.spins["print_hole_allowance"],
-                              "Printed holes come out smaller than drawn. This much is added to the "
-                              "diameter of the bore, the phasing holes and the slots' width in the STL, "
-                              "so they print the right size - adjust it to suit your printer. The STEP "
-                              "file keeps their true sizes.")
-        allowance_label.set_margin_top(6)
-        files = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        self.stl = Gtk.CheckButton(label="STL (3D printing)")
-        self.step = Gtk.CheckButton(label="STEP (CAD, machining)")
-        for button in (self.stl, self.step):
-            button.connect("toggled", lambda w: self._changed(None))
-            files.pack_start(button, False, False, 0)
-        files.set_margin_top(6)
-        add("Save as", files, "Which files to save - both are in millimetres.")
+        if not svg:
+            self.spins["print_hole_allowance"] = spin("print_hole_allowance", *ranges["print_hole_allowance"])
+            allowance_label = add("Printed hole allowance (%s)" % unit, self.spins["print_hole_allowance"],
+                                  "Printed holes come out smaller than drawn. This much is added to the "
+                                  "diameter of the bore, the phasing holes and the slots' width in the STL, "
+                                  "so they print the right size - adjust it to suit your printer. The STEP "
+                                  "file keeps their true sizes.")
+            allowance_label.set_margin_top(6)
+            files = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            self.stl = Gtk.CheckButton(label="STL (3D printing)")
+            self.step = Gtk.CheckButton(label="STEP (CAD, machining)")
+            for button in (self.stl, self.step):
+                button.connect("toggled", lambda w: self._changed(None))
+                files.pack_start(button, False, False, 0)
+            files.set_margin_top(6)
+            add("Save as", files, "Which files to save - both are in millimetres.")
 
         self.area = Gtk.DrawingArea()
         self.area.set_size_request(380, 380)
@@ -1719,8 +1764,9 @@ class PrintDialog(Gtk.Dialog):
         self.holes.set_value(d["print_holes"])
         self.slots.set_value(d["print_slots"])
         self.layout[d["print_hole_layout"]].set_active(True)
-        self.stl.set_active(d["print_stl"])
-        self.step.set_active(d["print_step"])
+        if not self.svg:
+            self.stl.set_active(d["print_stl"])
+            self.step.set_active(d["print_step"])
         self.loading = False
 
     def _changed(self, key):
@@ -1748,13 +1794,15 @@ class PrintDialog(Gtk.Dialog):
                 self.loading = True
                 self.machine.set_active_id("other")
                 self.loading = False
-        d["print_stl"] = self.stl.get_active()
-        d["print_step"] = self.step.get_active()
+        if not self.svg:
+            d["print_stl"] = self.stl.get_active()
+            d["print_step"] = self.step.get_active()
         self.design = rr.clean_design(d)
         try:
-            self.geo = r3d.Rosette3D(self.design)
-            # The checks are on the printed sizes (the larger holes).
-            self.printed = r3d.Rosette3D(self.design, printed=True)
+            self.geo = r3d.Rosette3D(self.design, flat=self.svg)
+            # The checks are on the printed sizes (the larger holes); an
+            # SVG has the true ones.
+            self.printed = self.geo if self.svg else r3d.Rosette3D(self.design, printed=True)
         except Exception as e:      # never leave the dialog unusable
             self.geo = self.printed = None
             print("Rosette Designer: 3D shape failed: %r" % (e,))
@@ -1777,9 +1825,10 @@ class PrintDialog(Gtk.Dialog):
     def _update_message(self):
         geo = self.printed
         lines = []
-        ok = geo is not None and not geo.problems and (self.design["print_stl"] or self.design["print_step"])
+        files = self.svg or self.design["print_stl"] or self.design["print_step"]
+        ok = geo is not None and not geo.problems and files
         if geo is None:
-            lines.append('<span foreground="#c01c28">This rosette can\'t be made into a solid.</span>')
+            lines.append('<span foreground="#c01c28">This rosette can\'t be made.</span>')
         else:
             unit = "\"" if self.units == "inch" else " mm"
             to = lambda mm: ("%.3f" % r3d._from_mm(self.design, mm)).rstrip("0").rstrip(".") + unit
@@ -1790,14 +1839,17 @@ class PrintDialog(Gtk.Dialog):
                 lines.append("Pumping rosette: %s across, the rim %s wide rising and falling %s." %
                              (to(2 * geo.outer_radius), to(geo.outer_radius - geo.inner_radius),
                               to(geo.wave_mm())))
-            if self.design["print_stl"] and geo.allowance > 0:
+            if self.svg:
+                lines.append("The SVG is at true size. It doesn't allow for the width of the cut - set that "
+                             "in your laser's or router's software.")
+            elif self.design["print_stl"] and geo.allowance > 0:
                 lines.append("In the STL the bore, phasing holes and slots are %s larger, to print the "
                              "right size; the STEP file has them at their true sizes." % to(geo.allowance))
             for text in geo.problems:
                 lines.append('<span foreground="#c01c28">%s</span>' % GLib.markup_escape_text(text))
             for text in geo.warnings:
                 lines.append('<span foreground="#b5560b">%s</span>' % GLib.markup_escape_text(text))
-        if not (self.design["print_stl"] or self.design["print_step"]):
+        if not files:
             lines.append('<span foreground="#c01c28">Tick STL, STEP or both.</span>')
         self.message.set_markup("\n".join(lines))
         self.save_button.set_sensitive(ok)
@@ -1877,7 +1929,7 @@ class PrintDialog(Gtk.Dialog):
             response = self.run()
             if response != Gtk.ResponseType.OK:
                 break
-            if self._save():
+            if self._save_svg() if self.svg else self._save():
                 break
         self.destroy()
 
@@ -1888,6 +1940,48 @@ class PrintDialog(Gtk.Dialog):
         response = dialog.run()
         dialog.destroy()
         return response
+
+    def _size_text(self, geo):
+        """e.g. 'this rosette is 7.2" (182.9 mm) across'."""
+        across = 2.0 * (geo.largest if geo.kind == "rock" else geo.outer_radius)
+        if self.units == "inch":
+            return "this rosette is %s\" (%.1f mm) across" % (
+                ("%.3f" % (across / r3d.MM_PER_INCH)).rstrip("0").rstrip("."), across)
+        return "this rosette is %.1f mm across" % across
+
+    def _save_svg(self):
+        """Asks for a name, writes the SVG; True when saved."""
+        if self.geo is None or self.geo.problems:
+            return False
+        os.makedirs(ROSETTES_DIR, exist_ok=True)
+        chooser = Gtk.FileChooserDialog(title="Save the rosette as SVG", transient_for=self,
+                                        action=Gtk.FileChooserAction.SAVE)
+        chooser.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_SAVE, Gtk.ResponseType.OK)
+        chooser.set_current_folder(ROSETTES_DIR)
+        chooser.set_current_name(r3d.default_name(self.design, "X") + ".svg")
+        response = chooser.run()
+        path = chooser.get_filename()
+        chooser.destroy()
+        if response != Gtk.ResponseType.OK or not path:
+            return False
+        if not path.lower().endswith(".svg"):
+            path += ".svg"
+        name = os.path.basename(path)
+        if os.path.exists(path) and self._ask(
+                Gtk.MessageType.QUESTION, Gtk.ButtonsType.YES_NO, "Replace?",
+                "%s is already there. Replace it?" % name) != Gtk.ResponseType.YES:
+            return False
+        try:
+            geo = r3d.save_svg(self.design, path)
+        except (OSError, ValueError) as e:
+            self._ask(Gtk.MessageType.ERROR, Gtk.ButtonsType.OK, "Could not save the rosette", str(e))
+            return False
+        print("Rosette Designer: saved " + path)
+        self._ask(Gtk.MessageType.INFO, Gtk.ButtonsType.OK, "Rosette saved",
+                  "Saved %s in %s.\n\nIt is at true size - %s. Check that size after opening it in your "
+                  "laser's or router's software: some programs scale an SVG." %
+                  (name, os.path.dirname(path), self._size_text(geo)))
+        return True
 
     def _save(self):
         """Asks for a name, writes the files; True when saved."""
@@ -1933,15 +2027,9 @@ class PrintDialog(Gtk.Dialog):
         print("Rosette Designer: saved " + ", ".join(paths))
         # Say what "in millimetres" means for this rosette, and what to
         # do about it (Rich, 18 November 2026: the bare note was unclear).
-        across = 2.0 * (geo.largest if geo.kind == "rock" else geo.outer_radius)
-        if self.units == "inch":
-            size = "this rosette is %s\" (%.1f mm) across" % (
-                ("%.3f" % (across / r3d.MM_PER_INCH)).rstrip("0").rstrip("."), across)
-        else:
-            size = "this rosette is %.1f mm across" % across
         detail = ("Saved %s in %s.\n\n%s in millimetres - %s." %
                   (" and ".join(os.path.basename(p) for p in paths), folder,
-                   "Both files are" if len(paths) > 1 else "The file is", size))
+                   "Both files are" if len(paths) > 1 else "The file is", self._size_text(geo)))
         if any(p.endswith(".stl") for p in paths):
             detail += " If your slicer asks what units the STL is in, choose millimetres."
         if geo.kind == "pump":

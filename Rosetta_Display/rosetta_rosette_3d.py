@@ -36,6 +36,10 @@
 #   Seen from the top as printed, a rocking rosette's outline is the
 #   Rosette Designer's face drawing (angles counter-clockwise).
 #
+#   A rocking rosette can also be saved as an SVG (svg_text): its flat
+#   outline, bore, holes and slots at true size, for a laser cutter, a
+#   CNC router or a drawing program.
+#
 #   Clean room: plain geometry, and the STEP file is written from the
 #   standard (ISO 10303-21, AP214 - automotive_design) - no CAD library.
 #   Every file is in millimetres (slicers take STL as mm).
@@ -50,6 +54,7 @@
 #   1.2 - 19 November 2026 - Armbruster and Lindow: holes and slots
 #         sized to the rosette (the MDF's were outside a 5" Lindow)
 #   1.3 - 19 November 2026 - Lindow: no phasing holes or slots (Rich)
+#   1.4 - 21 December 2026 - SVG: a rocking rosette's outline (Rich)
 #
 # Copyright (c) 2026 Colvin Tools / Brainwave Embedded - MIT License
 #######################################################################
@@ -170,12 +175,13 @@ class Rosette3D(object):
     kind "pump": rim top height top(phi), rim from inner_radius to
     outer_radius. printed=True adds the printed-hole allowance to the
     bore, phasing holes and slots (printed holes come out small) - for
-    the STL; the STEP keeps their true sizes. problems block saving;
-    warnings don't.
+    the STL; the STEP keeps their true sizes. flat=True is for the SVG:
+    no warnings about printing. problems block saving; warnings don't.
     '''
 
-    def __init__(self, design, axis=None, printed=False):
+    def __init__(self, design, axis=None, printed=False, flat=False):
         d = rr.clean_design(design)
+        self.flat = flat
         self.design = d
         self.axis = axis or chosen_axis(d)
         self.kind = "rock" if self.axis == "X" else "pump"
@@ -356,10 +362,10 @@ class Rosette3D(object):
                             "the same places." % (self.ros["lobes"], "" if self.ros["lobes"] == 1 else "s",
                                                   len(self.hole_angles())))
         wave = self.wave_mm()
-        if 0.0 < wave < PRINTER_RESOLUTION_MM:
+        if 0.0 < wave < PRINTER_RESOLUTION_MM and not self.flat:
             warnings.append("The wave is only %s deep - finer than most printers hold (about 0.1 mm)."
                             % show(wave))
-        elif wave <= 0.0:
+        if wave <= 0.0:
             warnings.append("This rosette has no wave - it's a plain %s." %
                             ("disc" if self.kind == "rock" else "ring"))
         if self.kind == "pump":
@@ -1145,6 +1151,96 @@ def step_text(geo, name="Rosette"):
 
 
 #######################################################################
+# SVG
+#######################################################################
+
+def _bezier_pieces(ctrl, inner):
+    '''
+    _fit's B-spline (its control points and distinct knots) as cubic
+    Bezier pieces - exactly the same curve: (pieces x 4 points x dim).
+    Each Bezier point is the B-spline's blossom at the piece's ends.
+    '''
+    p = 3
+    t = numpy.concatenate(([0.0] * 3, inner, [1.0] * 3))
+    k = numpy.arange(p, len(ctrl))              # the knot span of each piece
+    a, b = t[k], t[k + 1]
+    found = []
+    for ends in ((a, a, a), (a, a, b), (a, b, b), (b, b, b)):
+        d = [ctrl[k - p + j] for j in range(p + 1)]
+        for r in range(1, p + 1):
+            for j in range(p, r - 1, -1):
+                i = k - p + j
+                alpha = ((ends[r - 1] - t[i]) / (t[i + p - r + 1] - t[i]))[:, None]
+                d[j] = (1.0 - alpha) * d[j - 1] + alpha * d[j]
+        found.append(d[p])
+    return numpy.stack(found, axis=1)
+
+
+def svg_text(geo, name="Rosette"):
+    '''
+    A rocking rosette's outline as an SVG at true size (mm), seen as the
+    Rosette Designer draws it. Cut lines only, no fill: the bore, holes
+    and slots first and the edge last, so a machine that cuts in the
+    file's order lets the rosette loose last. Also sets geo.svg_error,
+    the edge's worst distance from the true shape (mm).
+    '''
+    if geo.kind != "rock":
+        raise ValueError("A pumping rosette's pattern is in its height, so an SVG can't show it.")
+
+    def num(v):
+        text = ("%.4f" % v).rstrip("0").rstrip(".")
+        return "0" if text == "-0" else text
+
+    def xy(x, y):
+        return "%s,%s" % (num(x), num(-y))      # SVG's y runs down the page
+
+    def fn(phi):
+        r, rad = geo.radius(phi), numpy.radians(phi)
+        return numpy.column_stack((r * numpy.cos(rad), r * numpy.sin(rad)))
+
+    def error(p, a, b):
+        return numpy.abs(numpy.hypot(p[:, 0], p[:, 1]) - geo.radius(_angle_of(p, a)))
+
+    geo.svg_error = 0.0
+    edge = []
+    for a, b in _segments(geo):
+        ctrl, _, inner, err = _fit(fn, error, a, b)
+        geo.svg_error = max(geo.svg_error, err)
+        pieces = _bezier_pieces(ctrl, inner)
+        if not edge:
+            edge.append("M" + xy(*pieces[0][0]))
+        edge += ["C%s %s %s" % (xy(*q[1]), xy(*q[2]), xy(*q[3])) for q in pieces]
+    edge.append("Z")
+
+    lines = ['<circle id="bore" cx="0" cy="0" r="%s"/>' % num(geo.bore_radius)]
+    if geo.holes:
+        for k, (x, y) in enumerate(geo.hole_centres()):
+            lines.append('<circle id="phasing-hole-%d" cx="%s" cy="%s" r="%s"/>' % (
+                k + 1, num(x), num(-y), num(geo.hole_size)))
+    rs, c = geo.slot_radius, geo.slot_half_width
+    for k in range(geo.slots):
+        e0, e1 = (math.radians(a) for a in _slot_ends(geo, k))
+        at = lambda r, e: xy(r * math.cos(e), r * math.sin(e))
+        large = 1 if geo.slot_span > 180.0 else 0
+        lines.append('<path id="slot-%d" d="M%s A%s %s 0 %d 0 %s A%s %s 0 0 0 %s A%s %s 0 %d 1 %s A%s %s 0 0 0 %s Z"/>' % (
+            k + 1, at(rs + c, e0), num(rs + c), num(rs + c), large, at(rs + c, e1),
+            num(c), num(c), at(rs - c, e1), num(rs - c), num(rs - c), large, at(rs - c, e0),
+            num(c), num(c), at(rs + c, e0)))
+    lines.append('<path id="edge" d="%s"/>' % "\n".join(edge))
+
+    half = math.ceil(geo.largest + 1.0)
+    title = name.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="%dmm" height="%dmm" '
+            'viewBox="%d %d %d %d">\n'
+            '<title>%s</title>\n'
+            '<desc>Rosetta Rosette Designer. True size, 1 unit = 1 mm; the pattern starts at the '
+            'right.</desc>\n'
+            '<g fill="none" stroke="#000000" stroke-width="0.1">\n%s\n</g>\n</svg>\n'
+            % (2 * half, 2 * half, -half, -half, 2 * half, 2 * half, title, "\n".join(lines)))
+
+
+#######################################################################
 # Names and saving
 #######################################################################
 
@@ -1179,6 +1275,20 @@ def save(design, folder, name=None, axis=None, stl=True, step=True):
             f.write(step_text(geo, name))
         paths.append(path)
     return paths, geo
+
+
+def save_svg(design, path):
+    '''Writes a rocking rosette's outline to path; returns its Rosette3D.'''
+    geo = Rosette3D(design, "X", flat=True)
+    if geo.problems:
+        raise ValueError(" ".join(geo.problems))
+    text = svg_text(geo, os.path.splitext(os.path.basename(path))[0])
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return geo
 
 
 #######################################################################
@@ -1223,6 +1333,9 @@ def write_samples(folder):
         paths, geo = save(design, folder, name)
         written.append("%s  (STEP within %.4f mm)" % (", ".join(os.path.basename(p) for p in paths),
                                                        geo.step_error))
+        if geo.kind == "rock":
+            flat = save_svg(design, os.path.join(folder, name + ".svg"))
+            written.append("%s.svg  (within %.4f mm)" % (name, flat.svg_error))
     return written
 
 
