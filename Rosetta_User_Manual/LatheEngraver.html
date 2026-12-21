@@ -54,9 +54,9 @@
 <ul><li>A becomes C, with Same sign
 </li><li>X becomes Z, with Same sign
 </li><li>Z becomes X, with Same sign
-</li></ul>When you are done, it should look like this:<br/>
-<img alt="Axis mapping in LatheEngraver, listing three rules: A to C, X to Z, and Z to X, all with the same sign" src="Images/LatheEngraver-AxisMapping.png" style="max-width: 100%; border: 1px solid darkgray; margin-top: 6px; margin-bottom: 6px;"/>
-</li><li>If your <span class="rosetta">Rosetta</span> is set to Imperial, tick <strong>Convert to Inches (G20)</strong>.  This is a convenience:  each file says which units it uses, so <span class="rosetta">Rosetta</span> runs either kind correctly.
+</li></ul></li><li>If your <span class="rosetta">Rosetta</span> is set to Imperial, tick <strong>Convert to Inches (G20)</strong>.  This is a convenience:  each file says which units it uses, so <span class="rosetta">Rosetta</span> runs either kind correctly.<br/>
+When you are done, it should look like this (with the box ticked for Imperial):<br/>
+<img alt="General Gcode options in LatheEngraver: three axis mapping rules, A to C, X to Z, and Z to X, all with the same sign, and Convert to Inches (G20) ticked" src="Images/LatheEngraver-AxisMapping.png" style="max-width: 100%; border: 1px solid darkgray; margin-top: 6px; margin-bottom: 6px;"/>
 </li><li>If you have entered backlash values in the plugin, set them to 0 before saving a design for <span class="rosetta">Rosetta</span>.  They are written into the file, and <span class="rosetta">Rosetta</span> makes its own <a href="RosetteDesigner.html#Backlash">backlash</a> correction.
 </li><li>Click on <strong>Save</strong> at the bottom of the Settings window.
 </li></ol><p class="note"><strong>Note:</strong> <span style="color: #CD3C21;">do not leave out the X and Z rules.</span>  Without them, a rocking design moves the cutter into and out of the work instead of toward and away from its center.
