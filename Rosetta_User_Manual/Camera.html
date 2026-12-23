@@ -26,7 +26,7 @@
 <main class="page">
   <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Using LatheEngraver to Add a Camera to Your System</span></p>
   <h1>Using LatheEngraver to Add a Camera to Your System</h1>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#What-You-Need">What You Need</a></li><li class="toc-l0"><a href="#Adding-the-Camera">Step 1:  Adding the Camera to OctoPrint</a></li><li class="toc-l1"><a href="#With-LatheEngraver">If You Have LatheEngraver</a></li><li class="toc-l1"><a href="#With-OctoPrint-by-Itself">If You Have OctoPrint by Itself (OctoPi)</a></li><li class="toc-l1"><a href="#Checking-the-Camera">Checking the Camera</a></li><li class="toc-l0"><a href="#Setting-Up-OctoPod">Step 2:  Setting Up OctoPod</a></li><li class="toc-l0"><a href="#Things-to-Know">Things to Know</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#What-You-Need">What You Need</a></li><li class="toc-l0"><a href="#Adding-the-Camera">Step 1:  Adding the Camera to OctoPrint</a></li><li class="toc-l1"><a href="#With-LatheEngraver">If You Have LatheEngraver</a></li><li class="toc-l1"><a href="#With-OctoPrint-by-Itself">If You Have OctoPrint by Itself (OctoPi)</a></li><li class="toc-l1"><a href="#Checking-the-Camera">Checking the Camera</a></li><li class="toc-l1"><a href="#Camera-Streaming-Program">If the Camera Still Doesn’t Show:  ustreamer or go2rtc</a></li><li class="toc-l0"><a href="#Setting-Up-OctoPod">Step 2:  Setting Up OctoPod</a></li><li class="toc-l0"><a href="#Things-to-Know">Things to Know</a></li></ul></nav>
   <div class="content">
 
 <p>A camera lets you watch the cutting from your phone or tablet.  <span class="rosetta">Rosetta</span> doesn’t have a camera of its own, but <a class="online" href="https://otbok.info/LatheEngraver/" rel="noopener" target="_blank" title="Opens on the Internet">LatheEngraver</a> runs on <a class="online" href="https://octoprint.org" rel="noopener" target="_blank" title="Opens on the Internet">OctoPrint</a>, and OctoPrint can have a camera attached to it.  The free <a class="online" href="https://apps.apple.com/us/app/octopod-for-octoprint/id1412557625" rel="noopener" target="_blank" title="Opens on the Internet">OctoPod</a> app shows that camera on an iPhone or iPad.
@@ -51,7 +51,7 @@
 <p>This uses <strong>octoprint_deploy</strong>, the program which installs LatheEngraver on a Raspberry Pi.  On the LatheEngraver’s Raspberry Pi:
 </p><ol><li>Unplug the camera, if it is plugged in.
 </li><li>Open a terminal in the folder where octoprint_deploy was downloaded (usually the home folder), and type:
-<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="font-family: 'Courier New', Courier, monospace;" valign="top">sudo octoprint_deploy/octoprint_deploy.sh
+<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="width: 100%; background-color: #FFEE9C; font-family: 'Courier New', Courier, monospace; padding-left: 5px; padding-right: 5px;" valign="top">sudo octoprint_deploy/octoprint_deploy.sh
 </td></tr></table>
 </li><li>Type the number shown beside <strong>Add USB Camera</strong>, and press Enter.
 </li><li>Type the number of your LatheEngraver’s OctoPrint in the list, and press Enter.
@@ -71,6 +71,19 @@
 </li><li>With OctoPi, usually <em>/webcam/?action=stream</em>
 </li></ul></li></ol><p>Get the picture working here first.  OctoPod takes its camera settings from OctoPrint.
 </p>
+<h2 id="Camera-Streaming-Program">If the Camera Still Doesn’t Show:  ustreamer or go2rtc</h2>
+<p>Sometimes the camera program that octoprint_deploy sets up doesn’t start, so OctoPrint never gets a picture.  To check, type this in a terminal on the LatheEngraver’s Raspberry Pi:
+</p>
+<table border="0" style="width: calc(100% - 40px); margin-left: 20px;"><tr><td style="width: 100%; background-color: #FFEE9C; font-family: 'Courier New', Courier, monospace; padding-left: 5px; padding-right: 5px;" valign="top">systemctl list-units --all | grep -Ei 'webcam|camera|mjpg|streamer'
+</td></tr></table>
+<p>If the camera’s line (such as <em>cam_LatheEngraver.service</em>) says <strong>failed</strong>, the camera program has stopped.  You may then need to set up a camera streaming program by itself on the LatheEngraver’s Raspberry Pi, and point OctoPrint at it.  Two good ones are:
+</p>
+<ul><li><a class="online" href="https://github.com/pikvm/ustreamer" rel="noopener" target="_blank" title="Opens on the Internet"><strong>ustreamer</strong></a>, which sends the camera’s picture as a stream that OctoPrint, OctoPod, and any web browser can show.  It is simple, and uses very little of the Raspberry Pi, especially with a camera that can send <em>MJPEG</em> (most USB cameras can).
+</li><li><a class="online" href="https://github.com/AlexxIT/go2rtc" rel="noopener" target="_blank" title="Opens on the Internet"><strong>go2rtc</strong></a>, which can also send the picture in forms that other apps use, such as VLC on Android, and in a compressed form that uses much less data when you watch over a cellular connection.
+</li></ul><p>When it is running, put its address in the <strong>Stream URL</strong> described above (for example, <em>http://latheengraver.local:8090/stream</em> for ustreamer), and check the camera again.
+</p>
+<div class="note" style="border: 3px solid #191970; padding: 10px 16px;"><p><strong>These steps can be a bit complicated.</strong>  You have to find out what your camera can send, turn off the camera program that failed, install ustreamer or go2rtc, and set it up to start every time the Raspberry Pi starts.  An AI assistant such as <a href="AI.html#Two-ways-to-use-Claude">Claude</a> can walk you through them one step at a time.  Tell it which Raspberry Pi and camera you have, and that you are using LatheEngraver, then paste in what the terminal shows after each step.
+</p></div>
 <hr/>
 <h1 id="Setting-Up-OctoPod">Step 2:  Setting Up OctoPod</h1>
 <ol><li>Connect the iPhone or iPad to the same home network as the OctoPrint Raspberry Pi.
