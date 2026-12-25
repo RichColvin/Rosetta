@@ -86,7 +86,7 @@
 #         turns to close is refused (a decimal V1 such as 0.371, read
 #         as 371/1000, locked up the window - Roy Lindley)
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The following MIT/X Consortium License applies to the Rosetta
 # system. Use of this system constitutes consent to the terms

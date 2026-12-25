@@ -31,7 +31,7 @@
 #   1.1 - 16 October 2026 - card write moved to the end of the thread #
 #   1.2 - 20 October 2026 - program-path for the progress bar         #
 #                                                                     #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
 # The following MIT/X Consortium License applies to the Rosetta       #
 # system. Use of this system constitutes consent to the terms         #

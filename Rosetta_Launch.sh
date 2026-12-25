@@ -49,7 +49,7 @@
 #   1.2 - 02 November 2026 - Renamed from REB_Launch.sh (Rosetta);
 #         finds the repo from its own folder.
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The following MIT/X Consortium License applies to the Rosetta
 # system. Use of this system constitutes consent to the terms

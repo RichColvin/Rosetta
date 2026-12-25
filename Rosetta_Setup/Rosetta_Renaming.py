@@ -61,7 +61,7 @@
 #   1.3 - 04 November 2026 - the Applications menu's submenu (its     #
 #         .directory file) is renamed too                             #
 #                                                                     #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
 # The MIT/X Consortium License applies - see LICENSE.                 #
 #######################################################################

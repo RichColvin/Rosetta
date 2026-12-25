@@ -51,7 +51,7 @@
 #         replacing the July 2026 hand-made reb-linuxcnc-shutdown.sh
 #         on one Pi, which looked for REB.ini and no longer matched
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The MIT/X Consortium License applies - see LICENSE.
 #######################################################################

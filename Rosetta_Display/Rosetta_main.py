@@ -53,7 +53,7 @@
 #          shown" when the estimate gives up; Cut Thread says to
 #          check the message window (its checklist) and click Resume
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The following MIT/X Consortium License applies to the Rosetta
 # system. Use of this system constitutes consent to the terms

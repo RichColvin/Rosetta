@@ -64,7 +64,7 @@
 #         menulibre-rosetta (a machine whose submenu was made by
 #         hand in MenuLibre after the Rosetta renaming)
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The MIT/X Consortium License applies - see LICENSE.
 #######################################################################

@@ -63,7 +63,7 @@
 #   1.6 - 26 November 2026 - the lead is kept as typed with its unit
 #         (lead, lead_unit "in"/"mm"); migrate_lead converts lead_inch
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The following MIT/X Consortium License applies to the Rosetta
 # system. Use of this system constitutes consent to the terms
@@ -798,7 +798,7 @@ EXPORT_HEADER = """#############################################################
 #######################################################################
 """
 SETTINGS_FOOTER = """#######################################################################
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 # The MIT/X Consortium License applies - see LICENSE.                 #
 #######################################################################
 """
