@@ -36,6 +36,11 @@
 #   does nothing, so an owner who removes the entry doesn't get it
 #   back. --force runs it again regardless of the marker.
 #
+#   The entry's name is ENTRY_NAME - "(beta)" on the end while the
+#   Designer is released as beta. An entry already on the machine is
+#   renamed to match on every run, before the marker check, so taking
+#   "(beta)" off here reaches every machine at its next update.
+#
 # End User Customisation:
 #   THE END USER OF THE ROSETTA SYSTEM SHOULD NOT MODIFY
 #   THIS FILE.
@@ -48,6 +53,8 @@
 #   1.1 - 24 November 2026 - also finds a Rosetta submenu named
 #         menulibre-rosetta (a machine whose submenu was made by
 #         hand in MenuLibre after the Rosetta renaming)
+#   1.2 - 25 December 2026 - entry named "Geometric Chuck Designer
+#         (beta)" (ENTRY_NAME), and an existing entry renamed to match
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -58,6 +65,12 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 MARKER="$HOME/.config/Rosetta/geochuck-designer-added"
 ENTRY="$HOME/.local/share/applications/rosetta-geochuck-designer.desktop"
 MENU="$HOME/.config/menus/xfce-applications.menu"
+ENTRY_NAME="Geometric Chuck Designer (beta)"
+
+# Keep an entry already on this machine named as above.
+if [ -f "$ENTRY" ] && ! grep -qxF "Name=$ENTRY_NAME" "$ENTRY"; then
+    sed "s/^Name=.*/Name=$ENTRY_NAME/" "$ENTRY" > "$ENTRY.new" && mv "$ENTRY.new" "$ENTRY" && echo "Geometric Chuck Designer menu entry: renamed \"$ENTRY_NAME\"."
+fi
 
 if [ -f "$MARKER" ] && [ "$1" != "--force" ]; then
     echo "Geometric Chuck Designer menu entry: already added on this machine."
@@ -69,7 +82,7 @@ cat > "$ENTRY" <<DESKTOP_ENTRY || exit 1
 [Desktop Entry]
 Version=1.1
 Type=Application
-Name=Geometric Chuck Designer
+Name=$ENTRY_NAME
 Comment=Design a geometric chuck pattern and save it as a G-code program
 Icon=$REPO_DIR/Rosetta_Setup/Images/Rosetta_GeoChuck.png
 Exec=bash $REPO_DIR/Rosetta_GeoChuck_Designer.sh

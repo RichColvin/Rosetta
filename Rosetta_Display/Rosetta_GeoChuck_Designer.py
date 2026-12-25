@@ -64,6 +64,9 @@
 #   1.6 - 21 November 2026 - notes' User Manual buttons open this
 #         machine's copy of the manual (rosetta_manuals.py), not
 #         the website
+#   1.7 - 25 December 2026 - marked beta (BETA_NOTE) in the window
+#         title and header: released at the 15 March 2027 launch as
+#         still in development while Roy Lindley checks its G-code
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -134,6 +137,14 @@ VERSION_COLOUR = "#c01c28"
 LAST_DESIGN_PATH = os.path.expanduser("~/.config/Rosetta/geochuck_designer.json")
 # The check circle (_on_check_circle).
 MADE_BY = "Geometric Chuck Designer"
+# Released as beta (Rich and Chuck, 25 December 2026) until Roy Lindley
+# agrees its G-code is right in every detail. Shown in the window title
+# and header; set to "" to take the beta marks off.
+BETA_NOTE = "Beta - still in development"
+BETA_TOOLTIP = ("The Geometric Chuck Designer is still in development: the G-code it makes is "
+                "still being checked. Try a pattern on a paper chuck or scrap before good work, "
+                "and tell us what you find on the Rosetta forum.")
+BETA_COLOUR = "#c64600"
 NO_CHECK_CIRCLE = "Every circle's radius is 0 - there is no pattern, so no start radius to check."
 # Held (flock) by the copy that's open, with its process id - see
 # _take_single_instance_lock.
@@ -241,7 +252,7 @@ def _linuxcnc_running():
 class DesignerWindow(Gtk.Window):
 
     def __init__(self):
-        Gtk.Window.__init__(self, title="Geometric Chuck Designer")
+        Gtk.Window.__init__(self, title="Geometric Chuck Designer" + (" (beta)" if BETA_NOTE else ""))
         self.set_default_size(1660, 920)
         self.connect("delete-event", self._on_close)
 
@@ -581,8 +592,13 @@ class DesignerWindow(Gtk.Window):
         '''The main panel's header, saying "Rosetta Geometric Chuck Designer".'''
         grid = Gtk.Grid()
         title = Gtk.Label(xalign=0, hexpand=True)
-        title.set_markup('<span font_desc="DejaVu Serif 20" weight="bold" foreground="%s">'
-                         'Rosetta Geometric Chuck Designer</span>' % TITLE_COLOUR)
+        markup = ('<span font_desc="DejaVu Serif 20" weight="bold" foreground="%s">'
+                  'Rosetta Geometric Chuck Designer</span>' % TITLE_COLOUR)
+        if BETA_NOTE:
+            markup += ('  <span font_desc="Sans Bold 12" foreground="%s">%s</span>'
+                       % (BETA_COLOUR, GLib.markup_escape_text(BETA_NOTE)))
+            title.set_tooltip_text(BETA_TOOLTIP)
+        title.set_markup(markup)
         grid.attach(title, 0, 0, 1, 1)
         version = Gtk.Label(xalign=0, valign=Gtk.Align.START)
         version.set_markup('<span font_desc="Serif Italic 9" foreground="%s">%s</span>'
