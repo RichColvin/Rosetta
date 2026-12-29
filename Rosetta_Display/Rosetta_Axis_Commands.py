@@ -91,7 +91,7 @@
 #         window with Resume and OK; then a Stop button (AXIS's own
 #         Stop) and lines without the leading space LinuxCNC keeps
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The MIT/X Consortium License applies - see LICENSE.
 #######################################################################

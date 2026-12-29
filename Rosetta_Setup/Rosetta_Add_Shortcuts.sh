@@ -51,7 +51,7 @@
 #   1.1 - 02 November 2026 - Rosetta renaming: the repo shortcut is
 #         named "Rosetta", launcher files rosetta-<id>.desktop
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The MIT/X Consortium License applies - see LICENSE.
 #######################################################################

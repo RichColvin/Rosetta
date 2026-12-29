@@ -71,7 +71,7 @@
 #   1.1 - 16 December 2026 - gives up after a time limit, and stops
 #         if the panel that started it has gone
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The following MIT/X Consortium License applies to the Rosetta
 # system. Use of this system constitutes consent to the terms

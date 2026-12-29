@@ -78,7 +78,7 @@
 #         Pi and card share one 5V supply); adds 'check' and
 #         --no-shutdown.
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The MIT/X Consortium License applies - see LICENSE.
 #######################################################################

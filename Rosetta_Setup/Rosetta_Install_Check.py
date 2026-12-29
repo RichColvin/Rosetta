@@ -53,7 +53,7 @@
 #         cleanly at shutdown
 #   1.3 - 17 December 2026 - "G-code Library" (was Gcode)
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The MIT/X Consortium License applies - see LICENSE.
 #######################################################################

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Rosetta Geometric Chuck Designer - web page (trial, 27 December 2026).
+     Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
+     The template: build_geochuck_web.py puts the Designer's Python files,
+     the fonts and the logo in at the @@...@@ marks. Edit this file, not
+     the built Rosetta-Geometric-Chuck-Designer.html. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Not linked from the website yet (27 December 2026): keep search engines away. Take out when it is announced. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Rosetta Geometric Chuck Designer (beta)</title>
+<link rel="icon" href="data:image/png;base64,@@LOGO@@">
+<style>
+@font-face { font-family: "Libre Caslon Text"; font-weight: 400 700; font-display: swap;
+  src: url("data:font/woff2;base64,@@CASLON@@") format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-weight: 400 700; font-display: swap;
+  src: url("data:font/ttf;base64,@@BASKERVILLE@@") format("truetype"); }
+:root { --navy: #191970; --page: #e6e6e6; --rule: #b9bdc6; --warn: #CD3C21; --note: #FFEE9C; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: #000;
+  font: 16px/1.45 "Libre Caslon Text", "Big Caslon", Georgia, serif; }
+.rosetta { font-family: "Libre Baskerville", Baskerville, Georgia, serif; font-size: .95em; }
+header { background: var(--navy); color: #fff; padding: 10px 20px; display: flex; gap: 14px;
+  align-items: center; flex-wrap: wrap; }
+header img { width: 44px; height: 44px; }
+header h1 { font-size: 23px; line-height: 1.2; margin: 0; font-weight: 600; }
+header .version { font-size: 13px; font-style: italic; opacity: .8; }
+header .beta { background: var(--note); color: #000; border-radius: 4px; padding: 3px 10px; font-size: 14px; }
+header a { color: #fff; margin-left: auto; }
+.layout { display: grid; grid-template-columns: 410px minmax(0, 1fr); gap: 22px; padding: 16px 20px; align-items: start; }
+h2 { color: var(--navy); font-size: 18px; margin: 18px 0 6px; border-bottom: 1px solid var(--rule); }
+h2:first-child { margin-top: 0; }
+.row { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 8px; align-items: center; margin: 5px 0; }
+.row > div { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+input, select, button { font: inherit; font-size: 15px; }
+input[type=number], input[type=text] { width: 100px; padding: 3px 6px; border: 1px solid #8a8f9c;
+  border-radius: 4px; background: #fff; }
+input.short { width: 66px; }
+input.bad { border-color: var(--warn); outline: 2px solid var(--warn); }
+select { max-width: 100%; padding: 3px; }
+button { padding: 5px 12px; border: 1px solid var(--navy); border-radius: 5px; background: #fff;
+  color: var(--navy); cursor: pointer; }
+button:hover:not(:disabled) { background: #eef0fb; }
+button.main { background: var(--navy); color: #fff; }
+button.main:hover:not(:disabled) { background: #2b2b93; }
+button.step { padding: 2px 9px; }
+button:disabled, input:disabled, select:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #6c8cff; outline-offset: 1px; }
+label { cursor: pointer; }
+.stages { display: grid; grid-template-columns: 62px repeat(3, minmax(0, 1fr)); gap: 5px 6px; align-items: center; }
+.stages input { width: 100%; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+canvas { display: block; width: 100%; background: #fff; border: 1px solid var(--rule); }
+#pattern { height: min(62vh, 640px); }
+#axes { height: 170px; margin-top: 8px; }
+.caption { font-size: 14px; margin: 0 0 4px; }
+#info { margin-top: 10px; white-space: pre-line; font-variant-numeric: lining-nums; }
+#info .warn { background: var(--note); display: inline-block; padding: 1px 6px; margin: 2px 0; }
+.results { position: sticky; top: 12px; }
+.hint { font-size: 14px; margin: 4px 0; }
+details { margin: 0 20px 10px; max-width: 900px; }
+summary { color: var(--navy); font-size: 18px; cursor: pointer; }
+details h3 { color: var(--navy); margin: 16px 0 4px; font-size: 17px; }
+details p { white-space: pre-wrap; margin: 4px 0; }
+footer { padding: 12px 20px; font-size: 13px; border-top: 1px solid var(--rule); }
+#status { padding: 10px 20px; background: var(--note); }
+#busy { visibility: hidden; font-size: 14px; align-self: center; }
+#busy.on { visibility: visible; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+dialog { border: 1px solid var(--navy); border-radius: 8px; max-width: 520px; padding: 18px 20px; }
+dialog h2 { border: 0; margin: 0 0 8px; }
+dialog p { margin: 8px 0; white-space: pre-line; }
+dialog .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+dialog input[type=text] { width: 100%; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .results { position: static; order: -1; }
+  #pattern { height: min(56vh, 100vw); }
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,@@LOGO@@" alt="">
+  <div><h1><span class="rosetta">Rosetta</span> Geometric Chuck Designer</h1>
+  <div class="version">Web page trial - from @@VERSION@@</div></div>
+  <span class="beta" id="beta">Beta - still in development</span>
+  <a href="https://rosetta.colvintools.com/Rosetta_User_Manual/GeometricChuckDesigner.html" target="_blank" rel="noopener">User Manual</a>
+</header>
+<div id="status" role="status">Starting - the first time takes a little while, since your browser has to fetch Python...</div>
+
+<div class="layout">
+<form id="form" autocomplete="off" onsubmit="return false"><fieldset id="fields" disabled>
+  <h2>Chuck Settings</h2>
+  <div class="row"><span>Units</span><div>
+    <label><input type="radio" name="units" value="inch" checked> Inches</label>
+    <label><input type="radio" name="units" value="mm"> Millimeters</label></div></div>
+  <div class="row"><span>Set by</span><div>
+    <label><input type="radio" name="entry" value="chuck" checked> Chuck settings (L, V)</label>
+    <label><input type="radio" name="entry" value="stages"> Stages (r, k)</label></div></div>
+  <div id="chuck">
+    <div class="row"><label for="l1">L1 (<i class="u"></i>)</label><div><input type="number" id="l1" data-range="r"></div></div>
+    <div class="row"><label for="l2">L2 (<i class="u"></i>)</label><div><input type="number" id="l2" data-range="r"></div></div>
+    <div class="row"><label for="l3">L3 (<i class="u"></i>)</label><div><input type="number" id="l3" data-range="r"></div></div>
+    <div class="row"><label for="v1">V1</label><div><input type="text" id="v1">
+      <button type="button" class="step" data-step="v1:-1" aria-label="V1 down by 1">&minus;</button>
+      <button type="button" class="step" data-step="v1:1" aria-label="V1 up by 1">+</button></div></div>
+    <div class="row"><label for="v2">V2</label><div><input type="text" id="v2">
+      <button type="button" class="step" data-step="v2:-1" aria-label="V2 down by 1">&minus;</button>
+      <button type="button" class="step" data-step="v2:1" aria-label="V2 up by 1">+</button></div></div>
+    <div class="row"><label for="g3">G3 (deg)</label><div><input type="number" id="g3" min="0" max="359.9" step="5" data-digits="1"></div></div>
+    <div class="row"><label for="rotation">Rotation (deg)</label><div><input type="number" id="rotation" min="0" max="359.9" step="5" data-digits="1"></div></div>
+  </div>
+  <div id="stages" class="stages" hidden></div>
+  <div class="row"><label for="preset">Presets</label><div><select id="preset"><option value="">Choose a preset...</option></select></div></div>
+  <div class="row"><label for="figure">Bazley figure</label><div><input type="number" id="figure" class="short" value="1" step="1">
+    <label for="bazley_size">size</label> <input type="number" id="bazley_size" class="short" data-range="bazley_size">
+    <button type="button" id="fill">Fill in</button></div></div>
+
+  <h2>Movement</h2>
+  <div class="row"><label for="cutting_speed">Cutting speed (<i class="u"></i>/min)</label><div><input type="number" id="cutting_speed" data-range="cutting_speed"></div></div>
+  <div class="row"><span>C direction</span><div>
+    <label><input type="radio" name="c_direction" value="1" checked> +</label>
+    <label><input type="radio" name="c_direction" value="-1"> &minus;</label></div></div>
+
+  <h2>Depth</h2>
+  <div><label><input type="radio" name="depth_mode" value="passes" checked> Passes, deeper each time</label></div>
+  <div class="row"><label for="passes">Passes</label><div><input type="number" id="passes" class="p" min="1" max="100" step="1" data-digits="0"></div></div>
+  <div class="row"><label for="depth_per_pass">Depth per pass (<i class="u"></i>)</label><div><input type="number" id="depth_per_pass" class="p" data-range="depth_per_pass"></div></div>
+  <div class="row"><label for="plunge_feed">Plunge feed (<i class="u"></i>/min)</label><div><input type="number" id="plunge_feed" class="p" data-range="plunge_feed"></div></div>
+  <div class="row"><label for="finish_pass">Finishing pass</label><div><input type="checkbox" id="finish_pass" class="p">
+    <input type="number" id="finish_pct" class="short" min="1" max="100" step="1" data-digits="0" aria-label="Finishing pass, percent of cutting speed"> % of cutting speed</div></div>
+  <div class="row"><label for="spring_passes">Spring passes</label><div><input type="number" id="spring_passes" class="p" min="0" max="5" step="1" data-digits="0"></div></div>
+  <div><label><input type="radio" name="depth_mode" value="turns"> Times at one depth</label></div>
+  <div class="row"><label for="turns">Times</label><div><input type="number" id="turns" min="1" max="100" step="1" data-digits="0"></div></div>
+  <div><label><input type="checkbox" id="deeper_plus"> Deeper is + (normally &minus;)</label></div>
+
+  <h2>Advance and Retract Cutter</h2>
+  <div class="row"><label for="advance_x">X advance (<i class="u"></i>)</label><div><input type="number" id="advance_x" class="short" data-range="advance">
+    <select id="advance_x_dir" aria-label="X advance direction"><option value="centre">Towards center</option><option value="away">Away</option></select></div></div>
+  <div class="row"><label for="advance_z">Z advance (<i class="u"></i>)</label><div><input type="number" id="advance_z" class="short" data-range="advance">
+    <select id="advance_z_dir" aria-label="Z advance direction"><option value="headstock">Towards headstock</option><option value="away">Away</option></select></div></div>
+
+  <h2>Your Machine (optional)</h2>
+  <p class="hint">Max Speeds, from <span class="rosetta">Rosetta</span> Settings. They only make the times right; the program is the same without them.</p>
+  <div class="row"><label for="speed_x">X Max Speed (<i class="u"></i>/sec)</label><div><input type="number" id="speed_x" min="0" step="any"></div></div>
+  <div class="row"><label for="speed_c">C Max Speed (deg/sec)</label><div><input type="number" id="speed_c" min="0" step="any"></div></div>
+  <div><button type="button" id="machine">Read from a settings file...</button></div>
+</fieldset></form>
+
+<div class="results">
+  <div class="toolbar">
+    <button type="button" id="new" disabled>New</button>
+    <button type="button" id="open" disabled>Open...</button>
+    <button type="button" id="save" class="main" disabled>Save G-code...</button>
+    <button type="button" id="check" disabled>Check Circle...</button>
+    <span id="busy">Working it out...</span>
+  </div>
+  <p class="caption"><b>The pattern</b> - on the face, seen from the end; the dot is where the cut starts</p>
+  <canvas id="pattern" role="img" aria-label="The pattern"></canvas>
+  <canvas id="axes" role="img" aria-label="X and C along the pattern"></canvas>
+  <div id="info" aria-live="polite"></div>
+</div>
+</div>
+
+<details id="notes"><summary>Notes</summary></details>
+<footer>The G-code hasn't been proved on every machine yet: try a pattern on a paper chuck or scrap first, and tell us what
+you find on the <a href="https://colvintools.com/Rosetta/Forum/index.php" target="_blank" rel="noopener"><span class="rosetta">Rosetta</span> forum</a>.
+Your designs stay on this computer; nothing is sent anywhere.<br>
+Copyright &copy; 2026-2027 Colvin Tools and Brainwave Embedded. Runs on <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a> (MPL 2.0).</footer>
+
+<input type="file" id="file" accept=".ngc,.NGC,.txt" hidden>
+<input type="file" id="settings" accept=".ini" hidden>
+<dialog id="dialog"><h2 id="d-title"></h2><p id="d-text"></p><input type="text" id="d-name" aria-label="File name" hidden>
+  <p id="d-error" style="color:var(--warn)" hidden></p>
+  <div class="buttons"><button type="button" id="d-cancel">Cancel</button><button type="button" id="d-ok" class="main">OK</button></div></dialog>
+
+<script type="application/json" id="sources">@@SOURCES@@</script>
+<script type="text/plain" id="worker">
+// Runs Python away from the page, so a long working-out never locks it up.
+const HOME = "https://cdn.jsdelivr.net/pyodide/v@@PYODIDE@@/full/";
+let ready;
+async function start(sources) {
+  importScripts(HOME + "pyodide.js");
+  const py = await loadPyodide({ indexURL: HOME });
+  await py.loadPackage("numpy");
+  py.FS.mkdirTree("/rosetta");
+  for (const [name, text] of Object.entries(sources)) py.FS.writeFile("/rosetta/" + name, text);
+  py.runPython("import sys; sys.path.insert(0, '/rosetta'); import geochuck_web");
+  return py;
+}
+onmessage = async (event) => {
+  const { id, name, args, sources } = event.data;
+  try {
+    if (sources) { ready = start(sources); await ready; postMessage({ id }); return; }
+    const py = await ready;
+    const call = py.pyimport("geochuck_web").call;
+    const result = call(name, JSON.stringify(args));
+    const [text, arrays] = result.toJs();
+    result.destroy();
+    postMessage({ id, result: JSON.parse(text), arrays });
+  } catch (error) { postMessage({ id, error: String(error && error.message || error) }); }
+};
+</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const STORE = "rosetta-geochuck-designer";
+const NUMBERS = ["l1", "l2", "l3", "g3", "rotation", "bazley_size", "cutting_speed", "passes", "depth_per_pass",
+  "plunge_feed", "finish_pct", "spring_passes", "turns", "advance_x", "advance_z"];
+let shown = null, arrays = [], ranges = null, STAGES = 5;
+
+// ---------- Python, in its worker ----------
+const waiting = new Map();
+let worker, nextId = 1, busy = 0;
+function post(message) {
+  return new Promise((resolve, reject) => {
+    const id = nextId++;
+    waiting.set(id, { resolve, reject });
+    worker.postMessage({ id, ...message });
+  });
+}
+async function call(name, ...args) {
+  busy++;
+  const late = setTimeout(() => $("busy").classList.add("on"), 250);
+  try { return await post({ name, args }); }
+  finally { clearTimeout(late); if (!--busy) $("busy").classList.remove("on"); }
+}
+
+// ---------- the form ----------
+function radio(name) { return document.querySelector(`input[name=${name}]:checked`).value; }
+function setRadio(name, value) { document.querySelector(`input[name=${name}][value="${value}"]`).checked = true; }
+function num(id) {                      // the number in a box, within its range; null = not a number
+  const box = $(id), value = parseFloat(box.value);
+  if (!isFinite(value)) return null;
+  const low = box.min === "" ? -Infinity : +box.min, high = box.max === "" ? Infinity : +box.max;
+  return Math.min(Math.max(value, low), high);
+}
+function readForm() {
+  const f = { entry: radio("entry"), c_direction: +radio("c_direction"), depth_mode: radio("depth_mode"),
+    v1: $("v1").value, v2: $("v2").value, finish_pass: $("finish_pass").checked, deeper_plus: $("deeper_plus").checked,
+    advance_x_dir: $("advance_x_dir").value, advance_z_dir: $("advance_z_dir").value,
+    speeds: { X: num("speed_x"), C: num("speed_c") } };
+  for (const id of NUMBERS) {
+    // A box still showing the design's value, rounded, keeps the exact value.
+    f[id] = $(id).value === $(id).dataset.shown ? shown.design[id] : num(id);
+  }
+  if (f.entry === "stages") for (let n = 1; n <= STAGES; n++) {
+    for (const key of ["r", "phase"]) f[key + n] = $(key + n).value === $(key + n).dataset.shown ? shown.design[key + n] : num(key + n);
+    f["k" + n] = $("k" + n).value;
+  }
+  return f;
+}
+function put(id, value) {               // leaves the box being typed in alone
+  const box = $(id);
+  const digits = box.dataset.digits;
+  const text = value === null || value === undefined ? "" : digits === undefined ? String(+(+value).toPrecision(8)) : String(+(+value).toFixed(+digits));
+  if (document.activeElement === box && !box.dataset.force) return;
+  box.value = text; box.dataset.shown = text;
+}
+function setRanges(units) {
+  for (const box of document.querySelectorAll("[data-range]")) {
+    const [low, high, step, digits] = ranges[units][box.dataset.range];
+    box.min = low; box.max = high; box.step = step;
+    box.dataset.digits = digits === undefined ? (units === "inch" ? 3 : 1) : digits;
+  }
+  for (const i of document.querySelectorAll(".u")) i.textContent = units === "inch" ? "in" : "mm";
+}
+function show(answer, fromForm) {
+  const { result } = answer;
+  shown = result; arrays = answer.arrays;
+  const d = shown.design;
+  setRanges(shown.units);
+  setRadio("units", shown.units); setRadio("entry", d.entry);
+  $("chuck").hidden = d.entry !== "chuck"; $("stages").hidden = d.entry !== "stages";
+  if (!fromForm) {
+    if (document.activeElement && document.activeElement.matches("#form input")) document.activeElement.blur();
+    for (const id of NUMBERS) put(id, d[id]);
+    $("v1").value = d.v1; $("v2").value = d.v2;
+    for (let n = 1; n <= STAGES; n++) { put("r" + n, d["r" + n]); put("phase" + n, d["phase" + n]); $("k" + n).value = d["k" + n]; }
+    if (d.bazley_figure) $("figure").value = d.bazley_figure;
+    setRadio("c_direction", d.c_direction); setRadio("depth_mode", d.depth_mode);
+    $("finish_pass").checked = d.finish_pass; $("deeper_plus").checked = d.deeper_plus;
+    $("advance_x_dir").value = d.advance_x_dir; $("advance_z_dir").value = d.advance_z_dir;
+    put("speed_x", shown.speeds.X); put("speed_c", shown.speeds.C);
+  }
+  const passes = d.depth_mode === "passes";
+  for (const box of document.querySelectorAll(".p")) box.disabled = !passes;
+  $("finish_pct").disabled = !(passes && d.finish_pass); $("turns").disabled = passes;
+  for (const n of [1, 2]) $("v" + n).classList.toggle("bad", shown.bad_v.includes(n));
+  for (let n = 1; n <= STAGES; n++) $("k" + n).classList.toggle("bad", shown.bad_k.includes(n));
+  $("info").innerHTML = shown.info.replace(/<span foreground="#c06000">/g, '<span class="warn">');
+  if (shown.pattern_ok && shown.no_speeds.length) {
+    const p = document.createElement("div");
+    p.textContent = `The times don't allow for ${shown.no_speeds.join("'s or ")}'s Max Speed - enter it under Your Machine.`;
+    $("info").append(p);
+  }
+  draw();
+  try { localStorage.setItem(STORE, JSON.stringify({ design: d, speeds: shown.speeds })); } catch (e) { /* private window */ }
+}
+
+// Only the newest change is worked out, however fast they come.
+let changing = null, again = false;
+function changed() {
+  again = true;
+  if (!changing) changing = (async () => {
+    try { while (again) { again = false; show(await call("update", readForm()), true); } }
+    catch (e) { failed(e); }
+    finally { changing = null; }
+  })();
+  return changing;
+}
+let typing = null;
+function changedSoon() { clearTimeout(typing); typing = setTimeout(() => { typing = null; changed(); }, 400); }
+async function settled() { if (typing) { clearTimeout(typing); typing = null; changed(); } if (changing) await changing; }
+async function act(name, ...args) {     // a button that replaces the design
+  try {
+    await settled();
+    const answer = await call(name, ...args);
+    if (answer.result.error) { await message("Sorry", answer.result.error); return null; }
+    if (answer.result.design) show(answer);
+    return answer.result;
+  } catch (e) { failed(e); return null; }
+}
+function failed(error) {
+  $("status").hidden = false;
+  $("status").textContent = "Something went wrong: " + error.message.trim().split("\n").pop();
+  console.error(error);
+}
+
+// ---------- messages and files ----------
+function message(title, text, { ok = "OK", cancel = false, name = null, check = null } = {}) {
+  return new Promise((resolve) => {
+    const box = $("dialog");
+    $("d-title").textContent = title; $("d-text").textContent = text;
+    $("d-ok").textContent = ok; $("d-cancel").hidden = !cancel;
+    $("d-name").hidden = name === null; $("d-name").value = name || ""; $("d-error").hidden = true;
+    // Answered at once, not when the browser gets round to its "close" event.
+    const finish = (answer) => { box.onclose = null; if (box.open) box.close(); resolve(answer); };
+    $("d-cancel").onclick = () => finish(null);
+    $("d-ok").onclick = async () => {
+      const value = name === null ? true : $("d-name").value;
+      const error = check ? await check(value) : "";
+      if (error) { $("d-error").textContent = error; $("d-error").hidden = false; return; }
+      finish(value);
+    };
+    $("d-name").onkeydown = (e) => { if (e.key === "Enter") $("d-ok").click(); };
+    box.onclose = () => finish(null);      // Esc
+    box.showModal();
+  });
+}
+function download(name, text) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+  link.download = name;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+}
+$("save").onclick = async () => {
+  const found = await act("suggest_name");
+  if (!found) return;
+  await message("Save G-code", "The program downloads to this computer. Copy it to Rosetta's gcode folder to run it.", {
+    ok: "Save", cancel: true, name: found.name,
+    check: async (name) => {
+      try {
+        const { result } = await call("save", name);
+        if (result.error) return result.error;
+        download(result.name, result.text);
+        return "";
+      } catch (e) { return e.message.trim().split("\n").pop(); }
+    } });
+};
+$("check").onclick = async () => {
+  const found = await act("check_circle");
+  if (!found) return;
+  download(found.name, found.text);
+  message("Check circle saved", `Downloaded as ${found.name}. ${found.message}`);
+};
+$("new").onclick = () => act("new");
+function picker(id, name) {
+  $(id).onchange = async () => {
+    const file = $(id).files[0];
+    if (file) await act(name, file.name, await file.text());
+    $(id).value = "";
+  };
+}
+picker("file", "open"); picker("settings", "machine");
+$("open").onclick = () => $("file").click();
+$("machine").onclick = () => $("settings").click();
+
+// ---------- form events ----------
+$("preset").onchange = () => { const v = $("preset").value; $("preset").value = ""; if (v !== "") act("preset", v); };
+$("fill").onclick = () => {
+  const figure = parseInt($("figure").value, 10), size = num("bazley_size");
+  if (isFinite(figure) && size) act("bazley", figure, size);
+};
+for (const id of ["figure"]) $(id).onkeydown = (e) => { if (e.key === "Enter") $("fill").click(); };
+for (const box of document.querySelectorAll("input[name=units]")) box.onchange = () => act("set_units", box.value);
+for (const box of document.querySelectorAll("input[name=entry]")) box.onchange = async () => {
+  await settled();
+  const result = await act("set_entry", box.value, false);
+  if (result && result.ask) {
+    const sure = await message("A two-part chuck can't make these stages",
+      "They need more than three circles, a first circle not at k 1, or the first two set at different phases. The chuck settings will replace them.",
+      { cancel: true });
+    if (sure) act("set_entry", box.value, true); else setRadio("entry", shown.design.entry);
+  }
+};
+for (const button of document.querySelectorAll("[data-step]")) button.onclick = () => {
+  const [id, by] = button.dataset.step.split(":"), text = $(id).value.trim();
+  const m = /^([+-]?\d+)(?:\/(\d+))?$/.exec(text);
+  let next;
+  if (m) { const over = +(m[2] || 1); next = (+m[1] + by * over) + (m[2] ? "/" + m[2] : ""); }
+  else if (isFinite(parseFloat(text))) next = String(+(parseFloat(text) + +by).toFixed(6));
+  else return;
+  $(id).value = next; changed();
+};
+$("form").addEventListener("input", (e) => {
+  if (["units", "entry"].includes(e.target.name) || ["figure", "preset", "bazley_size"].includes(e.target.id)) return;
+  if (e.target.matches("input[type=number], input[type=text]")) changedSoon(); else changed();
+});
+// Leaving a box puts back the value in use, e.g. after one out of range.
+$("form").addEventListener("focusout", async (e) => {
+  const box = e.target;
+  if (!box.matches("input[type=number]") || box.id === "figure" || !shown) return;
+  await settled();
+  if (document.activeElement === box) return;
+  if (box.id === "speed_x") put(box.id, shown.speeds.X);
+  else if (box.id === "speed_c") put(box.id, shown.speeds.C);
+  else if (box.id === "bazley_size") { const v = num("bazley_size"); if (v !== null) box.value = v; }
+  else put(box.id, shown.design[box.id]);
+});
+
+// ---------- drawings (as the Pi's window) ----------
+function canvas(id) {
+  const c = $(id), scale = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+  const g = c.getContext("2d");
+  g.setTransform(scale, 0, 0, scale, 0, 0); g.clearRect(0, 0, w, h);
+  return [g, w, h];
+}
+function draw() {
+  const [g, w, h] = canvas("pattern"), [a, aw, ah] = canvas("axes");
+  if (!arrays.length) return;
+  const [x, y, along, radii, angles] = arrays;
+  let outer = 1e-9;
+  for (let i = 0; i < x.length; i++) outer = Math.max(outer, Math.hypot(x[i], y[i]));
+  outer *= 1.15;
+  const s = 0.46 * Math.min(w, h) / outer, cx = w / 2, cy = h / 2;
+  g.fillStyle = "rgb(237,217,179)"; g.beginPath(); g.arc(cx, cy, outer * s, 0, 7); g.fill();
+  g.strokeStyle = "rgb(140,140,155)"; g.lineWidth = 1; g.beginPath();
+  g.moveTo(cx - 8, cy); g.lineTo(cx + 8, cy); g.moveTo(cx, cy - 8); g.lineTo(cx, cy + 8); g.stroke();
+  g.strokeStyle = "rgb(26,26,89)"; g.lineWidth = 1.4; g.lineJoin = "round"; g.beginPath();
+  for (let i = 0; i < x.length; i++) g.lineTo(cx + x[i] * s, cy - y[i] * s);
+  g.stroke();
+  g.fillStyle = "rgb(191,20,15)"; g.beginPath(); g.arc(cx + x[0] * s, cy - y[0] * s, 4, 0, 7); g.fill();
+
+  const left = 40, right = aw - 10, half = (ah - 16) / 2;
+  a.font = "13px Georgia, serif";
+  for (const [values, ink, top, label] of [[radii, "rgb(26,26,89)", 4, "X"], [angles, "rgb(153,38,26)", 8 + half, "C"]]) {
+    let low = Infinity, high = -Infinity;
+    for (const v of values) { if (v < low) low = v; if (v > high) high = v; }
+    const span = Math.max(high - low, 1e-9);
+    a.strokeStyle = "rgb(179,179,191)"; a.lineWidth = 1; a.strokeRect(left, top, right - left, half - 4);
+    a.fillStyle = ink;
+    if (label === "X" && low < 0 && high > 0) {
+      const y0 = top + (half - 4) * high / span;
+      a.beginPath(); a.moveTo(left, y0); a.lineTo(right, y0); a.stroke(); a.fillText("center", left + 3, y0 - 2);
+    }
+    a.fillText(label, 14, top + half / 2);
+    a.strokeStyle = ink; a.lineWidth = 1.4; a.beginPath();
+    for (let i = 0; i < values.length; i++) a.lineTo(left + (right - left) * along[i], top + (half - 4) * (high - values[i]) / span);
+    a.stroke();
+  }
+}
+new ResizeObserver(() => { if (shown) draw(); }).observe($("pattern"));
+
+// ---------- start ----------
+(async () => {
+  try {
+    worker = new Worker(URL.createObjectURL(new Blob([$("worker").textContent], { type: "text/javascript" })));
+    worker.onmessage = ({ data }) => {
+      const w = waiting.get(data.id); waiting.delete(data.id);
+      if (data.error) w.reject(new Error(data.error)); else w.resolve(data);
+    };
+    worker.onerror = (e) => { for (const w of waiting.values()) w.reject(new Error(e.message || "the browser stopped it")); waiting.clear(); };
+    await post({ sources: JSON.parse($("sources").textContent) });
+    let saved = "";
+    try { saved = localStorage.getItem(STORE) || ""; } catch (e) { /* private window */ }
+    const first = await call("start", saved), r = first.result;
+    ranges = r.ranges; STAGES = r.stages;
+    $("beta").textContent = r.beta; $("beta").title = r.beta_tip; $("beta").hidden = !r.beta;
+    $("figure").min = r.figures[0]; $("figure").max = r.figures[1];
+    r.presets.forEach((name, i) => $("preset").add(new Option(name, i)));
+    $("stages").innerHTML = `<span></span><i>r (<i class="u"></i>)</i><i>k</i><i>Phase (deg)</i>` +
+      Array.from({ length: STAGES }, (_, i) => i + 1).map((n) => `<span>Stage ${n}</span>
+        <input type="number" id="r${n}" data-range="r" aria-label="Stage ${n} r">
+        <input type="text" id="k${n}" aria-label="Stage ${n} k">
+        <input type="number" id="phase${n}" min="0" max="359.9" step="5" data-digits="1" aria-label="Stage ${n} phase">`).join("");
+    for (const note of r.notes) {
+      const h = document.createElement("h3"), p = document.createElement("p"), a = document.createElement("a");
+      h.textContent = note.heading; p.textContent = note.text;
+      a.href = "https://rosetta.colvintools.com/Rosetta_User_Manual/GeometricChuckDesigner.html#" + note.anchor;
+      a.target = "_blank"; a.rel = "noopener"; a.textContent = "User Manual: " + note.heading;
+      $("notes").append(h, p, a);
+    }
+    $("fields").disabled = false;
+    for (const id of ["new", "open", "save", "check"]) $(id).disabled = false;
+    show(first);
+    $("status").hidden = true;
+  } catch (e) {
+    failed(e);
+    $("status").textContent = "The Designer couldn't start. It needs the Internet to fetch Python (from cdn.jsdelivr.net) and an up-to-date browser. (" + e.message.trim().split("\n").pop() + ")";
+  }
+})();
+</script>
+</body>
+</html>

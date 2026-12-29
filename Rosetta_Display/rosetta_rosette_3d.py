@@ -56,7 +56,7 @@
 #   1.3 - 19 November 2026 - Lindow: no phasing holes or slots (Rich)
 #   1.4 - 21 December 2026 - SVG: a rocking rosette's outline (Rich)
 #
-# Copyright (c) 2026 Colvin Tools / Brainwave Embedded - MIT License
+# Copyright (c) 2026-2027 Colvin Tools / Brainwave Embedded - MIT License
 #######################################################################
 
 import math

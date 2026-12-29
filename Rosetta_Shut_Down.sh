@@ -35,7 +35,7 @@
 # Version
 #   1.0 - 17 November 2026
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The following MIT/X Consortium License applies to the Rosetta
 # system. Use of this system constitutes consent to the terms

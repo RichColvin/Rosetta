@@ -34,7 +34,7 @@
 #         files; Built on (the software Rosetta runs on and its       #
 #         licenses), Source code, and Acknowledgements added          #
 #                                                                     #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
 # The following MIT/X Consortium License applies to the               #
 # Rosetta system. Use of this system constitutes consent              #
@@ -156,7 +156,7 @@ Usage License</property>
                     <property name="margin-top">12</property>
                     <property name="vexpand">True</property>
                     <property name="label" translatable="yes">&lt;span size="large" weight="bold" foreground="#1a5fb4"&gt;Rosetta&lt;/span&gt;
-The Rosetta system is copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+The Rosetta system is copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 
 The MIT/X Consortium License below applies to Rosetta's own files - its panels, programs, settings, designers, G-code subroutines and installers. Rosetta runs on other software, listed under "Built on", which keeps its own copyright and license. Use of this system constitutes consent to the terms outlined below.
 

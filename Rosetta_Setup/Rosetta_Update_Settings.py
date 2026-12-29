@@ -87,7 +87,7 @@
 #   1.19 - 04 December 2026 - installs the service that stops         #
 #         LinuxCNC cleanly at shutdown (one-time step)                #
 #                                                                     #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.             #
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
 # The MIT/X Consortium License applies - see LICENSE.                 #
 #######################################################################

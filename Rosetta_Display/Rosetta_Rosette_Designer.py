@@ -117,7 +117,7 @@
 #   1.28 - 21 December 2026 - Save as SVG: a rocking rosette's outline
 #         at true size, for laser cutters and CNC routers (Rich)
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The following MIT/X Consortium License applies to the Rosetta
 # system. Use of this system constitutes consent to the terms

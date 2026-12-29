@@ -56,7 +56,7 @@
 #   1.4 - 13 November 2026 - reports the Pi's highest temperature and
 #         undervoltage events since the last report
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The MIT/X Consortium License applies - see LICENSE.
 #######################################################################

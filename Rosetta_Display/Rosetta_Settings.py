@@ -61,7 +61,7 @@
 #         from an unconnected expansion box), with a "Swapped with
 #         NN" note on that channel
 #
-# Copyright (c) 2026 Colvin Tools and Brainwave Embedded.
+# Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
 # The following MIT/X Consortium License applies to the Rosetta
 # system. Use of this system constitutes consent to the terms
