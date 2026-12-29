@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Rosetta Rosette Designer - web page (trial, 29 December 2026).
+     Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
+     The template: build_rosette_web.py puts the Designer's Python files,
+     the fonts and the logo in at the @@...@@ marks. Edit this file, not
+     the built Rosetta-Rosette-Designer.html. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Not linked from the website yet (29 December 2026): keep search engines away. Take out when it is announced. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Rosetta Rosette Designer</title>
+<link rel="icon" href="data:image/png;base64,@@LOGO@@">
+<style>
+@font-face { font-family: "Libre Caslon Text"; font-weight: 400 700; font-display: swap;
+  src: url("data:font/woff2;base64,@@CASLON@@") format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-weight: 400 700; font-display: swap;
+  src: url("data:font/ttf;base64,@@BASKERVILLE@@") format("truetype"); }
+:root { --navy: #191970; --page: #e6e6e6; --rule: #b9bdc6; --warn: #CD3C21; --note: #FFEE9C; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: #000;
+  font: 16px/1.45 "Libre Caslon Text", "Big Caslon", Georgia, serif; }
+.rosetta { font-family: "Libre Baskerville", Baskerville, Georgia, serif; font-size: .95em; }
+header { background: var(--navy); color: #fff; padding: 10px 20px; display: flex; gap: 14px;
+  align-items: center; flex-wrap: wrap; }
+header img { width: 44px; height: 44px; }
+header h1 { font-size: 23px; line-height: 1.2; margin: 0; font-weight: 600; }
+header .version { font-size: 13px; font-style: italic; opacity: .8; }
+header a { color: #fff; margin-left: auto; }
+.layout { display: grid; grid-template-columns: 410px minmax(0, 1fr); gap: 22px; padding: 16px 20px; align-items: start; }
+h2 { color: var(--navy); font-size: 18px; margin: 18px 0 6px; border-bottom: 1px solid var(--rule); }
+h2:first-child { margin-top: 0; }
+.row { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 8px; align-items: center; margin: 5px 0; }
+.row > div { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+input, select, button { font: inherit; font-size: 15px; }
+input[type=number], input[type=text] { width: 100px; padding: 3px 6px; border: 1px solid #8a8f9c;
+  border-radius: 4px; background: #fff; }
+input.short { width: 66px; }
+input.bad { border-color: var(--warn); outline: 2px solid var(--warn); }
+select { max-width: 100%; padding: 3px; }
+button { padding: 5px 12px; border: 1px solid var(--navy); border-radius: 5px; background: #fff;
+  color: var(--navy); cursor: pointer; }
+button:hover:not(:disabled) { background: #eef0fb; }
+button.main { background: var(--navy); color: #fff; }
+button.main:hover:not(:disabled) { background: #2b2b93; }
+button.step { padding: 2px 9px; }
+button:disabled, input:disabled, select:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #6c8cff; outline-offset: 1px; }
+label { cursor: pointer; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+canvas { display: block; width: 100%; background: #fff; border: 1px solid var(--rule); }
+#profile { height: 170px; }
+#cut { height: min(56vh, 600px); }
+.caption { font-size: 14px; margin: 8px 0 4px; }
+h3.rosette { margin: 12px 0 4px; font-size: 16px; font-weight: 400; font-style: italic; }
+#info { margin-top: 10px; white-space: pre-line; font-variant-numeric: lining-nums; }
+#info .warn { background: var(--note); display: inline-block; padding: 1px 6px; margin: 2px 0; }
+.results { position: sticky; top: 12px; }
+.hint { font-size: 14px; margin: 4px 0; }
+details { margin: 0 20px 10px; max-width: 900px; }
+summary { color: var(--navy); font-size: 18px; cursor: pointer; }
+details h3 { color: var(--navy); margin: 16px 0 4px; font-size: 17px; }
+details p { white-space: pre-wrap; margin: 4px 0; }
+footer { padding: 12px 20px; font-size: 13px; border-top: 1px solid var(--rule); }
+#status { padding: 10px 20px; background: var(--note); }
+#busy { visibility: hidden; font-size: 14px; align-self: center; }
+#busy.on { visibility: visible; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+dialog { border: 1px solid var(--navy); border-radius: 8px; max-width: 520px; padding: 18px 20px; }
+dialog h2 { border: 0; margin: 0 0 8px; }
+dialog p { margin: 8px 0; white-space: pre-line; }
+dialog .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+dialog input[type=text] { width: 100%; }
+#printer { max-width: 960px; width: calc(100vw - 32px); }
+.print { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 20px; align-items: start; }
+.print .row { grid-template-columns: 190px minmax(0, 1fr); }
+.print h3 { margin: 12px 0 4px; font-size: 16px; font-weight: 400; font-style: italic; }
+#print { height: 380px; }
+#printer .buttons { position: sticky; bottom: -18px; margin: 14px 0 -18px; padding: 10px 0 14px; background: #fff; flex-wrap: wrap; }
+#print-message { white-space: pre-line; margin-top: 10px; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .print { grid-template-columns: minmax(0, 1fr); }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .results { position: static; order: -1; }
+  #cut { height: min(56vh, 100vw); }
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,@@LOGO@@" alt="">
+  <div><h1><span class="rosetta">Rosetta</span> Rosette Designer</h1>
+  <div class="version">Web page trial - from @@VERSION@@</div></div>
+  <a href="https://rosetta.colvintools.com/Rosetta_User_Manual/RosetteDesigner.html" target="_blank" rel="noopener">User Manual</a>
+</header>
+<div id="status" role="status">Starting - the first time takes a little while, since your browser has to fetch Python...</div>
+
+<div class="layout">
+<form id="form" autocomplete="off" onsubmit="return false"><fieldset id="fields" disabled>
+  <h2>Movement</h2>
+  <div class="row"><span>Units</span><div>
+    <label><input type="radio" name="units" value="inch" checked> Inches</label>
+    <label><input type="radio" name="units" value="mm"> Millimeters</label></div></div>
+  <div class="row"><span>Motion</span><div>
+    <label><input type="radio" name="motion" value="rock" checked> Rocking (X)</label>
+    <label><input type="radio" name="motion" value="pump"> Pumping (Z)</label>
+    <label><input type="radio" name="motion" value="both"> Both</label></div></div>
+  <div class="row"><span>Cutting on</span><div>
+    <label><input type="radio" name="surface" value="face" checked> Face</label>
+    <label><input type="radio" name="surface" value="side"> Side</label></div></div>
+  <div class="row"><label for="c_rpm">C speed (rev/min)</label><div><input type="number" id="c_rpm" min="0.1" max="60" step="0.1" data-digits="1"></div></div>
+  <div class="row"><span>C direction</span><div>
+    <label><input type="radio" name="c_direction" value="1" checked> +</label>
+    <label><input type="radio" name="c_direction" value="-1"> &minus;</label></div></div>
+
+  <h2>Rosette</h2>
+  <div id="rosettes"></div>
+
+  <h2>Depth</h2>
+  <div><label><input type="radio" name="depth_mode" value="passes" checked> Passes, deeper each time</label></div>
+  <div class="row"><label for="passes">Passes</label><div><input type="number" id="passes" class="p" min="1" max="100" step="1" data-digits="0"></div></div>
+  <div class="row"><label for="depth_per_pass">Depth per pass (<i class="u"></i>)</label><div><input type="number" id="depth_per_pass" class="p" data-range="depth_per_pass"></div></div>
+  <div class="row"><label for="plunge_feed">Plunge feed (<i class="u"></i>/min)</label><div><input type="number" id="plunge_feed" class="p" data-range="plunge_feed"></div></div>
+  <div class="row"><label for="finish_pass">Finishing pass</label><div><input type="checkbox" id="finish_pass" class="p">
+    <input type="number" id="finish_pct" class="short" min="1" max="100" step="1" data-digits="0" aria-label="Finishing pass, percent of C speed"> % of C speed</div></div>
+  <div class="row"><label for="spring_passes">Spring passes</label><div><input type="number" id="spring_passes" class="p" min="0" max="5" step="1" data-digits="0"></div></div>
+  <div><label><input type="radio" name="depth_mode" value="turns"> Turns at one depth</label></div>
+  <div class="row"><label for="turns">Turns</label><div><input type="number" id="turns" min="1" max="100" step="1" data-digits="0"></div></div>
+  <div><label><input type="checkbox" id="deeper_plus"> Deeper is + (normally &minus;)</label></div>
+
+  <h2>Advance and Retract Cutter</h2>
+  <div class="row"><label for="advance_x">X advance (<i class="u"></i>)</label><div><input type="number" id="advance_x" class="short" data-range="advance">
+    <select id="advance_x_dir" aria-label="X advance direction"><option value="centre">Towards center</option><option value="away">Away</option></select></div></div>
+  <div class="row"><label for="advance_z">Z advance (<i class="u"></i>)</label><div><input type="number" id="advance_z" class="short" data-range="advance">
+    <select id="advance_z_dir" aria-label="Z advance direction"><option value="headstock">Towards headstock</option><option value="away">Away</option></select></div></div>
+
+  <h2>Object Size</h2>
+  <div class="row"><label for="preview_radius">Radius (<i class="u"></i>)</label><div><input type="number" id="preview_radius" data-range="preview_radius"></div></div>
+  <div class="row"><span>Radius is the</span><div>
+    <label><input type="radio" name="radius_at" value="outside" checked> Outside (largest)</label>
+    <label><input type="radio" name="radius_at" value="inside"> Inside (smallest)</label></div></div>
+
+  <h2>Your Machine (optional)</h2>
+  <p class="hint">Max Speeds, from <span class="rosetta">Rosetta</span> Settings. They only make the times right; the program is the same without them.</p>
+  <div class="row"><label for="speed_x">X Max Speed (<i class="u"></i>/sec)</label><div><input type="number" id="speed_x" min="0" step="any"></div></div>
+  <div class="row"><label for="speed_z">Z Max Speed (<i class="u"></i>/sec)</label><div><input type="number" id="speed_z" min="0" step="any"></div></div>
+  <div class="row"><label for="speed_c">C Max Speed (deg/sec)</label><div><input type="number" id="speed_c" min="0" step="any"></div></div>
+  <div><button type="button" id="machine">Read from a settings file...</button></div>
+</fieldset></form>
+
+<div class="results">
+  <div class="toolbar">
+    <button type="button" id="new" disabled>New</button>
+    <button type="button" id="open" disabled>Open...</button>
+    <button type="button" id="save" class="main" disabled>Save G-code...</button>
+    <button type="button" id="check" disabled>Check Circle...</button>
+    <button type="button" id="print3d" disabled>Save for 3D Printing...</button>
+    <button type="button" id="svg" disabled>Save as SVG...</button>
+    <span id="busy">Working it out...</span>
+  </div>
+  <p class="caption" id="profile_title"></p>
+  <canvas id="profile" role="img" aria-label="How far the cutter moves as the work turns"></canvas>
+  <p class="caption" id="cut_title"></p>
+  <canvas id="cut" role="img" aria-label="The cut"></canvas>
+  <div id="info" aria-live="polite"></div>
+</div>
+</div>
+
+<details id="notes"><summary>Notes</summary></details>
+<footer>The G-code hasn't been proved on every machine yet: try a rosette on a paper chuck or scrap first, and tell us what
+you find on the <a href="https://colvintools.com/Rosetta/Forum/index.php" target="_blank" rel="noopener"><span class="rosetta">Rosetta</span> forum</a>.
+Your designs stay on this computer; nothing is sent anywhere.<br>
+Copyright &copy; 2026-2027 Colvin Tools and Brainwave Embedded. Runs on <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a> (MPL 2.0).</footer>
+
+<input type="file" id="file" accept=".ngc,.NGC,.txt" hidden>
+<input type="file" id="settings" accept=".ini" hidden>
+<dialog id="printer"><h2 id="p-title"></h2>
+<div class="print"><form id="p-form" autocomplete="off" onsubmit="return false">
+  <div class="row" id="p-axis"><span>Rosette</span><div>
+    <label><input type="radio" name="print_axis" value="X"> Rocking (X)</label>
+    <label><input type="radio" name="print_axis" value="Z"> Pumping (Z)</label></div></div>
+  <div class="row"><label for="print_machine">Machine</label><div><select id="print_machine"></select></div></div>
+  <div class="row"><label for="print_diameter">Diameter (<i class="u"></i>)</label><div><input type="number" id="print_diameter"></div></div>
+  <div class="row"><span>Measured at</span><div>
+    <label><input type="radio" name="print_diameter_at" value="largest"> Largest (across the points)</label>
+    <label><input type="radio" name="print_diameter_at" value="smallest"> Smallest (across the hollows)</label></div></div>
+  <div class="row"><label for="print_ratio">Machine ratio</label><div><input type="number" id="print_ratio" min="0.05" max="20" step="0.05" data-digits="2"></div></div>
+  <div class="row solid"><label for="print_thickness">Thickness (<i class="u"></i>)</label><div><input type="number" id="print_thickness"></div></div>
+  <div class="row"><label for="print_bore">Center bore (<i class="u"></i>)</label><div><input type="number" id="print_bore"></div></div>
+  <div class="row" id="p-rim"><label for="print_rim_width">Rim width (<i class="u"></i>)</label><div><input type="number" id="print_rim_width"></div></div>
+  <h3>Phasing holes</h3>
+  <div class="row"><span>Spacing</span><div>
+    <label><input type="radio" name="print_hole_layout" value="quarter"> A quarter lobe apart</label>
+    <label><input type="radio" name="print_hole_layout" value="even"> Evenly round</label></div></div>
+  <div class="row"><label for="print_holes">Number (0 = none)</label><div><input type="number" id="print_holes" min="0" max="72" step="1" data-digits="0"></div></div>
+  <div class="row"><label for="print_hole_circle">On circle (<i class="u"></i> across)</label><div><input type="number" id="print_hole_circle"></div></div>
+  <div class="row"><label for="print_hole_diameter">Hole diameter (<i class="u"></i>)</label><div><input type="number" id="print_hole_diameter"></div></div>
+  <div class="row"><label for="print_hole_centre">Centered at (degrees)</label><div><input type="number" id="print_hole_centre" min="0" max="359" step="15" data-digits="1"></div></div>
+  <h3>Mounting slots</h3>
+  <div class="row"><label for="print_slots">Number (0 = none)</label><div><input type="number" id="print_slots" min="0" max="12" step="1" data-digits="0"></div></div>
+  <div class="row"><label for="print_slot_circle">On circle (<i class="u"></i> across)</label><div><input type="number" id="print_slot_circle"></div></div>
+  <div class="row"><label for="print_slot_span">Span (degrees)</label><div><input type="number" id="print_slot_span" min="1" max="330" step="5" data-digits="1"></div></div>
+  <div class="row"><label for="print_slot_width">Width (<i class="u"></i>)</label><div><input type="number" id="print_slot_width"></div></div>
+  <div class="row solid"><label for="print_hole_allowance">Printed hole allowance (<i class="u"></i>)</label><div><input type="number" id="print_hole_allowance"></div></div>
+</form><div>
+  <canvas id="print" role="img" aria-label="The rosette, seen from the top"></canvas>
+  <div id="print-message" aria-live="polite"></div>
+</div></div>
+<div class="buttons"><button type="button" id="p-close">Close</button>
+  <button type="button" id="p-stl" class="main solid">Save STL (3D printing)...</button>
+  <button type="button" id="p-step" class="main solid">Save STEP (CAD, machining)...</button>
+  <button type="button" id="p-svg" class="main">Save SVG...</button></div></dialog>
+<dialog id="dialog"><h2 id="d-title"></h2><p id="d-text"></p><input type="text" id="d-name" aria-label="File name" hidden>
+  <p id="d-error" style="color:var(--warn)" hidden></p>
+  <div class="buttons"><button type="button" id="d-cancel">Cancel</button><button type="button" id="d-ok" class="main">OK</button></div></dialog>
+
+<script type="application/json" id="sources">@@SOURCES@@</script>
+<script type="text/plain" id="worker">
+// Runs Python away from the page, so a long working-out never locks it up.
+const HOME = "https://cdn.jsdelivr.net/pyodide/v@@PYODIDE@@/full/";
+let ready;
+async function start(sources) {
+  importScripts(HOME + "pyodide.js");
+  const py = await loadPyodide({ indexURL: HOME });
+  await py.loadPackage("numpy");
+  py.FS.mkdirTree("/rosetta");
+  for (const [name, text] of Object.entries(sources)) py.FS.writeFile("/rosetta/" + name, text);
+  py.runPython("import sys; sys.path.insert(0, '/rosetta'); import rosette_web");
+  return py;
+}
+onmessage = async (event) => {
+  const { id, name, args, sources } = event.data;
+  try {
+    if (sources) { ready = start(sources); await ready; postMessage({ id }); return; }
+    const py = await ready;
+    const call = py.pyimport("rosette_web").call;
+    const result = call(name, JSON.stringify(args));
+    const [text, arrays] = result.toJs();
+    result.destroy();
+    postMessage({ id, result: JSON.parse(text), arrays });
+  } catch (error) { postMessage({ id, error: String(error && error.message || error) }); }
+};
+</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const STORE = "rosetta-rosette-designer", MANUAL = "https://rosetta.colvintools.com/Rosetta_User_Manual/RosetteDesigner.html";
+const PREFIXES = ["", "wrap_", "pump_"];        // first, on the ellipse, pumping
+const NUMBERS = ["c_rpm", "passes", "depth_per_pass", "plunge_feed", "finish_pct", "spring_passes", "turns",
+  "preview_radius", "advance_x", "advance_z", "ellipse_a", "ellipse_b",
+  ...PREFIXES.flatMap((p) => [p + "lobes", p + "amplitude"])];
+const RADIOS = ["motion", "surface", "c_direction", "depth_mode", "radius_at"];
+const CHOICES = ["advance_x_dir", "advance_z_dir", ...PREFIXES.map((p) => p + "shape")];
+const TICKS = ["finish_pass", "deeper_plus", ...PREFIXES.map((p) => p + "invert")];
+const SPEEDS = { speed_x: "X", speed_z: "Z", speed_c: "C" };
+const PRINTS = ["print_diameter", "print_ratio", "print_thickness", "print_bore", "print_rim_width", "print_holes",
+  "print_hole_circle", "print_hole_diameter", "print_hole_centre", "print_slots", "print_slot_circle",
+  "print_slot_span", "print_slot_width", "print_hole_allowance"];
+const PRINT_RADIOS = ["print_axis", "print_diameter_at", "print_hole_layout"];
+let shown = null, drawings = {}, ranges = null, printRanges = null, printing = null;
+
+// ---------- Python, in its worker ----------
+const waiting = new Map();
+let worker, nextId = 1, busy = 0;
+function post(message) {
+  return new Promise((resolve, reject) => {
+    const id = nextId++;
+    waiting.set(id, { resolve, reject });
+    worker.postMessage({ id, ...message });
+  });
+}
+async function call(name, ...args) {
+  busy++;
+  const late = setTimeout(() => $("busy").classList.add("on"), 250);
+  try { return await post({ name, args }); }
+  finally { clearTimeout(late); if (!--busy) $("busy").classList.remove("on"); }
+}
+
+// ---------- the form ----------
+function radio(name) { return document.querySelector(`input[name=${name}]:checked`).value; }
+function setRadio(name, value) { document.querySelector(`input[name=${name}][value="${value}"]`).checked = true; }
+function num(id) {                      // the number in a box, within its range; null = not a number
+  const box = $(id), value = parseFloat(box.value);
+  if (!isFinite(value)) return null;
+  const low = box.min === "" ? -Infinity : +box.min, high = box.max === "" ? Infinity : +box.max;
+  return Math.min(Math.max(value, low), high);
+}
+// What a box shows for the design; a box still showing it, rounded, keeps the exact value.
+function valueOf(id) {
+  if (id in SPEEDS) return shown.speeds[SPEEDS[id]];
+  if (id.endsWith("phase")) return shown.rosettes[id.slice(0, -5)].phase;
+  return shown.design[id];
+}
+function exact(id, value) { return $(id).value === $(id).dataset.shown ? value : num(id); }
+function sizes() {
+  const found = {};
+  for (const id of ["profile", "cut"]) found[id] = [$(id).clientWidth, $(id).clientHeight];
+  if ($("printer").open) found.print = [$("print").clientWidth, $("print").clientHeight];
+  return found;
+}
+function readForm() {
+  const f = { speeds: {}, phases: {} };
+  for (const id of RADIOS) f[id] = radio(id);
+  f.c_direction = +f.c_direction;
+  for (const id of CHOICES) f[id] = $(id).value;
+  for (const id of TICKS) f[id] = $(id).checked;
+  for (const id of NUMBERS) f[id] = exact(id, valueOf(id));
+  for (const id in SPEEDS) f.speeds[SPEEDS[id]] = exact(id, valueOf(id));
+  for (const p of PREFIXES.slice(1)) f.phases[p] = exact(p + "phase", valueOf(p + "phase"));
+  return f;
+}
+function put(id, value) {               // leaves the box being typed in alone
+  const box = $(id);
+  const digits = box.dataset.digits;
+  const text = value === null || value === undefined ? "" : digits === undefined ? String(+(+value).toPrecision(8)) : String(+(+value).toFixed(+digits));
+  if (document.activeElement === box) return;
+  box.value = text; box.dataset.shown = text;
+}
+function setRange(box, range) {
+  [box.min, box.max, box.step] = range; box.dataset.digits = range[3];
+}
+function setRanges(units) {
+  for (const box of document.querySelectorAll("[data-range]")) setRange(box, ranges[units][box.dataset.range]);
+  for (const id in printRanges[units]) setRange($(id), printRanges[units][id]);
+  for (const i of document.querySelectorAll(".u")) i.textContent = units === "inch" ? "in" : "mm";
+}
+function markup(text) {                 // the Designer's Pango markup as HTML
+  return text.replace(/<span foreground=["']#c06000["']>/g, '<span class="warn">')
+    .replace(/<span foreground=["'](#[0-9a-f]{6})["']>/g, '<span style="color:$1">');
+}
+function remember() {
+  try { localStorage.setItem(STORE, JSON.stringify({ design: shown.design, speeds: shown.speeds })); } catch (e) { /* private window */ }
+}
+function show(answer, fromForm) {
+  shown = answer.result;
+  const d = shown.design;
+  keepDrawings(["profile", "cut"], answer);
+  setRanges(shown.units);
+  setRadio("units", shown.units);
+  for (const p of PREFIXES) {
+    const r = shown.rosettes[p], plain = d[p + "shape"] === "ellipse";
+    $(p + "rosette").hidden = !r.shown;
+    $(p + "heading").textContent = r.heading;
+    $(p + "lobes").min = $(p + "lobes").step = r.lobe_step;
+    for (const id of ["lobes", "amplitude", "invert"]) {
+      $(p + id).disabled = !r.waves;
+      $(p + id).closest(".row").hidden = plain;
+    }
+    if (p) {
+      const box = $(p + "phase"), deg = d[p + "phase_unit"] === "deg";
+      box.min = 0; box.max = r.phase_max; box.step = deg ? 0.5 : 5; box.dataset.digits = deg ? 2 : 1;
+      box.disabled = !r.waves; $(p + "phase_unit").value = d[p + "phase_unit"];
+    } else $("ellipse").hidden = !shown.ellipse;
+    if (p !== "wrap_") { $(p + "straight").disabled = !r.straight; $(p + "straight").closest(".row").hidden = d[p + "shape"] !== "polygon"; }
+  }
+  if (!fromForm) {
+    if (document.activeElement && document.activeElement.matches("#form input")) document.activeElement.blur();
+    for (const id of [...NUMBERS, ...Object.keys(SPEEDS)]) put(id, valueOf(id));
+    for (const id of RADIOS) setRadio(id, d[id]);
+    for (const id of CHOICES) $(id).value = d[id];
+    for (const id of TICKS) $(id).checked = d[id];
+  }
+  // These follow the shape: whole groups of lobes, and the phase in lobes.
+  for (const p of PREFIXES) { put(p + "lobes", d[p + "lobes"]); if (p) put(p + "phase", valueOf(p + "phase")); }
+  const passes = d.depth_mode === "passes";
+  for (const box of document.querySelectorAll(".p")) box.disabled = !passes;
+  $("finish_pct").disabled = !(passes && d.finish_pass); $("turns").disabled = passes;
+  $("preview_radius").disabled = !shown.sized;
+  for (const box of document.querySelectorAll("input[name=radius_at]")) box.disabled = !shown.sized;
+  $("info").innerHTML = markup(shown.info);
+  $("profile_title").innerHTML = markup(shown.profile_title); $("cut_title").innerHTML = markup(shown.cut_title);
+  if (shown.no_speeds.length) {
+    const p = document.createElement("div");
+    p.textContent = `The times don't allow for the Max Speed of ${shown.no_speeds.join(", ").replace(/, (?=[^,]*$)/, " or ")} - enter it under Your Machine.`;
+    $("info").append(p);
+  }
+  remember();
+}
+
+// Only the newest change is worked out, however fast they come.
+let changing = null, again = false;
+function changed() {
+  again = true;
+  if (!changing) changing = (async () => {
+    try { while (again) { again = false; show(await call("update", readForm()), true); } }
+    catch (e) { failed(e); }
+    finally { changing = null; }
+  })();
+  return changing;
+}
+let typing = null;
+function changedSoon() { clearTimeout(typing); typing = setTimeout(() => { typing = null; changed(); }, 400); }
+async function settled() { if (typing) { clearTimeout(typing); typing = null; changed(); } if (changing) await changing; }
+async function act(name, ...args) {     // a button that replaces the design
+  try {
+    await settled();
+    const answer = await call(name, ...args);
+    if (answer.result.error) { await message("Sorry", answer.result.error); return null; }
+    if (answer.result.design) show(answer);
+    return answer.result;
+  } catch (e) { failed(e); return null; }
+}
+function failed(error) {
+  $("status").hidden = false;
+  $("status").textContent = "Something went wrong: " + error.message.trim().split("\n").pop();
+  console.error(error);
+}
+
+// ---------- messages and files ----------
+function message(title, text, { ok = "OK", cancel = false, name = null, check = null } = {}) {
+  return new Promise((resolve) => {
+    const box = $("dialog");
+    $("d-title").textContent = title; $("d-text").textContent = text;
+    $("d-ok").textContent = ok; $("d-cancel").hidden = !cancel;
+    $("d-name").hidden = name === null; $("d-name").value = name || ""; $("d-error").hidden = true;
+    // Answered at once, not when the browser gets round to its "close" event.
+    const finish = (answer) => { box.onclose = null; if (box.open) box.close(); resolve(answer); };
+    $("d-cancel").onclick = () => finish(null);
+    $("d-ok").onclick = async () => {
+      const value = name === null ? true : $("d-name").value;
+      const error = check ? await check(value) : "";
+      if (error) { $("d-error").textContent = error; $("d-error").hidden = false; return; }
+      finish(value);
+    };
+    $("d-name").onkeydown = (e) => { if (e.key === "Enter") $("d-ok").click(); };
+    box.onclose = () => finish(null);      // Esc
+    box.showModal();
+  });
+}
+function download(name, data, type = "text/plain") {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([data], { type }));
+  link.download = name;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+}
+$("save").onclick = async () => {
+  const found = await act("suggest_name");
+  if (!found) return;
+  await message("Save G-code", "The program downloads to this computer. Copy it to Rosetta's gcode folder to run it.", {
+    ok: "Save", cancel: true, name: found.name,
+    check: async (name) => {
+      try {
+        const { result } = await call("save", name);
+        if (result.error) return result.error;
+        download(result.name, result.text);
+        return "";
+      } catch (e) { return e.message.trim().split("\n").pop(); }
+    } });
+};
+$("check").onclick = async () => {
+  const found = await act("check_circle");
+  if (!found) return;
+  download(found.name, found.text);
+  message("Check circle saved", `Downloaded as ${found.name}. ${found.message}`);
+};
+$("new").onclick = () => act("new");
+function picker(id, name) {
+  $(id).onchange = async () => {
+    const file = $(id).files[0];
+    if (file) await act(name, file.name, await file.text());
+    $(id).value = "";
+  };
+}
+picker("file", "open"); picker("settings", "machine");
+$("open").onclick = () => $("file").click();
+$("machine").onclick = () => $("settings").click();
+
+
+// ---------- form events ----------
+for (const box of document.querySelectorAll("input[name=units]")) box.onchange = () => act("set_units", box.value);
+$("form").addEventListener("input", (e) => {
+  if (e.target.name === "units" || e.target.id.endsWith("phase_unit")) return;
+  if (e.target.matches("input[type=number]")) changedSoon(); else changed();
+});
+// Leaving a box puts back the value in use, e.g. after one out of range.
+$("form").addEventListener("focusout", async (e) => {
+  const box = e.target;
+  if (!box.matches("input[type=number]") || !shown) return;
+  await settled();
+  if (document.activeElement !== box) put(box.id, valueOf(box.id));
+});
+
+// ---------- Save for 3D Printing, Save as SVG ----------
+function showPrint(answer, fromForm) {
+  printing = answer.result;
+  shown.design = printing.design; remember();
+  keepDrawings(["print"], answer);
+  const d = printing.print;
+  $("p-title").textContent = printing.svg ? "Save as SVG" : "Save for 3D Printing";
+  for (const item of document.querySelectorAll("#printer .solid")) item.hidden = printing.svg;
+  $("p-svg").hidden = !printing.svg; $("p-axis").hidden = !printing.both; $("p-rim").hidden = !printing.pump;
+  for (const box of document.querySelectorAll("input[name=print_diameter_at]")) box.disabled = printing.pump;
+  if (!fromForm && document.activeElement && document.activeElement.matches("#p-form input")) document.activeElement.blur();
+  for (const id of PRINTS) put(id, d[id]);
+  setRadio("print_axis", printing.axis); setRadio("print_diameter_at", d.print_diameter_at);
+  setRadio("print_hole_layout", d.print_hole_layout); $("print_machine").value = d.print_machine;
+  $("print-message").innerHTML = markup(printing.message);
+  for (const id of ["p-stl", "p-step", "p-svg"]) $(id).disabled = !printing.can_save;
+}
+let printTyping = null, printChanging = Promise.resolve();
+function printChanged() {
+  clearTimeout(printTyping); printTyping = null;
+  printChanging = printChanging.then(async () => {
+    const values = { print_machine: $("print_machine").value };
+    for (const id of PRINTS) values[id] = exact(id, printing.print[id]);
+    for (const id of PRINT_RADIOS) values[id] = radio(id);
+    if (!printing.both) delete values.print_axis;
+    showPrint(await call("print_change", values, sizes()), true);
+  }).catch(failed);
+  return printChanging;
+}
+async function printSettled() { if (printTyping) printChanged(); await printChanging; }
+$("p-form").addEventListener("input", (e) => {
+  if (!e.target.matches("input[type=number]")) { printChanged(); return; }
+  clearTimeout(printTyping); printTyping = setTimeout(printChanged, 400);
+});
+$("p-form").addEventListener("focusout", async (e) => {
+  const box = e.target;
+  if (!box.matches("input[type=number]") || !printing) return;
+  await printSettled();
+  if (document.activeElement !== box) put(box.id, printing.print[box.id]);
+});
+async function openPrinter(svg) {
+  try {
+    await settled();
+    const answer = await call("print_open", svg);
+    if (answer.result.error) { await message("An SVG can't show a pumping rosette", answer.result.error); return; }
+    showPrint(answer);
+    $("printer").showModal();
+    showPrint(await call("print_change", {}, sizes()));       // drawn at its size on the page
+  } catch (e) { failed(e); }
+}
+$("print3d").onclick = () => openPrinter(false);
+$("svg").onclick = () => openPrinter(true);
+$("p-close").onclick = async () => { await printSettled(); $("printer").close(); };
+$("printer").addEventListener("cancel", async (e) => { e.preventDefault(); $("p-close").click(); });
+for (const kind of ["stl", "step", "svg"]) $("p-" + kind).onclick = async () => {
+  try {
+    await printSettled();
+    if (!printing.can_save) return;
+    const { result } = await call("print_name", kind);
+    let done = null;
+    await message("Save " + kind.toUpperCase(), "The file downloads to this computer.", {
+      ok: "Save", cancel: true, name: result.name,
+      check: async (name) => {
+        try {
+          const saved = await call("print_save", kind, name);
+          if (saved.result.error) return saved.result.error;
+          download(saved.result.name, saved.arrays[0], kind === "svg" ? "image/svg+xml" : "application/octet-stream");
+          done = saved.result;
+          return "";
+        } catch (e) { return e.message.trim().split("\n").pop(); }
+      } });
+    if (done) await message("Rosette saved", `Downloaded as ${done.name}. ${done.message}`);
+  } catch (e) { failed(e); }
+};
+
+// ---------- drawings: the Designer's own, played back (Recorder in rosette_web.py) ----------
+function keepDrawings(ids, answer) {
+  ids.forEach((id, i) => { drawings[id] = { ops: answer.arrays[i], texts: answer.result.texts[i] }; play(id); });
+}
+function play(id) {
+  const c = $(id), scale = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (!drawings[id] || !w) return;
+  c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+  const g = c.getContext("2d"), { ops, texts } = drawings[id];
+  g.setTransform(scale, 0, 0, scale, 0, 0); g.lineJoin = "round"; g.beginPath();
+  for (let i = 0; i < ops.length;) switch (ops[i++]) {
+    case 0: g.strokeStyle = g.fillStyle = `rgb(${ops[i++] * 255},${ops[i++] * 255},${ops[i++] * 255})`; break;
+    case 1: g.lineWidth = ops[i++]; break;
+    case 2: g.moveTo(ops[i++], ops[i++]); break;
+    case 3: g.lineTo(ops[i++], ops[i++]); break;
+    case 4: g.arc(ops[i++], ops[i++], ops[i++], ops[i++], ops[i++]); break;
+    case 5: g.arc(ops[i++], ops[i++], ops[i++], ops[i++], ops[i++], true); break;
+    case 6: g.stroke(); g.beginPath(); break;
+    case 7: g.fill(); g.beginPath(); break;
+    case 8: g.closePath(); break;
+    case 9: g.rect(ops[i++], ops[i++], ops[i++], ops[i++]); break;
+    case 10: {
+      const x = ops[i++], y = ops[i++], text = texts[ops[i++]], size = ops[i++], fill = g.fillStyle;
+      g.font = `${Math.max(size, 12)}px Georgia, serif`; g.fillStyle = "#333"; g.fillText(text, Math.min(x, w - g.measureText(text).width - 3), y); g.fillStyle = fill;
+      break;
+    }
+    case 11: g.lineCap = ["butt", "round", "square"][ops[i++]]; break;
+    case 12: g.beginPath(); break;
+    case 13: g.fillRect(0, 0, w, h); break;
+    default: throw new Error("Unknown drawing code");
+  }
+}
+let resizing = null;
+new ResizeObserver(() => {
+  if (!shown) return;
+  clearTimeout(resizing);
+  resizing = setTimeout(async () => {
+    try { keepDrawings(["profile", "cut"], await call("resize", sizes())); } catch (e) { failed(e); }
+  }, 150);
+}).observe($("cut"));
+
+// ---------- start ----------
+function rosetteForm(p) {
+  const on = p === "wrap_" ? "On the ellipse: " : p === "pump_" ? "Pumping: " : "";
+  const row = (id, label, inner) => `<div class="row"><label for="${p + id}">${label}</label><div>${inner}</div></div>`;
+  return `<div id="${p}rosette"><h3 class="rosette" id="${p}heading"></h3>` +
+    row("shape", "Shape", `<select id="${p}shape" aria-label="${on}Shape"></select>`) +
+    row("lobes", "Lobes", `<input type="number" id="${p}lobes" max="360" data-digits="0" aria-label="${on}Lobes">`) +
+    row("amplitude", 'Amplitude (<i class="u"></i>)', `<input type="number" id="${p}amplitude" data-range="amplitude" aria-label="${on}Amplitude">`) +
+    (p ? "" : `<div id="ellipse">` +
+      row("ellipse_a", 'A (<i class="u"></i>)', `<input type="number" id="ellipse_a" data-range="ellipse"> half its length`) +
+      row("ellipse_b", 'B (<i class="u"></i>)', `<input type="number" id="ellipse_b" data-range="ellipse"> half its width`) + `</div>`) +
+    (p === "wrap_" ? "" : `<div class="row"><span></span><div><button type="button" id="${p}straight">Straight sides</button></div></div>`) +
+    (p ? row("phase", "Phase", `<input type="number" id="${p}phase" aria-label="${on}Phase">
+      <select id="${p}phase_unit" aria-label="${on}Phase unit"><option value="lobe">% of a lobe</option><option value="deg">degrees</option></select>`) : "") +
+    row("invert", "Invert", `<input type="checkbox" id="${p}invert" aria-label="${on}Invert">`) + `</div>`;
+}
+(async () => {
+  try {
+    worker = new Worker(URL.createObjectURL(new Blob([$("worker").textContent], { type: "text/javascript" })));
+    worker.onmessage = ({ data }) => {
+      const w = waiting.get(data.id); waiting.delete(data.id);
+      if (data.error) w.reject(new Error(data.error)); else w.resolve(data);
+    };
+    worker.onerror = (e) => { for (const w of waiting.values()) w.reject(new Error(e.message || "the browser stopped it")); waiting.clear(); };
+    await post({ sources: JSON.parse($("sources").textContent) });
+    let saved = "";
+    try { saved = localStorage.getItem(STORE) || ""; } catch (e) { /* private window */ }
+    const first = await call("start", saved, sizes()), r = first.result;
+    ranges = r.ranges; printRanges = r.print_ranges;
+    $("rosettes").innerHTML = PREFIXES.map(rosetteForm).join("");
+    for (const p of PREFIXES) {
+      for (const [id, name] of r.shapes[p]) $(p + "shape").add(new Option(name, id));
+      if (p) $(p + "phase_unit").onchange = (e) => act("phase_unit", p, e.target.value);
+      if (p !== "wrap_") $(p + "straight").onclick = () => act("straight", p);
+    }
+    for (const [id, name] of r.machines) $("print_machine").add(new Option(name, id));
+    for (const note of r.notes) {
+      const h = document.createElement("h3"), p = document.createElement("p"), a = document.createElement("a");
+      h.textContent = note.heading; p.textContent = note.text;
+      a.href = MANUAL + "#" + note.anchor;
+      a.target = "_blank"; a.rel = "noopener"; a.textContent = "User Manual: " + note.heading;
+      $("notes").append(h, p, a);
+    }
+    $("fields").disabled = false;
+    for (const id of ["new", "open", "save", "check", "print3d", "svg"]) $(id).disabled = false;
+    show(first);
+    $("status").hidden = true;
+  } catch (e) {
+    failed(e);
+    $("status").textContent = "The Designer couldn't start. It needs the Internet to fetch Python (from cdn.jsdelivr.net) and an up-to-date browser. (" + e.message.trim().split("\n").pop() + ")";
+  }
+})();
+</script>
+</body>
+</html>

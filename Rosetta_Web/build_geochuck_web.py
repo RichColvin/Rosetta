@@ -19,6 +19,7 @@
 #
 # Version
 #   0.1 - 27 December 2026 - first trial
+#   0.2 - 29 December 2026 - build() shared with build_rosette_web.py
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 # MIT/X Consortium License - see Rosetta_Display/rosetta_geochuck.py.
@@ -50,17 +51,23 @@ def b64(*path):
         return base64.b64encode(f.read()).decode("ascii")
 
 
-def main():
+def build(template, sources, output):
+    """Puts the sources, fonts and logo into the template's @@...@@ marks
+    (also used by build_rosette_web.py)."""
     version = re.search(r">(O/S [^<]+)</property>", text(os.path.join(DISPLAY, "Rosetta_Panel_v1.ui"))).group(1)
-    sources = json.dumps({os.path.basename(p): text(p) for p in SOURCES}).replace("<", "\\u003c")
+    sources = json.dumps({os.path.basename(p): text(p) for p in sources}).replace("<", "\\u003c")
     values = {"PYODIDE": PYODIDE, "VERSION": version, "LOGO": b64("Images", "RosettaLogo-White.png"),
               "CASLON": b64("fonts", "LibreCaslonText.woff2"),
               "BASKERVILLE": b64("fonts", "LibreBaskerville.ttf"), "SOURCES": sources}
-    page = re.sub(r"@@([A-Z]+)@@", lambda m: values[m.group(1)], text(os.path.join(HERE, "geochuck_web.html"))
+    page = re.sub(r"@@([A-Z]+)@@", lambda m: values[m.group(1)], text(os.path.join(HERE, template))
                   .replace("@@...@@", "@@"))
-    with open(OUTPUT, "w", encoding="utf-8") as f:
+    with open(output, "w", encoding="utf-8") as f:
         f.write(page)
-    print("Made %s, %d KB" % (os.path.relpath(OUTPUT, REPO), os.path.getsize(OUTPUT) // 1024))
+    print("Made %s, %d KB" % (os.path.relpath(output, REPO), os.path.getsize(output) // 1024))
+
+
+def main():
+    build("geochuck_web.html", SOURCES, OUTPUT)
 
 
 if __name__ == "__main__":
