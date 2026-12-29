@@ -43,6 +43,10 @@
 #       A program with no Compatibility line gets DEFAULT_COMPATIBILITY.
 #     - G-code Library contents page: " - ver x.x" beside each link to a
 #       program's page (<span class="program-ver">).
+#   It also rebuilds the two Designers' web pages (Rosetta_Web/), so
+#   they have this version and its Designer code, and copies them into
+#   the website's repo (Rosetta-Website, when it is beside this one, as
+#   on Rich's Mac) - commit and push that repo to put them online.
 #   Running it twice changes nothing the second time. Standard library
 #   only, so it runs on the Pi or a Mac.
 #
@@ -59,6 +63,7 @@
 #         Compatibility (from the .ngc file's header), and the library's
 #         header shows the date of its newest program, not the O/S;
 #         its contents page shows each program's version beside its link
+#   1.5 - 29 December 2026 - rebuilds the Designers' web pages too
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -70,6 +75,8 @@ import html
 import json
 import os
 import re
+import shutil
+import sys
 from html.parser import HTMLParser
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,6 +84,8 @@ MANUALS = (("Rosetta_User_Manual", "User Manual"),
            ("Rosetta_Gcode_Library", "G-code Library"))
 PANEL_UI = os.path.join(REPO, "Rosetta_Display", "Rosetta_Panel_v1.ui")
 LIBRARY = "Rosetta_Gcode_Library"
+WEB = os.path.join(REPO, "Rosetta_Web")
+WEBSITE = os.path.join(os.path.dirname(REPO), "Rosetta-Website")
 DEFAULT_COMPATIBILITY = "No issues with any version of Rosetta have been identified."
 
 # The system's name, shown in its logo's font (rosetta-docs.css, class
@@ -261,6 +270,27 @@ def replace_block(text, marker, new):
     return None
 
 
+def designer_pages():
+    '''Rebuilds the Designers' web pages and copies them to the website's repo.'''
+    sys.path.insert(0, WEB)
+    import build_geochuck_web
+    import build_rosette_web
+    for page, folder in ((build_geochuck_web, "GeometricChuckDesigner"),
+                         (build_rosette_web, "RosetteDesigner")):
+        page.main()
+        if not os.path.isdir(WEBSITE):
+            print("  Rosetta-Website isn't beside this repo - not copied to the website.")
+            continue
+        target = os.path.join(WEBSITE, folder, "index.html")
+        old = open(target, "rb").read() if os.path.exists(target) else None
+        if open(page.OUTPUT, "rb").read() == old:
+            print("  %s: the website's copy is already the same." % folder)
+        else:
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copyfile(page.OUTPUT, target)
+            print("  %s: copied to Rosetta-Website - commit and push it to put it online." % folder)
+
+
 def main():
     labels = {"Rosetta_User_Manual": version()}
     labels[LIBRARY] = stamp_library()
@@ -317,6 +347,7 @@ def main():
               % (folder, len(pages), len(order), len(js) // 1024))
     print("Version line:", labels["Rosetta_User_Manual"] or "(not found)")
     print("G-code Library line:", labels[LIBRARY] or "(no program versions found)")
+    designer_pages()
 
 
 if __name__ == "__main__":

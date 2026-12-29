@@ -31,6 +31,12 @@ from build_geochuck_web import DISPLAY, HERE, build
 SOURCES = [os.path.join(DISPLAY, name) for name in (
     "rosetta_rosettes.py", "rosetta_rosette_3d.py", "Rosetta_Rosette_Designer.py")]
 SOURCES.append(os.path.join(HERE, "rosette_web.py"))
+OUTPUT = os.path.join(HERE, "Rosetta-Rosette-Designer.html")
+
+
+def main():
+    build("rosette_web.html", SOURCES, OUTPUT)
+
 
 if __name__ == "__main__":
-    build("rosette_web.html", SOURCES, os.path.join(HERE, "Rosetta-Rosette-Designer.html"))
+    main()
