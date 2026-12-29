@@ -19,7 +19,8 @@
 #
 # Version
 #   0.1 - 27 December 2026 - first trial
-#   0.2 - 29 December 2026 - build() shared with build_rosette_web.py
+#   0.2 - 29 December 2026 - build() shared with build_rosette_web.py;
+#         the tab icon is the dark logo, as the manuals'
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 # MIT/X Consortium License - see Rosetta_Display/rosetta_geochuck.py.
@@ -57,6 +58,7 @@ def build(template, sources, output):
     version = re.search(r">(O/S [^<]+)</property>", text(os.path.join(DISPLAY, "Rosetta_Panel_v1.ui"))).group(1)
     sources = json.dumps({os.path.basename(p): text(p) for p in sources}).replace("<", "\\u003c")
     values = {"PYODIDE": PYODIDE, "VERSION": version, "LOGO": b64("Images", "RosettaLogo-White.png"),
+              "ICON": b64("Images", "RosettaLogo.png"),      # the browser tab's, as the manuals
               "CASLON": b64("fonts", "LibreCaslonText.woff2"),
               "BASKERVILLE": b64("fonts", "LibreBaskerville.ttf"), "SOURCES": sources}
     page = re.sub(r"@@([A-Z]+)@@", lambda m: values[m.group(1)], text(os.path.join(HERE, template))
