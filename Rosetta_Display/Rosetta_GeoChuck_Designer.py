@@ -67,6 +67,8 @@
 #   1.7 - 25 December 2026 - marked beta (BETA_NOTE) in the window
 #         title and header: released at the 15 March 2027 launch as
 #         still in development while Roy Lindley checks its G-code
+#   1.8 - 29 December 2026 - BETA_WHY: why it's still beta, shown by
+#         the web page (Rosetta_Web/) when its Beta box is clicked
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -144,6 +146,15 @@ BETA_NOTE = "Beta - still in development"
 BETA_TOOLTIP = ("The Geometric Chuck Designer is still in development: the G-code it makes is "
                 "still being checked. Try a pattern on a paper chuck or scrap before good work, "
                 "and tell us what you find on the Rosetta forum.")
+# (heading, text) - only the web page shows this so far (geochuck_web.html).
+BETA_WHY = ("Why is this still in beta?",
+            "The Geometric Chuck Designer draws patterns and writes the G-code to cut them. The patterns "
+            "we have cut on paper chucks so far have looked right, but we are still checking, with Roy "
+            "Lindley, that every detail of the G-code is correct.\n\n"
+            "Until then, please try each pattern on a paper chuck or a piece of scrap before cutting good "
+            "work.\n\n"
+            "You can help. Tell us on the Rosetta forum what you cut, the settings you used and whether it "
+            "came out as drawn. We will take the beta label off once the checking is finished.")
 BETA_COLOUR = "#c64600"
 NO_CHECK_CIRCLE = "Every circle's radius is 0 - there is no pattern, so no start radius to check."
 # Held (flock) by the copy that's open, with its process id - see

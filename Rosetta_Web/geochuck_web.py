@@ -19,6 +19,7 @@
 #
 # Version
 #   0.1 - 27 December 2026 - first trial
+#   0.2 - 29 December 2026 - the Beta box opens BETA_WHY
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 # MIT/X Consortium License - see rosetta_geochuck.py.
@@ -36,7 +37,7 @@ import rosetta_geochuck as gc
 
 rr = gc.rr
 
-CONSTANTS = ("MADE_BY", "BETA_NOTE", "BETA_TOOLTIP", "NO_CHECK_CIRCLE", "LENGTH_KEYS", "FEED_KEYS",
+CONSTANTS = ("MADE_BY", "BETA_NOTE", "BETA_TOOLTIP", "BETA_WHY", "NO_CHECK_CIRCLE", "LENGTH_KEYS", "FEED_KEYS",
              "PATTERN_KEYS", "V_LIMIT", "RANGES", "NOTES")
 METHODS = ("_convert", "_path", "_update_info", "_number", "_duration", "_axis_limit",
            "_check_circle_values")
@@ -112,7 +113,7 @@ class Designer:
         self.design = self._good = design
         figures = sorted(gc.bazley_index())
         return dict(self._shown(), presets=[name for name, _ in gc.PRESETS], notes=notes(),
-                    ranges=D["RANGES"], beta=D["BETA_NOTE"], beta_tip=D["BETA_TOOLTIP"],
+                    ranges=D["RANGES"], beta=D["BETA_NOTE"], beta_tip=D["BETA_TOOLTIP"], beta_why=D["BETA_WHY"],
                     stages=gc.STAGES,
                     figures=[figures[0], figures[-1]] if figures else [1, 1])
 

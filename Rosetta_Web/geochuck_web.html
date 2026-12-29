@@ -27,7 +27,9 @@ header { background: var(--navy); color: #fff; padding: 10px 20px; display: flex
 header img { width: 44px; height: 44px; }
 header h1 { font-size: 23px; line-height: 1.2; margin: 0; font-weight: 600; }
 header .version { font-size: 13px; font-style: italic; opacity: .8; }
-header .beta { background: var(--note); color: #000; border-radius: 4px; padding: 3px 10px; font-size: 14px; }
+header .beta { background: var(--note); color: #000; border: 0; border-radius: 4px; padding: 3px 10px; font-size: 14px; }
+header .beta:hover:not(:disabled) { background: #ffe672; }
+header .beta u { font-weight: 700; }
 header a { color: #fff; margin-left: auto; }
 .layout { display: grid; grid-template-columns: 410px minmax(0, 1fr); gap: 22px; padding: 16px 20px; align-items: start; }
 h2 { color: var(--navy); font-size: 18px; margin: 18px 0 6px; border-bottom: 1px solid var(--rule); }
@@ -89,7 +91,7 @@ dialog input[type=text] { width: 100%; }
   <img src="data:image/png;base64,@@LOGO@@" alt="">
   <div><h1><span class="rosetta">Rosetta</span> Geometric Chuck Designer</h1>
   <div class="version">@@VERSION@@</div></div>
-  <span class="beta" id="beta">Beta - still in development</span>
+  <button type="button" class="beta" id="beta" aria-haspopup="dialog" disabled>Beta - still in development</button>
   <a href="https://rosetta.colvintools.com/Rosetta_User_Manual/GeometricChuckDesigner.html" target="_blank" rel="noopener">User Manual</a>
 </header>
 <div id="status" role="status">Starting - the first time takes a little while, since your browser has to fetch Python...</div>
@@ -177,7 +179,7 @@ Copyright &copy; 2026-2027 Colvin Tools and Brainwave Embedded. Runs on <a href=
 
 <input type="file" id="file" accept=".ngc,.NGC,.txt" hidden>
 <input type="file" id="settings" accept=".ini" hidden>
-<dialog id="dialog"><h2 id="d-title"></h2><p id="d-text"></p><input type="text" id="d-name" aria-label="File name" hidden>
+<dialog id="dialog"><h2 id="d-title"></h2><p id="d-text"></p><p id="d-forum" hidden><a href="https://colvintools.com/Rosetta/Forum/index.php" target="_blank" rel="noopener"><span class="rosetta">Rosetta</span> forum</a></p><input type="text" id="d-name" aria-label="File name" hidden>
   <p id="d-error" style="color:var(--warn)" hidden></p>
   <div class="buttons"><button type="button" id="d-cancel">Cancel</button><button type="button" id="d-ok" class="main">OK</button></div></dialog>
 
@@ -335,11 +337,11 @@ function failed(error) {
 }
 
 // ---------- messages and files ----------
-function message(title, text, { ok = "OK", cancel = false, name = null, check = null } = {}) {
+function message(title, text, { ok = "OK", cancel = false, name = null, check = null, forum = false } = {}) {
   return new Promise((resolve) => {
     const box = $("dialog");
     $("d-title").textContent = title; $("d-text").textContent = text;
-    $("d-ok").textContent = ok; $("d-cancel").hidden = !cancel;
+    $("d-ok").textContent = ok; $("d-cancel").hidden = !cancel; $("d-forum").hidden = !forum;
     $("d-name").hidden = name === null; $("d-name").value = name || ""; $("d-error").hidden = true;
     // Answered at once, not when the browser gets round to its "close" event.
     const finish = (answer) => { box.onclose = null; if (box.open) box.close(); resolve(answer); };
@@ -495,7 +497,9 @@ new ResizeObserver(() => { if (shown) draw(); }).observe($("pattern"));
     try { saved = localStorage.getItem(STORE) || ""; } catch (e) { /* private window */ }
     const first = await call("start", saved), r = first.result;
     ranges = r.ranges; STAGES = r.stages;
-    $("beta").textContent = r.beta; $("beta").title = r.beta_tip; $("beta").hidden = !r.beta;
+    $("beta").innerHTML = "<span></span>: <u>why?</u>"; $("beta").firstChild.textContent = r.beta;
+    $("beta").title = r.beta_tip; $("beta").hidden = !r.beta; $("beta").disabled = false;
+    $("beta").onclick = () => message(r.beta_why[0], r.beta_why[1], { ok: "Close", forum: true });
     $("figure").min = r.figures[0]; $("figure").max = r.figures[1];
     r.presets.forEach((name, i) => $("preset").add(new Option(name, i)));
     $("stages").innerHTML = `<span></span><i>r (<i class="u"></i>)</i><i>k</i><i>Phase (deg)</i>` +
