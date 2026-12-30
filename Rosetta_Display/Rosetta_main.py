@@ -57,7 +57,8 @@
 #          0.1 deg (7 div fell 0.2 deg short of a turn), Sp0 too;
 #          deg / div list for the spindles
 #   1.12 - 30 December 2026 - Threading: Pause / Continue and Pause
-#          After Pass; Return to Start works while a cut is paused
+#          After Pass; Return to Start works while a cut is paused;
+#          index arrows gray out for an axis not in use
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -281,6 +282,7 @@ _ACTIVE_ROLES_AT_STARTUP = {
 AXIS_ROW_FIELDS = (
     "_Letter", "_ENA", "_Feed", "_Feed_UOM", "_Comment",
     "_Idx_Dist", "_Idx_Count", "_IdxDist_UOM", "_Idx_Unit",
+    "_Idx_Plus", "_Idx_Minus",
     # Sync Move tab.
     "_Sync_Dist_Box", "_Sync_Dist_UOM", "_Sync_Unit", "_Sync_Rev", "_Sync_Fwd",
 )

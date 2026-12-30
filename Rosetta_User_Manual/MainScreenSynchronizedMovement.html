@@ -70,7 +70,7 @@
 </td></tr></table>
 <p>On this page, the axis letters are colored to assist the user.  (Note: LinuxCNC does not allow for a Y axis when running as a lathe.)
 </p>
-<p class="vspace">Every axis has a row of controls on the user screens, but only the <a href="AxisSelection.html">axes selected for use</a> can be operated - the others are grayed out.  For example, in the screen shown below, the user has selected to use the X, Z, U, V, W, and C axes, so the A and B rows are grayed out.
+<p class="vspace">Every axis has a row of controls on the user screens, but only the <a href="AxisSelection.html">axes selected for use</a> can be operated - the others are grayed out.  For example, in the screen shown below, the user has selected to use the X, Z, W, A, B, and C axes, so the U and V rows are grayed out.
 </p>
 <p class="vspace">The table at the bottom of the user screen titled, <span style="color: #191970;"> Axis Assignments</span>, shows the current axis assignments.  It is updated the next time <span class="rosetta">Rosetta</span> is started after the selected axes are changed.
 </p>
@@ -115,18 +115,14 @@ With LinuxCNC, synchronized motion of the spindles cannot be achieved using Sp0 
 <p class="vspace">Note:  all the selected axes start and finish together.  The move takes as long as whichever axis needs the most time at its own feed rate, so no axis moves faster than the feed rate you set for it.
 </p></td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
 </td></tr><tr><td style="vertical-align: top; text-align: center;" valign="top"> 3
-</td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> The axes must be selected. In the picture above, the blue tick boxes indicate that the X, Z, &amp; C axes have been selected for use.
+</td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> The axes must be selected. In the picture above, the blue tick boxes indicate that the A, B, &amp; C axes have been selected for use.
 <p class="vspace">If an axis is ENAbled but not selected, then it will simply not run.
 </p></td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
 </td></tr><tr><td style="vertical-align: top; text-align: center;" valign="top"> 4
 </td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> The distance to move the axis must be a non-zero, positive number.  For A, B, and C, also choose <strong>deg</strong>, <strong>div</strong> or <strong>rev</strong> (see <a href="#AngularAxes">Angular Axes</a> above).
 </td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
 </td></tr><tr><td style="vertical-align: top; text-align: center;" valign="top"> 5
-</td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> A direction of movement for the axis must be selected.  In the picture above, 
-<ul><li>X is to move in the reverse direction.
-</li><li>Z is to move in the forward direction.
-</li><li>C is to move in the forward direction.
-</li></ul></td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
+</td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> A direction of movement for the axis must be selected.  In the picture above, A, B, and C are all to move in the forward direction.</td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
 </td></tr><tr><td style="vertical-align: top; text-align: center;" valign="top"> 6
 </td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> To initiate the movement, click on the <strong>Sync Move</strong> button below the axis distance fields.  
 <p class="vspace">To stop the movement part way, click on the <strong>Pause</strong> button (see <a href="#Pause">Pausing a Sync Move</a> below).
