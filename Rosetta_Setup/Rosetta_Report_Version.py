@@ -55,6 +55,8 @@
 #   1.3 - 04 November 2026 - REPORT_URL moved to rosetta.colvintools.com
 #   1.4 - 13 November 2026 - reports the Pi's highest temperature and
 #         undervoltage events since the last report
+#   1.5 - 30 December 2026 - reports the microSD card's total writes and
+#         recorded errors, with a level (ok / warning / alarm)
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -88,6 +90,17 @@ HARDWARE_ID_PATHS = (
 # the time since the one before.
 PI_HEALTH_PATH = os.path.expanduser("~/.config/Rosetta/pi_health.json")
 PI_TEMP_PATH = "/sys/class/thermal/thermal_zone0/temp"
+
+# The microSD card's health (30 December 2026). A card doesn't say how
+# worn it is or which sectors are bad - its own controller hides both -
+# so these are the figures Linux keeps in the card's file system: the
+# total ever written to it, and the errors it has found on it. Both stay
+# with the card through restarts, and start again when a card is
+# re-imaged. The write limits are in whole-card rewrites (total written /
+# the card's size): cautious, chosen by us - card makers rarely publish
+# one. Any recorded error is an alarm.
+CARD_REWRITES_WARNING = 100
+CARD_REWRITES_ALARM = 300
 
 REPORT_URL = "https://rosetta.colvintools.com/Support/reb_report.php"
 REPORT_TIMEOUT_SECONDS = 10
@@ -168,6 +181,68 @@ def read_pi_health():
     }
 
 
+def _read_number(path):
+    try:
+        with open(path) as f:
+            return int(f.read().strip())
+    except (OSError, ValueError):
+        return None
+
+
+def card_level(rewrites, errors):
+    '''"ok", "warning" or "alarm"; "" when there are no figures.'''
+    if errors or (rewrites is not None and rewrites >= CARD_REWRITES_ALARM):
+        return "alarm"
+    if rewrites is not None and rewrites >= CARD_REWRITES_WARNING:
+        return "warning"
+    if rewrites is None and errors is None:
+        return ""
+    return "ok"
+
+
+def read_card_health():
+    '''
+    The figures for the card (or SSD) the system runs from, as report
+    fields; None where Linux doesn't give one.
+    '''
+    device = os.stat("/").st_dev
+    block = os.path.realpath("/sys/dev/block/%d:%d" % (os.major(device), os.minor(device)))
+    ext4 = os.path.join("/sys/fs/ext4", os.path.basename(block))
+    disk = os.path.dirname(block) if os.path.exists(os.path.join(block, "partition")) else block
+    sectors = _read_number(os.path.join(disk, "size"))
+    written_kb = _read_number(os.path.join(ext4, "lifetime_write_kbytes"))
+    errors = _read_number(os.path.join(ext4, "errors_count"))
+    last = _read_number(os.path.join(ext4, "last_error_time"))
+    size_gb = round(sectors * 512 / 1e9, 1) if sectors else None
+    written_gb = round(written_kb * 1024 / 1e9, 1) if written_kb is not None else None
+    rewrites = round(written_gb / size_gb, 1) if size_gb and written_gb is not None else None
+    return {
+        "card_written_gb": written_gb,
+        "card_size_gb": size_gb,
+        "card_rewrites": rewrites,
+        "card_errors": errors,
+        "card_last_error_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(last)) if last else "",
+        "card_level": card_level(rewrites, errors),
+    }
+
+
+def print_card_health(report):
+    '''Tells whoever is running the update when the card needs attention.'''
+    if report["card_level"] not in ("warning", "alarm"):
+        return
+    print("")
+    if report["card_errors"]:
+        print("*** THIS MACHINE'S microSD CARD HAS ERRORS ***")
+        print("Linux has recorded " + str(report["card_errors"]) + " error(s) on it, the last on "
+              + (report["card_last_error_at"] or "an unknown date") + ".")
+        print("Back up to USB now (Applications > Rosetta), then contact support.")
+    else:
+        print("*** THIS MACHINE'S microSD CARD HAS HAD A LOT OF USE ***")
+        print("The whole card has been rewritten about " + str(report["card_rewrites"]) + " times.")
+        print("Back up to USB, and plan to replace the card.")
+    print("")
+
+
 def clear_pi_health():
     try:
         os.remove(PI_HEALTH_PATH)
@@ -187,6 +262,7 @@ def build_report():
         "reported_at": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
     report.update(read_pi_health())
+    report.update(read_card_health())
     return report
 
 
@@ -216,7 +292,9 @@ def send_report(report):
 
 def report_version():
     try:
-        send_report(build_report())
+        report = build_report()
+        send_report(report)
+        print_card_health(report)
         # Logged locally by send_report whether or not it reached the
         # server, so the record can start afresh.
         clear_pi_health()
