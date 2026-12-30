@@ -56,6 +56,8 @@
 #          Indexing and Sync Move; index moves no longer rounded to
 #          0.1 deg (7 div fell 0.2 deg short of a turn), Sp0 too;
 #          deg / div list for the spindles
+#   1.12 - 30 December 2026 - Threading: Pause / Continue and Pause
+#          After Pass; Return to Start works while a cut is paused
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -448,6 +450,10 @@ THREAD_KIND_PASS = 1
 THREAD_KIND_FINAL = 2
 THREAD_KIND_SPRING = 3
 THREAD_KIND_CHAMFER = 4     # pass number 1 = at the start, 2 = at the finish
+THREAD_KIND_PAUSED_CHAMFER = 5  # Pause After Pass, after the finish chamfer
+THREAD_KIND_PAUSED_SPRING = 6   # after a spring pass
+THREAD_KIND_PAUSED_PASS = 7     # after any other pass
+THREAD_KINDS_PAUSED = (THREAD_KIND_PAUSED_CHAMFER, THREAD_KIND_PAUSED_SPRING, THREAD_KIND_PAUSED_PASS)
 THREAD_KIND_INDEX = 8
 THREAD_KIND_DONE = 9
 
@@ -1353,7 +1359,7 @@ class HandlerClass:
                     # the color - otherwise it would revert to plain text
                     # the moment this runs.
                     axis_label.set_markup(
-                        '<span foreground="' + color + '" font_desc="DejaVu Serif 24" weight="bold">'
+                        '<span foreground="' + color + '" font_desc="DejaVu Serif 18" weight="bold">'
                         + letter + '</span>'
                     )
                 else:
@@ -2956,9 +2962,11 @@ class HandlerClass:
     #     external Pause button): "Continue" - resumes it, like AXIS's
     #     Resume (Rich, 13 November 2026).
     # Silent, and doesn't touch the spindles (the cutter isn't
-    # Rosetta-controlled). Cut Thread can't be paused from here.
+    # Rosetta-controlled). Cut Thread has its own, on the Threading tab
+    # (Thread_Pause).
     # -----------------------------------------------------------------
     def _sync_update_pause_button(self):
+        self._thread_update_buttons()
         button = self.builder.get_object("Sync_Pause")
         if button is None:
             return
@@ -3006,7 +3014,7 @@ class HandlerClass:
             if s.interp_state == linuxcnc.INTERP_PAUSED:
                 if self._refuse_if_pause_pressed(widget):
                     return
-                c.auto(linuxcnc.AUTO_RESUME)
+                self._resume_after_pause()
             else:
                 self._sync_pause()
         elif self._sync_resume is not None:
@@ -3015,7 +3023,22 @@ class HandlerClass:
 
     def _sync_pause(self):
         c.auto(linuxcnc.AUTO_PAUSE)
-        GLib.timeout_add(SYNC_PAUSE_CHECK_MS, self._sync_check_paused)
+        self._cancel_pause_check()
+        self._pause_check_id = GLib.timeout_add(SYNC_PAUSE_CHECK_MS, self._sync_check_paused)
+
+    # Pending _sync_check_paused, or None.
+    _pause_check_id = None
+
+    def _cancel_pause_check(self):
+        if self._pause_check_id is not None:
+            GLib.source_remove(self._pause_check_id)
+            self._pause_check_id = None
+
+    def _resume_after_pause(self):
+        # Without this, Continue clicked within SYNC_PAUSE_CHECK_MS of
+        # Pause would look like a pause that didn't work, and be stopped.
+        self._cancel_pause_check()
+        c.auto(linuxcnc.AUTO_RESUME)
 
     def _sync_check_paused(self):
         '''
@@ -3023,10 +3046,12 @@ class HandlerClass:
         stops it instead - it slows to a stop the same way - and
         Continue then sends the rest as a new move.
         '''
+        self._pause_check_id = None
         s.poll()
-        if self._sync_poll_id is not None and self._sync_kind is not None \
+        if self._sync_poll_id is not None \
+                and (self._sync_kind is not None or self._thread_kind is not None) \
                 and s.interp_state not in (linuxcnc.INTERP_PAUSED, linuxcnc.INTERP_IDLE):
-            print("Sync Move didn't pause - stopping it instead")
+            print("The move didn't pause - stopping it instead")
             c.abort()
         return False
 
@@ -3225,6 +3250,7 @@ class HandlerClass:
         if on_done is not None:
             on_done()
         self._sync_kind = None
+        self._thread_kind = None
         self._sync_update_pause_button()
         after, self._sync_after_stop = self._sync_after_stop, None
         if after is not None:
@@ -3385,6 +3411,9 @@ class HandlerClass:
             self.halcomp.newpin("thread-status", hal.HAL_FLOAT, hal.HAL_IN)
         )
         self._thread_status_pin.connect('value-changed', self._on_thread_status)
+        # Pause After Pass's request to rosetta_thread.ngc (net
+        # thread-pause-after -> motion.digital-in-00).
+        self.halcomp.newpin("thread-pause-after", hal.HAL_BIT, hal.HAL_OUT)
 
         uom = "mm" if self._thread_metric else "in"
         for wid in ("Thread_Length_UOM", "Thread_Clearance_UOM", "Thread_First_Depth_UOM",
@@ -3741,6 +3770,8 @@ class HandlerClass:
         self._thread_chamfer = chamfer
         self._thread_running = True
         self._thread_last_code = 0
+        self._thread_kind = "cut"
+        self._thread_set_pause_after(False)
         # rosetta_thread.ngc first shows a checklist in AXIS's message
         # window and waits at M0 (16 December 2026).
         self._thread_show_status("Check the message window, then click Resume.")
@@ -3780,6 +3811,11 @@ class HandlerClass:
         elif kind == THREAD_KIND_CHAMFER:
             action = "chamfering the " + ("finish" if number == 2 else "start")
             return ("Stopped while " + action if stopped else action[0].upper() + action[1:]) + "."
+        elif kind in THREAD_KINDS_PAUSED:
+            phrase = ("the finish chamfer" if kind == THREAD_KIND_PAUSED_CHAMFER
+                      else "spring pass %d%s" % (number, of_starts) if kind == THREAD_KIND_PAUSED_SPRING
+                      else "the " + self._thread_ordinal(number) + " pass" + of_starts)
+            return ("Stopped" if stopped else "Paused") + " after " + phrase + "."
         elif kind == THREAD_KIND_DONE:
             if stopped and number == 0 and self._thread_chamfer:
                 return "Stopped after the thread, before the chamfer."
@@ -3813,7 +3849,118 @@ class HandlerClass:
         if text is None:
             return
         self._thread_last_code = code
-        self._thread_show_status(text)
+        if self._thread_code_kind() in THREAD_KINDS_PAUSED:
+            self._thread_set_pause_after(False)
+            self._thread_show_status(text + "  Click Continue.")
+            self._play_sound(PAUSE_BEEPS, "Threading: " + text[0].lower() + text[1:-1]
+                             + " - waiting for you.")
+            return
+        if not self._thread_more_to_cut():
+            self._thread_set_pause_after(False)     # nothing left to pause before
+        self._thread_show_running()
+
+    # -----------------------------------------------------------------
+    # Pause / Continue and Pause After Pass (30 December 2026, Rich)
+    #
+    # Thread_Pause: a feed hold, like Sync Move's Pause. Z and C are one
+    # coordinated move, so they stop and carry on together and the thread
+    # isn't lost - but the cutter stays in the work. Continue resumes;
+    # Return to Start ends the cut and backs the cutter out (X first).
+    # There's no Continue after a Stop, unlike Sync Move: Return to Start
+    # puts X, Z and C back in phase, so Cut Thread again recuts the same
+    # thread.
+    #
+    # Thread_Pause_After: asks rosetta_thread.ngc to wait at M0 once the
+    # current pass is done and the cutter is clear (see its header).
+    # Click again to cancel. Beeps like a program's M0 when it gets there.
+    #
+    # The external Pause button still doesn't pause Cut Thread.
+    # -----------------------------------------------------------------
+    _thread_kind = None             # "cut" or "return" while one runs
+    _thread_was_paused = False      # as of the last _thread_update_buttons
+
+    def _thread_code_kind(self):
+        return int(round(self._thread_last_code)) % 10000 // 1000
+
+    def _thread_more_to_cut(self):
+        '''
+        Whether anything is left to cut after the pass (or chamfer) now
+        running - the same rule rosetta_thread.ngc uses to decide
+        whether to look for a Pause After Pass.
+        '''
+        progress = self._mdi_progress
+        if progress is None or "passes" not in progress or self._thread_code_kind() == THREAD_KIND_DONE:
+            return False
+        done, total = self._thread_passes_done(progress)
+        return done + (0 if self._thread_code_kind() in THREAD_KINDS_PAUSED else 1) < total
+
+    def _thread_show_running(self):
+        text = self._thread_describe(self._thread_last_code)
+        if text is not None:
+            self._thread_show_status(text + ("  Then pausing." if self.halcomp["thread-pause-after"] else ""))
+
+    def _thread_set_pause_after(self, on):
+        if self.halcomp["thread-pause-after"] == on:
+            return
+        self.halcomp["thread-pause-after"] = on
+        _set_depressed(self.builder.get_object("Thread_Pause_After"), on)
+
+    def _thread_update_buttons(self):
+        '''
+        Called with _sync_update_pause_button: as a move starts, every
+        100 ms while it runs, and as it ends.
+        '''
+        button = self.builder.get_object("Thread_Pause")
+        if button is None:
+            return
+        busy = self._sync_poll_id is not None and self._thread_kind is not None
+        paused = busy and s.interp_state == linuxcnc.INTERP_PAUSED
+        cutting = busy and self._thread_kind == "cut"
+        label = "Continue" if paused else "Pause"
+        if button.get_label() != label:
+            button.set_label(label)
+        for wid, on in (("Thread_Pause", busy),
+                        ("Thread_Pause_After", cutting and self._thread_more_to_cut())):
+            widget = self.builder.get_object(wid)
+            if widget.get_sensitive() != on:
+                widget.set_sensitive(on)
+        if busy:
+            # One of MOTION_BUTTONS (off while anything moves), but it
+            # works while a cut is paused.
+            ret = self.builder.get_object("Thread_Return")
+            if ret.get_sensitive() != (paused and cutting):
+                ret.set_sensitive(paused and cutting)
+        if paused != self._thread_was_paused:
+            self._thread_was_paused = paused
+            # Not while waiting at the checklist (no code yet), or at a
+            # Pause After Pass, which say so themselves.
+            if cutting and self._thread_last_code and self._thread_code_kind() not in THREAD_KINDS_PAUSED:
+                if paused:
+                    text = self._thread_describe(self._thread_last_code, stopped=True)
+                    self._thread_show_status(text.replace("Stopped", "Paused", 1)
+                                             if text.startswith("Stopped") else "Paused.")
+                else:
+                    self._thread_show_running()
+
+    def Thread_Pause(self, widget):
+        print("=================================================")
+        print("FUNCTION Thread_Pause (" + widget.get_label() + ")")
+        s.poll()
+        if self._sync_poll_id is None or self._thread_kind is None:
+            return
+        if s.interp_state == linuxcnc.INTERP_PAUSED:
+            self._resume_after_pause()
+        else:
+            self._sync_pause()
+
+    def Thread_Pause_After(self, widget):
+        print("=================================================")
+        print("FUNCTION Thread_Pause_After")
+        if self._thread_kind != "cut":
+            return
+        self._thread_set_pause_after(not self.halcomp["thread-pause-after"])
+        if self._thread_last_code and not self._thread_was_paused:
+            self._thread_show_running()
 
     def _thread_finished(self):
         '''
@@ -3822,6 +3969,7 @@ class HandlerClass:
         cut, so any other last code means it was stopped part way.
         '''
         self._thread_running = False
+        self._thread_set_pause_after(False)
         # A stop during the final "returning C" move still counts as
         # done - every pass was already cut.
         text = self._thread_describe(self._thread_last_code, stopped=True) or "Stopped before the first pass."
@@ -3842,12 +3990,22 @@ class HandlerClass:
         started - X first, straight out, so the cutter clears the thread
         even after a Cut Thread stopped part way, then Z and C together.
         C only turns as far as it takes to get back in phase with where
-        it started, not back through every turn it made.
+        it started, not back through every turn it made. Pressed while
+        a Cut Thread is paused, it first ends the cut.
         '''
         print("=================================================")
         print("FUNCTION Thread_Return")
         if self._thread_start is None:
             _show_settings_error(widget, "Nothing to return from - use Cut Thread first.")
+            return
+        s.poll()
+        if self._sync_poll_id is not None and self._thread_kind == "cut" \
+                and s.interp_state == linuxcnc.INTERP_PAUSED:
+            print("Return to Start while paused: stopping the cut first")
+            # At the checklist nothing has moved yet - just cancel.
+            if self._thread_last_code:
+                self._sync_after_stop = lambda: self.Thread_Return(widget) and False
+            c.abort()
             return
         if not self._sync_ready_to_move(widget):
             return
@@ -3866,6 +4024,7 @@ class HandlerClass:
 
         args = (deltas["X"], deltas["Z"], deltas["C"], 21 if self._thread_metric else 20)
         gcode = "o<rosetta_thread_return> call " + " ".join("[%.6f]" % a for a in args)
+        self._thread_kind = "return"
         self._start_polled_mdi(widget, gcode)
 
 
@@ -4322,6 +4481,36 @@ class HandlerClass:
         self._progress_bar.set_child_visible(True)
         return progress
 
+    def _thread_passes_done(self, progress):
+        '''(finished, all) of a Cut Thread's passes, each chamfer one more.'''
+        # Passes finished so far: rosetta_thread.ngc reports each pass as
+        # it starts (start x 10000 + kind x 1000 + pass number).
+        start, rest = divmod(int(round(self._thread_last_code)), 10000)
+        kind, number = divmod(rest, 1000)
+        passes = progress["passes"]
+        threads = progress["starts"] * passes
+        if start < 1:
+            done = 0
+        elif kind == THREAD_KIND_SPRING:
+            done = (start - 1) * passes + passes - progress["spring"] + number - 1
+        elif kind in (THREAD_KIND_PASS, THREAD_KIND_FINAL):
+            done = (start - 1) * passes + number - 1
+        elif kind == THREAD_KIND_CHAMFER:
+            # The finish chamfer (2) is cut before the start one (1).
+            done = threads + (1 if number == 1 and progress["chamfer"] == 3 else 0)
+        elif kind == THREAD_KIND_PAUSED_PASS:       # after that pass
+            done = (start - 1) * passes + number
+        elif kind == THREAD_KIND_PAUSED_SPRING:
+            done = (start - 1) * passes + passes - progress["spring"] + number
+        elif kind == THREAD_KIND_PAUSED_CHAMFER:
+            done = threads + 1
+        elif kind == THREAD_KIND_DONE:
+            # 9000 = the threads are cut; 9001 = the chamfers are too.
+            done = threads + (progress["chamfers"] if number >= 1 else 0)
+        else:                               # indexing to the next start
+            done = (start - 1) * passes
+        return done, threads + progress["chamfers"]
+
     def _mdi_progress_update(self):
         progress = self._mdi_progress
         if self._progress_bar is None or progress is None:
@@ -4332,27 +4521,8 @@ class HandlerClass:
                 return
             fraction = (path - progress["start"]) / progress["length"]
         else:
-            # Passes finished so far: rosetta_thread.ngc reports each pass as
-            # it starts (start x 10000 + kind x 1000 + pass number).
-            start, rest = divmod(int(round(self._thread_last_code)), 10000)
-            kind, number = divmod(rest, 1000)
-            passes = progress["passes"]
-            threads = progress["starts"] * passes
-            if start < 1:
-                done = 0
-            elif kind == THREAD_KIND_SPRING:
-                done = (start - 1) * passes + passes - progress["spring"] + number - 1
-            elif kind in (THREAD_KIND_PASS, THREAD_KIND_FINAL):
-                done = (start - 1) * passes + number - 1
-            elif kind == THREAD_KIND_CHAMFER:
-                # The finish chamfer (2) is cut before the start one (1).
-                done = threads + (1 if number == 1 and progress["chamfer"] == 3 else 0)
-            elif kind == THREAD_KIND_DONE:
-                # 9000 = the threads are cut; 9001 = the chamfers are too.
-                done = threads + (progress["chamfers"] if number >= 1 else 0)
-            else:                               # indexing to the next start
-                done = (start - 1) * passes
-            fraction = done / float(threads + progress["chamfers"])
+            done, total = self._thread_passes_done(progress)
+            fraction = done / float(total)
         fraction = max(0.0, min(fraction, 0.999))
         progress["fraction"] = fraction
         self._progress_bar.set_fraction(fraction)

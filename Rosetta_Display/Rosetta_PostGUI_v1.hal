@@ -30,6 +30,7 @@
 # Version                                                             #
 #   1.0 - 05 August 2025                                              #
 #   1.1 - 25 November 2026 - All ENA Off button                       #
+#   1.2 - 30 December 2026 - Threading's Pause After Pass             #
 #                                                                     #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
@@ -436,3 +437,7 @@ net machine-is-on                        => gladevcp.machine-is-on
 # motion.analog-out-00 (M67 E0) - Rosetta_main.py's _on_thread_status shows
 # it on the Threading tab.
 net thread-status                        motion.analog-out-00 => gladevcp.thread-status
+
+# Pause After Pass: rosetta_thread.ngc reads this (M66 P0 L0) between
+# passes and waits at M0 if it's set.
+net thread-pause-after                   gladevcp.thread-pause-after => motion.digital-in-00

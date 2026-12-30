@@ -50,6 +50,10 @@
 #         and a deg / div list for the spindles                       #
 #         Bottom section (below the line) kept at the bottom of the   #
 #         screen, blank space above the line                          #
+#   1.13 - 30 December 2026 - All ENA Off just above the line;        #
+#         vertical lines run down to it, progress bar left of them    #
+#   1.14 - 30 December 2026 - Threading: Pause and Pause After Pass;  #
+#         smaller letters in Axis Assignments, so it's shorter        #
 #                                                                     #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
@@ -732,11 +736,12 @@
                 <property name="halign">center</property>
                 <property name="margin-start">5</property>
                 <property name="margin-end">5</property>
+                <property name="margin-bottom">10</property>
               </object>
               <packing>
                 <property name="left-attach">5</property>
                 <property name="top-attach">3</property>
-                <property name="height">17</property>
+                <property name="height">19</property>
               </packing>
             </child>
             <child>
@@ -747,11 +752,12 @@
                 <property name="halign">center</property>
                 <property name="margin-start">5</property>
                 <property name="margin-end">5</property>
+                <property name="margin-bottom">10</property>
               </object>
               <packing>
                 <property name="left-attach">9</property>
                 <property name="top-attach">3</property>
-                <property name="height">17</property>
+                <property name="height">19</property>
               </packing>
             </child>
             <child>
@@ -2000,7 +2006,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">U</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2066,7 +2072,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">V</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2132,7 +2138,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">W</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2198,7 +2204,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">B</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2264,7 +2270,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">X</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2330,7 +2336,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">Z</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2397,7 +2403,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">Sp0</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2464,7 +2470,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">Sp1</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2530,7 +2536,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">Sp0</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -2596,7 +2602,7 @@ W is parallel to Z</property>
                                 <property name="valign">center</property>
                                 <property name="label" translatable="yes">Sp1</property>
                                 <attributes>
-                                  <attribute name="font-desc" value="DejaVu Serif 24"/>
+                                  <attribute name="font-desc" value="DejaVu Serif 18"/>
                                   <attribute name="weight" value="bold"/>
                                 </attributes>
                               </object>
@@ -5241,6 +5247,8 @@ direction</property>
             <child>
               <!-- All ENA Off - Rosetta_PostGUI_v1.hal nets its pin to every
                    ENA flipflop's reset, turning every ENA off. -->
+              <!-- In the line's own row (21), just above it: margin-bottom
+                   clears the line. -->
               <object class="HAL_Button" id="All_ENA_Off">
                 <property name="label" translatable="yes">All ENA Off</property>
                 <property name="visible">True</property>
@@ -5248,15 +5256,15 @@ direction</property>
                 <property name="receives-default">False</property>
                 <property name="tooltip-text" translatable="yes">Turns off every axis's and spindle's ENA. Click an ENA button to turn that one back on.</property>
                 <property name="halign">start</property>
-                <property name="valign">center</property>
+                <property name="valign">end</property>
                 <property name="margin-left">2</property>
                 <property name="margin-right">2</property>
                 <property name="margin-top">2</property>
-                <property name="margin-bottom">2</property>
+                <property name="margin-bottom">17</property>
               </object>
               <packing>
                 <property name="left-attach">0</property>
-                <property name="top-attach">20</property>
+                <property name="top-attach">21</property>
                 <property name="width">3</property>
               </packing>
             </child>
@@ -5266,15 +5274,17 @@ direction</property>
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <property name="valign">center</property>
+                <property name="margin-top">10</property>
+                <property name="margin-bottom">10</property>
                 <property name="margin-start">10</property>
                 <property name="margin-end">10</property>
                 <property name="show-text">True</property>
                 <property name="ellipsize">end</property>
               </object>
               <packing>
-                <property name="left-attach">4</property>
+                <property name="left-attach">0</property>
                 <property name="top-attach">20</property>
-                <property name="width">6</property>
+                <property name="width">5</property>
               </packing>
             </child>
             <child>
@@ -6033,6 +6043,55 @@ direction</property>
                   </packing>
                 </child>
                 <child>
+                  <!-- Usable only while a Cut Thread runs - see
+                       _thread_update_buttons in Rosetta_main.py. -->
+                  <object class="GtkBox" id="Thread_Pause_Box">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="margin-top">6</property>
+                    <property name="margin-bottom">4</property>
+                    <property name="spacing">6</property>
+                    <property name="homogeneous">True</property>
+                    <child>
+                      <object class="HAL_Button" id="Thread_Pause">
+                        <property name="label" translatable="yes">Pause</property>
+                        <property name="visible">True</property>
+                        <property name="sensitive">False</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">True</property>
+                        <property name="tooltip-text" translatable="yes">Pause stops the cut where it is, with the cutter still in the work - Z and C stop and carry on together, so the thread isn't lost.  Then Continue, or Return to Start to back the cutter out.</property>
+                        <signal name="clicked" handler="Thread_Pause" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">True</property>
+                        <property name="fill">True</property>
+                        <property name="position">0</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="HAL_Button" id="Thread_Pause_After">
+                        <property name="label" translatable="yes">Pause After Pass</property>
+                        <property name="visible">True</property>
+                        <property name="sensitive">False</property>
+                        <property name="can-focus">True</property>
+                        <property name="receives-default">True</property>
+                        <property name="tooltip-text" translatable="yes">Finishes this pass, then waits with the cutter back at the start of the thread, clear of the work - to clear chips or check the thread.  Click again to cancel.</property>
+                        <signal name="clicked" handler="Thread_Pause_After" swapped="no"/>
+                      </object>
+                      <packing>
+                        <property name="expand">True</property>
+                        <property name="fill">True</property>
+                        <property name="position">1</property>
+                      </packing>
+                    </child>
+                  </object>
+                  <packing>
+                    <property name="left-attach">0</property>
+                    <property name="top-attach">17</property>
+                    <property name="width">3</property>
+                  </packing>
+                </child>
+                <child>
                   <object class="GtkLabel" id="Thread_Instructions">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
@@ -6047,7 +6106,7 @@ direction</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">17</property>
+                    <property name="top-attach">18</property>
                     <property name="width">3</property>
                   </packing>
                 </child>
@@ -6056,7 +6115,7 @@ direction</property>
                 <property name="left-attach">10</property>
                 <property name="top-attach">4</property>
                 <property name="width">4</property>
-                <property name="height">17</property>
+                <property name="height">18</property>
               </packing>
             </child>
             <child>

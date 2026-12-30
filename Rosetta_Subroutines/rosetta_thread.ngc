@@ -6,6 +6,8 @@
 ; Modified 16 December 2026 - before anything moves, a checklist in
 ;   (DEBUG, ...) lines and an M0: Rosetta_Axis_Commands.py shows them in
 ;   AXIS's message window, whose Resume (or AXIS's own) starts the cut
+; Modified 30 December 2026 - Pause After Pass: waits at M0 between passes,
+;   cutter clear of the work, when the panel asks for it
 ;
 ; Cuts the same passes LinuxCNC's G76 would - first pass at depth J,
 ; each later pass J deeper (G76's default R1.0 constant-depth degression,
@@ -49,6 +51,9 @@
 ;   2 the pass at the final depth
 ;   3 a spring pass (numbered from 1)
 ;   4 a chamfer - pass number 1 at the start, 2 at the finish
+;   5 paused after the finish chamfer (Pause After Pass)
+;   6 paused after a spring pass (its number)
+;   7 paused after any other pass (its number)
 ;   8 indexing C to the next start (start = the one it's indexing to)
 ;   9 finished cutting - sent before the cycle's last move, since an M67
 ;     with no move after it never happens: 9000 before the last return
@@ -56,6 +61,13 @@
 ;     9001 when there are chamfers, before the last chamfer's return
 ; M67 rather than M68, so each change lands as that move actually starts,
 ; not when the interpreter reads ahead to it. 0 = nothing reported yet.
+;
+; Pause After Pass: the panel's button sets motion.digital-in-00 (net
+; thread-pause-after in Rosetta_PostGUI_v1.hal). It's read (M66 P0 L0, into
+; #5399) as each pass finishes - cutter back at the start of the thread,
+; Clearance off the work, C in phase - unless nothing is left to cut. M68,
+; since no move follows to carry an M67. The panel clears the request when
+; it sees kind 5, 6 or 7, and its Continue (or AXIS's Resume) carries on.
 
 o<rosetta_thread> sub
   o100 if [#13 EQ 21]
@@ -112,6 +124,13 @@ o<rosetta_thread> sub
         M67 E0 Q19000
       o122 endif
       G0 Z[-#3] C#5
+      o123 if [[#<done> EQ 0] OR [#8 GT 0] OR [#14 GT 0] OR [#<start> LT [#9 - 1]]]
+        M66 P0 L0
+        o124 if [#5399 EQ 1]
+          M68 E0 Q[[#<start> + 1] * 10000 + 7000 + #<pass>]
+          M0
+        o124 endif
+      o123 endif
       #<pass> = [#<pass> + 1]
       #<depth> = [#6 * #<pass>]
     o120 endwhile
@@ -127,6 +146,13 @@ o<rosetta_thread> sub
         M67 E0 Q19000
       o131 endif
       G0 Z[-#3] C#5
+      o132 if [[#<spring> LT #8] OR [#14 GT 0] OR [#<start> LT [#9 - 1]]]
+        M66 P0 L0
+        o133 if [#5399 EQ 1]
+          M68 E0 Q[[#<start> + 1] * 10000 + 6000 + #<spring>]
+          M0
+        o133 endif
+      o132 endif
     o130 endrepeat
 
     ; Index to the next start - after the last start this brings C back
@@ -162,6 +188,13 @@ o<rosetta_thread> sub
       M67 E0 Q[#9 * 10000 + 9001]
     o151 endif
     G0 Z[-#3]
+    o152 if [#14 EQ 3]
+      M66 P0 L0
+      o153 if [#5399 EQ 1]
+        M68 E0 Q[#9 * 10000 + 5002]
+        M0
+      o153 endif
+    o152 endif
   o150 endif
   o160 if [[#14 EQ 1] OR [#14 EQ 3]]
     M67 E0 Q[#9 * 10000 + 4001]

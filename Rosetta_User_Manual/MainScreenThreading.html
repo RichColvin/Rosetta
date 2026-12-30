@@ -162,6 +162,15 @@
 </td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> Click <strong>Cut Thread</strong>. Before anything moves, a <strong>Message from the program</strong> window opens with a checklist: where the cutter should be, the thread's length and final depth, and whether it's an outside or inside thread with how many starts. Check them, then click <strong>Resume</strong> in that window (AXIS's own Resume does the same) to start cutting, or <strong>Stop</strong> in that window to cancel. <strong>OK</strong> just closes the window and leaves the cut waiting; to start it after that, click the Pause/Resume button on AXIS's toolbar, or press <strong>S</strong>.
 <p class="vspace">From there everything will happen automagically. As the cuts are being made, a message will appear below these buttons which indicates which pass is being performed.  Also, the image on the Preview screen will indicate what is happening.
 </p></td></tr></table>
+<h2 id="Pausing-a-Thread">Pausing While Cutting</h2>
+<p>Two buttons below <strong>Cut Thread</strong> pause the cutting:
+</p><ul><li><strong>Pause After Pass</strong> finishes the pass being cut, then waits with the cutter back at the start of the thread, <strong>Clearance</strong> off the work.  Use it to clear chips or check the thread.  <span class="rosetta">Rosetta</span> beeps when it gets there.  Click the button again before then to cancel.  It is greyed out during the last pass, as there is nothing left to pause before.
+</li><li><strong>Pause</strong> stops straight away, with the cutter still in the work.  Use it when something is wrong - for example, the belt driving the cutter breaks.  The Z and C axes stop together and carry on together, so the thread is not lost, but a cutter which keeps turning may leave a mark where it stopped.
+</li></ul><p class="vspace">While it is paused, the <strong>Pause</strong> button reads <strong>Continue</strong>.  You can either:
+</p><ul><li>click <strong>Continue</strong> to carry on cutting, or
+</li><li>click <strong>Return to Start</strong> to end the cut.  The cutter is pulled straight out of the thread first, then goes back to where it began.  As long as you don't move the X, Z, or C axis or the work, clicking <strong>Cut Thread</strong> again follows the same thread, from the first pass.
+</li></ul><p class="note"><strong>Note:</strong> Pausing does not stop the spindles, or a cutter driven by its own motor.  An external Pause button does not pause thread cutting.
+</p>
 <h2 id="After-Cutting-the-Threads">After Cutting the Threads</h2>
 <p>You can click <strong>Return to Start</strong> if you want to reposition the cutter back to the beginning.
 </p>
