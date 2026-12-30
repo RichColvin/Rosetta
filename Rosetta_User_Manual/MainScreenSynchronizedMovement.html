@@ -16,7 +16,7 @@
 <header class="site-header">
   <a class="brand" href="index.html">
     <img src="Images/RosettaLogo-White.png" alt="" width="44" height="44">
-    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.31 - 21 December 2026<!--/version--></span></span>
+    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.32 - 30 December 2026<!--/version--></span></span>
   </a>
   <nav class="site-nav" aria-label="Manuals">
     <a href="index.html">Contents</a>
@@ -87,15 +87,16 @@
 </p>
 <p class="vspace"><a id="AngularAxes"></a>
 </p><h2 id="Angular-Axes">Angular Axes</h2>
-<p>For the angular axes (A, B, and C), this is a rotary indexing.  Beside each distance, choose its unit:
+<p>For the angular axes (A, B, and C), this is a rotary indexing.  Choose the unit from the list beside each distance:
 </p><ul><li><strong>deg</strong> - degrees, with 2 decimal places, up to 99,999,999.00 degrees.
+</li><li><strong>div</strong> - divisions of a circle.  For example, 6 div turns the axis 60 degrees (one sixth of a turn), and 3 div turns it 120 degrees.
 </li><li><strong>rev</strong> - revolutions (full turns), with 3 decimal places, up to 999,999.999 revolutions.  One revolution is 360 degrees, so 40 revolutions can be entered as 40 instead of 14,400 degrees.
 </li></ul><p class="vspace">You can type a distance with or without commas (1000000 and 1,000,000 are the same).  Once you press Enter, the field shows the number with commas.
 </p>
 <p class="vspace"><strong><ins>Notes</ins>:</strong>
-</p><ol><li>When you change between <strong>deg</strong> and <strong>rev</strong>, the number in the field stays the same and its meaning changes - 40 degrees becomes 40 revolutions (and vice versa).  Check the number after changing the unit.
+</p><ol><li>When you change the unit, the number in the field stays the same and its meaning changes - 40 degrees becomes 40 revolutions, or 40 divisions (9 degrees).  Check the number after changing the unit.
 </li><li>Revolutions are acceptable to use when the fraction can be expressed in up to 3 decimal places.  ½ = 0.5, ¼ = 0.25, and ⅛ = 0.125.
-</li><li>When the fraction cannot be expressed in 3 decimal places (e.g., ⅓ or ⅙), degrees may be a better choice.  0.333 revolutions results in 119.88° of movement (not 120°), and 3 of these movements will not come back to the same start (3 x 119.88° = 359.64°).
+</li><li>When the fraction cannot be expressed in 3 decimal places (e.g., ⅓ or ⅙), use divisions instead (3 div is exactly ⅓ of a turn, 6 div is ⅙).  0.333 revolutions results in 119.88° of movement (not 120°), and 3 of these movements will not come back to the same start (3 x 119.88° = 359.64°).
 </li></ol><p class="vspace"><strong><ins>Key Note</ins>:</strong> <br class="clearboth"/>
 With LinuxCNC, synchronized motion of the spindles cannot be achieved using Sp0 nor Sp1.  Those motors must be attached to an angular axis (A, B, or C).  It is a good idea to perform a "dry run" to ensure everything moves as expected.  You may need to change the setup for the axes (e.g., the <strong>Scale</strong>) to achieve your desired movements.
 </p>
@@ -118,7 +119,7 @@ With LinuxCNC, synchronized motion of the spindles cannot be achieved using Sp0 
 <p class="vspace">If an axis is ENAbled but not selected, then it will simply not run.
 </p></td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
 </td></tr><tr><td style="vertical-align: top; text-align: center;" valign="top"> 4
-</td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> The distance to move the axis must be a non-zero, positive number.  For A, B, and C, also choose <strong>deg</strong> or <strong>rev</strong> (see <a href="#AngularAxes">Angular Axes</a> above).
+</td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> The distance to move the axis must be a non-zero, positive number.  For A, B, and C, also choose <strong>deg</strong>, <strong>div</strong> or <strong>rev</strong> (see <a href="#AngularAxes">Angular Axes</a> above).
 </td><td style="vertical-align: top; text-align: center;" valign="top"> <span style="color: green;">Yes</span>
 </td></tr><tr><td style="vertical-align: top; text-align: center;" valign="top"> 5
 </td><td style="vertical-align: top; text-align: left; padding-left: 5px; padding-right: 5px;" valign="top"> A direction of movement for the axis must be selected.  In the picture above, 
@@ -133,7 +134,7 @@ With LinuxCNC, synchronized motion of the spindles cannot be achieved using Sp0 
 <p class="vspace">To return the system to where it was at the start of this operation, click on the <strong>Return to Start</strong> button.
 </p></td><td style="vertical-align: top; text-align: center;" valign="top"> n/a
 </td></tr></table>
-<p class="vspace">In the table above, where <strong>Value Saved?</strong> is <span style="color: green;">Yes</span>, that value is saved when exiting <span class="rosetta">Rosetta</span>, and will be the same when <span class="rosetta">Rosetta</span> is restarted.  The <strong>deg</strong> / <strong>rev</strong> choice for each angular axis is saved too.
+<p class="vspace">In the table above, where <strong>Value Saved?</strong> is <span style="color: green;">Yes</span>, that value is saved when exiting <span class="rosetta">Rosetta</span>, and will be the same when <span class="rosetta">Rosetta</span> is restarted.  The <strong>deg</strong> / <strong>div</strong> / <strong>rev</strong> choice for each angular axis is saved too.
 </p>
 <p class="vspace"><a id="Pause"></a>
 </p><h2 id="Pausing-a-Sync-Move">Pausing a Sync Move</h2>

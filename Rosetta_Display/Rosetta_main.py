@@ -52,6 +52,10 @@
 #   1.10 - 16 December 2026 - the progress bar says "no progress
 #          shown" when the estimate gives up; Cut Thread says to
 #          check the message window (its checklist) and click Resume
+#   1.11 - 30 December 2026 - A, B, C: deg / div / rev on both
+#          Indexing and Sync Move; index moves no longer rounded to
+#          0.1 deg (7 div fell 0.2 deg short of a turn), Sp0 too;
+#          deg / div list for the spindles
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -270,13 +274,13 @@ _ACTIVE_ROLES_AT_STARTUP = {
 # (X/Z/U/V/W/A/B/C) has, since Rosetta_Panel_v1.ui's 18 September 2026
 # rebuild gave every letter the same complete, uniform set - used by
 # _load_panel_axis_controls to grey out an inactive role's whole row.
-# Idx_DegDiv_Box's two nested HAL_RadioButtons (<letter>_Idx_Deg/_Div)
-# don't need their own entry - graying their container greys them too.
+# _Idx_Unit and _Sync_Unit (the deg / div / rev lists) exist only for
+# A/B/C, _Sync_Dist_UOM (in / mm) only for the linear axes.
 AXIS_ROW_FIELDS = (
     "_Letter", "_ENA", "_Feed", "_Feed_UOM", "_Comment",
-    "_Idx_Dist", "_Idx_Count", "_IdxDist_UOM", "_Idx_DegDiv_Box",
+    "_Idx_Dist", "_Idx_Count", "_IdxDist_UOM", "_Idx_Unit",
     # Sync Move tab.
-    "_Sync_Dist_Box", "_Sync_Dist_UOM", "_Sync_Rev", "_Sync_Fwd",
+    "_Sync_Dist_Box", "_Sync_Dist_UOM", "_Sync_Unit", "_Sync_Rev", "_Sync_Fwd",
 )
 
 # gladevcp's HAL_LightButton.expose() (hal_lightbutton.py) only dims an
@@ -297,7 +301,7 @@ SPINDLE_ROW_FIELDS = {
     "Sp0": (
         "Sp0_ENA", "Sp0_Set_Feed", "Sp0_Move_Fwd", "Sp0_Move_Stop", "Sp0_Move_Rev",
         "Sp0_Idx_Dist", "Sp0_Idx_Count", "Sp0_Idx_Fwd", "Sp0_Idx_Rev",
-        "Sp0_Set_Idx_bW_Deg", "Sp0_Set_Idx_bW_Div", "Sp0_Set_Idx_OnOff",
+        "Sp0_Idx_Unit", "Sp0_Set_Idx_OnOff",
     ),
     "Sp1": (
         "Sp1_ENA", "Sp1_Set_Move_Pct", "Sp1_Set_Idx_OnOff",
@@ -315,15 +319,34 @@ SPINDLE_ROW_FIELDS = {
 # direction on both tabs.
 SYNC_DIR_SIGN = {"Rev": "-", "Fwd": "+"}
 
-# Sync Move's A/B/C Distance (13 November 2026, Rich - users often ask
-# for a large rotation): deg or rev, chosen per row with the
-# <letter>_Sync_Unit_Deg/_Rev radios. Unit -> (decimals shown, spin
-# step, largest value, degrees per unit). Rev has 3 decimals so eighths
-# of a turn are exact. X/Z/U/V/W keep their .ui settings.
+# A/B/C distances are in deg, div (divisions of a circle: 6 div = 60
+# deg) or rev, chosen per row and per tab with the <letter>_Idx_Unit and
+# <letter>_Sync_Unit lists (deg / rev on Sync Move since 13 November
+# 2026, Rich - users often ask for a large rotation; all three on both
+# tabs since 30 December 2026). Unit -> (decimals shown, spin step,
+# largest value). Rev has 3 decimals so eighths of a turn are exact.
+# X/Z/U/V/W keep their .ui settings.
 SYNC_ANGULAR_UNITS = {
-    "deg": (2, 0.01, 99999999.0, 1.0),
-    "rev": (3, 0.001, 999999.999, 360.0),
+    "deg": (2, 0.01, 99999999.0),
+    "div": (2, 1.0, 99999.99),
+    "rev": (3, 0.001, 999999.999),
 }
+IDX_ANGULAR_UNITS = {
+    "deg": (2, 0.1, 720.0),
+    "div": (2, 1.0, 720.0),
+    "rev": (3, 0.1, 720.0),
+}
+
+def _angular_degrees(value, unit):
+    '''
+    A distance in unit ("deg", "div" or "rev", any case) as degrees - not
+    rounded, so a full circle of divisions ends where it started. 0 div
+    is no move.
+    '''
+    unit = unit.lower()
+    if unit == "div":
+        return 360.0 / value if value else 0.0
+    return value * 360.0 if unit == "rev" else value
 
 # Continue after a Sync Move was stopped part way (see _sync_continue):
 # an axis further than this (machine units or degrees) from the move's
@@ -982,7 +1005,15 @@ def _set_busy_cursor(widget, busy):
 # while its move runs (MOTION_BUTTONS), and the theme draws disabled text
 # grey - invisible on the darkened background (found 20 October 2026) -
 # so the label is drawn white whether the button is disabled or not.
+# .unit-list: the deg / div / rev lists (Sp0, A, B, C) - tight padding
+# keeps their column, and so the panel, the width it was with radios.
 _DEPRESS_CSS = b"""
+.unit-list button {
+    padding: 2px 3px;
+}
+.unit-list arrow {
+    min-width: 12px;
+}
 button.reb-depressed,
 button.reb-depressed:hover,
 button.reb-depressed:focus,
@@ -1815,9 +1846,11 @@ class HandlerClass:
             if abs(off) <= SPINDLE_INDEX_TRACK_DEGREES:
                 start = last
         target = (start + sign * self.Sp0_Idx_Deg) % 360.0
+        # Remembered unrounded, so divisions such as 1/7 turn don't add up
+        # an error; sent rounded, so R is never 360 or more.
         self._spindle_last_target[n] = target
         idx_log("Sp%d index: at %.4f, from %.4f, target %.4f" % (n, current, start, target))
-        return target
+        return round(target, 6) % 360.0
 
     @staticmethod
     def _set_spindle_index_direction(sign):
@@ -1988,7 +2021,7 @@ class HandlerClass:
                 # columns.
                 self._set_spindle_index_direction(-1)
                 target_angle = self._spindle_index_target(0, -1)
-                GcodeStr3 = "M19 R" + str(target_angle) + " Q20 P0 $0"
+                GcodeStr3 = "M19 R" + "%.6f" % target_angle + " Q20 P0 $0"
                 idx_log(GcodeStr3)
                 c.mdi(GcodeStr3)
                 c.wait_complete()
@@ -1999,7 +2032,7 @@ class HandlerClass:
                 self._set_spindle_index_direction(-1)
                 target_angle_1 = self._spindle_index_target(1, -1)
 
-                GcodeStr4 = "M19 R" + str(target_angle_1) + " Q20 P0 $1"
+                GcodeStr4 = "M19 R" + "%.6f" % target_angle_1 + " Q20 P0 $1"
                 idx_log(GcodeStr4)
                 c.mdi(GcodeStr4)
                 c.wait_complete()
@@ -2078,7 +2111,7 @@ class HandlerClass:
                 # One direction only - see Sp0_Move_Idx_Fwd.
                 self._set_spindle_index_direction(+1)
                 target_angle = self._spindle_index_target(0, +1)
-                GcodeStr3 = "M19 R" + str(target_angle) + " Q20 P0 $0"
+                GcodeStr3 = "M19 R" + "%.6f" % target_angle + " Q20 P0 $0"
                 idx_log(GcodeStr3)
                 c.mdi(GcodeStr3)
                 c.wait_complete()
@@ -2089,7 +2122,7 @@ class HandlerClass:
                 self._set_spindle_index_direction(+1)
                 target_angle_1 = self._spindle_index_target(1, +1)
 
-                GcodeStr4 = "M19 R" + str(target_angle_1) + " Q20 P0 $1"
+                GcodeStr4 = "M19 R" + "%.6f" % target_angle_1 + " Q20 P0 $1"
                 idx_log(GcodeStr4)
                 c.mdi(GcodeStr4)
                 c.wait_complete()
@@ -2338,18 +2371,17 @@ class HandlerClass:
         return False  # one-shot timeout, not a repeating GLib source
 
 #######################################################################
-# Sp0_Set_Idx_bW_DegDiv
+# Sp0_Set_Idx_Unit (below Index counters)
 # Purpose:              This is used to set the rotational distance
 #                       measurement for the Sp0 & Sp1 spindles.
-#                       If degrees, set to divisions; 
-#                       if divisions, set to degrees.
-# Updated:              ver 1.0, 21 July 2026
+#                       deg or div only: a spindle index goes to an
+#                       angle within one turn, so rev has no meaning.
+# Updated:              ver 1.1, 30 December 2026
 # ---------------------------------------------------------------------
 # Called from:
 #   UI:                 Rosetta_Panel
-#   Button:             Sp0_Set_Idx_Deg  (HAL_RadioButton)
-#                       Sp0_Set_Idx_Div  (HAL_RadioButton)
-#   Signal:             GtkToggledButton/toggled
+#   List:               Sp0_Idx_Unit  (GtkComboBoxText)
+#   Signal:             GtkComboBox/changed
 # ---------------------------------------------------------------------
 # Data
 #   Read from UI:       (none)
@@ -2409,29 +2441,18 @@ class HandlerClass:
             clicks[key] = now
 
 #######################################################################
-    def Sp0_Set_Idx_DegDiv(self,widget):
+    def Sp0_Set_Idx_Unit(self,widget):
 
         idx_log("=================================================")
-        idx_log("FUNCTION Sp0_Set_Idx_DegDiv")
+        idx_log("FUNCTION Sp0_Set_Idx_Unit")
 
-        # Sp0_Set_Idx_bW_Deg and Sp0_Set_Idx_bW_Div are a GTK radio pair
-        # sharing this one "toggled" handler - clicking either one fires
-        # this handler TWICE (once for the button going active, once for
-        # its paired sibling going inactive). Blindly flipping our own
-        # mode flag on every call meant one click flipped it there and
-        # back, net no-op - Div mode could never actually engage. Reading
-        # the widget directly and ignoring the "going inactive" call fixes
-        # it the same way the Sp0/Sp1 index checkboxes were fixed earlier.
-        if not widget.get_active():
-            idx_log("Sp0_Set_Idx_DegDiv ignored (widget going inactive)")
+        unit = widget.get_active_id()
+        if unit not in ("deg", "div"):
             return
+        self.Sp0_Idx_DegDiv = unit.capitalize()
+        self._apply_angular_unit(self.builder.get_object("Sp0_Idx_Dist"), IDX_ANGULAR_UNITS[unit])
 
-        self.Sp0_Idx_DegDiv = "Div" if Gtk.Buildable.get_name(widget) == "Sp0_Set_Idx_bW_Div" else "Deg"
-
-        if self.Sp0_Idx_DegDiv == "Div":
-            self.Sp0_Idx_Deg = round(360 / self.Sp0_Idx_Dist, 1)
-        else:
-            self.Sp0_Idx_Deg = round(self.Sp0_Idx_Dist, 1)
+        self.Sp0_Idx_Deg = _angular_degrees(self.Sp0_Idx_Dist, self.Sp0_Idx_DegDiv)
 
         idx_log("Sp0_Idx_DegDiv = " + self.Sp0_Idx_DegDiv)
         idx_log("Sp0_Idx_Deg = " + str(self.Sp0_Idx_Deg))
@@ -2464,18 +2485,15 @@ class HandlerClass:
         idx_log("=================================================")
         idx_log("FUNCTION Sp0_Set_Idx_Dist")
 
-        self.Sp0_Idx_Dist = round(widget.get_value(), 1)
+        self.Sp0_Idx_Dist = _round_half_up(widget.get_value(), widget.get_digits())
         idx_log("self.Sp0_Idx_Dist = " + str(self.Sp0_Idx_Dist))
 
         # Sp0_Idx_Deg is what every M19 move actually uses, and it must
         # track the current Deg/Div mode here too - previously it was only
-        # recalculated inside Sp0_Set_Idx_DegDiv (the mode toggle), so
+        # recalculated when the unit was changed (Sp0_Set_Idx_Unit), so
         # changing the distance value while already in Div mode had no
         # effect on the actual move size until the mode was toggled again.
-        if self.Sp0_Idx_DegDiv == "Div":
-            self.Sp0_Idx_Deg = round(360 / self.Sp0_Idx_Dist, 1)
-        else:
-            self.Sp0_Idx_Deg = round(self.Sp0_Idx_Dist, 1)
+        self.Sp0_Idx_Deg = _angular_degrees(self.Sp0_Idx_Dist, self.Sp0_Idx_DegDiv)
         idx_log("self.Sp0_Idx_Deg = " + str(self.Sp0_Idx_Deg))
         self._set_idx_count("Sp0", 0)
 
@@ -2698,7 +2716,7 @@ class HandlerClass:
         self._sync_feeds = {}        # letter -> feed rate used by that Run Operation
         self._sync_target = {}       # letter -> where the current move should end
         self._sync_poll_id = None
-        # A/B/C rows' Distance unit, "deg" or "rev" (Sync_Set_Unit).
+        # A/B/C rows' Distance unit, "deg", "div" or "rev" (Sync_Set_Unit).
         self._sync_unit = {axis: "deg" for axis in AXIS_SELECTION_LETTERS
                            if _axis_type_for_letter(axis) == "ANGULAR"}
         # Which Sync Move button's move is running: "run" (Sync Move or
@@ -2784,7 +2802,7 @@ class HandlerClass:
             _set_depressed(self.builder.get_object(axis + "_Sync_" + d), d == direction)
 
     # -----------------------------------------------------------------
-    # A/B/C Distance: thousands commas, deg / rev (13 November 2026)
+    # A/B/C Distance: thousands commas, deg / div / rev
     #
     # GTK's spin button has no thousands separator, so the A/B/C
     # Distance boxes draw their own ("output", Sync_Dist_Output) and
@@ -2821,15 +2839,14 @@ class HandlerClass:
         spin.update()
         return _round_half_up(spin.get_value(), spin.get_digits())
 
-    def _sync_apply_unit(self, axis, unit):
+    def _apply_angular_unit(self, spin, profile):
         '''
-        Sets an A/B/C row's Distance box for deg or rev: decimals, step
-        and largest value. The number stays as it is (Rich: 40 then rev
-        means 40 rev), except that it's rounded to the new decimals and
-        lowered to the new largest value if it's over it.
+        Sets an A/B/C Distance box for a unit's (decimals, step, largest
+        value). The number stays as it is (Rich: 40 then rev means 40
+        rev), except that it's rounded to the new decimals and lowered
+        to the new largest value if it's over it.
         '''
-        digits, step, upper, _ = SYNC_ANGULAR_UNITS[unit]
-        spin = self.builder.get_object(axis + "_Sync_Dist")
+        digits, step, upper = profile
         self._strip_commas(spin)
         spin.update()
         value = spin.get_value()
@@ -2839,18 +2856,28 @@ class HandlerClass:
         adj.set_page_increment(step * 10)
         spin.set_digits(digits)
         spin.set_value(_round_half_up(min(value, upper), digits))
+
+    def _sync_apply_unit(self, axis, unit):
+        spin = self.builder.get_object(axis + "_Sync_Dist")
+        self._apply_angular_unit(spin, SYNC_ANGULAR_UNITS[unit])
         self._sync_unit[axis] = unit
         # set_value doesn't redraw an unchanged value in the new decimals.
         self.Sync_Dist_Output(spin)
 
     def Sync_Set_Unit(self, widget):
-        '''deg / rev radios on an A/B/C row (<letter>_Sync_Unit_Deg/_Rev).'''
-        if not widget.get_active():
-            return      # the radio being switched off - its partner does the work
+        '''deg / div / rev list on an A/B/C row (<letter>_Sync_Unit).'''
         axis = Gtk.Buildable.get_name(widget)[0]
-        unit = "rev" if Gtk.Buildable.get_name(widget).endswith("_Rev") else "deg"
-        if self._sync_unit.get(axis) != unit:
+        unit = widget.get_active_id()
+        if unit in SYNC_ANGULAR_UNITS and self._sync_unit.get(axis) != unit:
             self._sync_apply_unit(axis, unit)
+
+    def Unit_Ignore_Scroll(self, widget, event):
+        '''
+        The mouse wheel over a closed GTK list changes its choice. On the
+        deg / div / rev lists that could turn 90 deg into 90 rev without
+        the operator noticing, so it does nothing there.
+        '''
+        return True
 
     # -----------------------------------------------------------------
     # External Pause button (13 November 2026)
@@ -3109,7 +3136,7 @@ class HandlerClass:
         back afterwards, along with its modal F (see _sync_poll_move).
         '''
         minutes = max(abs(d) / feeds[axis] for axis, d in deltas.items())
-        words = " ".join("%s%.4f" % (axis, d) for axis, d in deltas.items())
+        words = " ".join("%s%.6f" % (axis, d) for axis, d in deltas.items())
         # G8 too (08 November 2026, found with GitHub issue #24): a
         # program that leaves diameter mode (G7) on would otherwise halve
         # every X move, and Return's deltas come from radius positions.
@@ -3230,8 +3257,7 @@ class HandlerClass:
                 _show_settings_error(widget, "Enter a feed rate for " + axis + ".")
                 return
             if axis in self._sync_unit:
-                # rev -> degrees.
-                distance *= SYNC_ANGULAR_UNITS[self._sync_unit[axis]][3]
+                distance = _angular_degrees(distance, self._sync_unit[axis])
             deltas[axis] = -distance if SYNC_DIR_SIGN[self._sync_dir[axis]] == "-" else distance
             feeds[axis] = feed
 
@@ -3382,9 +3408,9 @@ class HandlerClass:
     def _panel_state(self):
         '''
         Snapshot of the main panel's operator-entered values - Indexing
-        (Feed Rate, Index Distance, Deg/Div per axis; spindle speed, Sp1 %,
+        (Feed Rate, Index Distance, Deg/Div/Rev per axis; spindle speed, Sp1 %,
         Sp0/Sp1 index checkboxes), Sync Move (selected, distance,
-        direction per axis, and deg / rev for A/B/C) and Threading (every field) - saved to
+        direction per axis, and deg / div / rev for A/B/C) and Threading (every field) - saved to
         RosettaSet_v1.ini's "panel_state" and put back at the next start
         (_restore_panel_state). ENA states are deliberately not saved:
         every axis starts disabled.
@@ -3401,7 +3427,7 @@ class HandlerClass:
                 "sync_dir": self._sync_dir.get(axis),
             }
             if axis in self._sync_unit:
-                # deg / rev (13 November 2026).
+                # deg / div / rev.
                 state["axes"][axis]["sync_unit"] = self._sync_unit[axis]
         state["Sp0"] = {"feed": b("Sp0_Set_Feed").get_value(),
                         "idx_dist": b("Sp0_Idx_Dist").get_value(),
@@ -3414,6 +3440,18 @@ class HandlerClass:
         thread.update({wid: b(wid).get_active_text() for wid in THREAD_SAVED_COMBOS})
         state["threading"] = thread
         return state
+
+    def _read_angular_idx_dist(self, axis):
+        '''
+        An A/B/C row's Index Distance as shown (<axis>_Idx_Dist), and as
+        the degrees each index moves (<axis>_Idx_Deg, not rounded).
+        '''
+        spin = self.builder.get_object(axis + "_Idx_Dist")
+        dist = _round_half_up(spin.get_value(), spin.get_digits())
+        setattr(self, axis + "_Idx_Dist", dist)
+        setattr(self, axis + "_Idx_Deg", _angular_degrees(dist, getattr(self, axis + "_Idx_DegDiv")))
+        print("%s_Idx_Deg = %s (%s %s)" % (axis, getattr(self, axis + "_Idx_Deg"), dist,
+                                           getattr(self, axis + "_Idx_DegDiv")))
 
     def _restore_panel_state(self):
         '''
@@ -3436,42 +3474,41 @@ class HandlerClass:
                 if axis not in AXIS_SELECTION_LETTERS:
                     continue
                 linear = _axis_type_for_letter(axis) == "LINEAR"
-                # deg / rev before the distance, so the box has the
-                # right decimals and largest value when it's set.
-                if row.get("sync_unit") in SYNC_ANGULAR_UNITS and axis in self._sync_unit:
-                    b(axis + ("_Sync_Unit_Rev" if row["sync_unit"] == "rev" else "_Sync_Unit_Deg")).set_active(True)
+                # Units before the distances, so the boxes have the right
+                # decimals and largest value when they're set.
+                degdiv = row.get("idx_degdiv", "Deg")
+                if not linear:
+                    if row.get("sync_unit") in SYNC_ANGULAR_UNITS:
+                        b(axis + "_Sync_Unit").set_active_id(row["sync_unit"])
+                    if degdiv in ("Deg", "Div", "Rev"):
+                        b(axis + "_Idx_Unit").set_active_id(degdiv.lower())
                 if same_units or not linear:
                     for wid, key in (("_Feed", "feed"), ("_Idx_Dist", "idx_dist"), ("_Sync_Dist", "sync_dist")):
                         if key in row:
                             b(axis + wid).set_value(row[key])
                 if "sync_use" in row:
                     b(axis + "_Sync_Use").set_active(bool(row["sync_use"]))
-                degdiv = row.get("idx_degdiv", "Deg")
-                if not linear and degdiv in ("Deg", "Div"):
-                    b(axis + ("_Idx_Div" if degdiv == "Div" else "_Idx_Deg")).set_active(True)
-                    setattr(self, axis + "_Idx_DegDiv", degdiv)
                 direction = row.get("sync_dir")
                 if direction in SYNC_DIR_SIGN:
                     self._sync_dir[axis] = direction
                     for d in SYNC_DIR_SIGN:
                         _set_depressed(b(axis + "_Sync_" + d), d == direction)
-                # What the Set_Feed/Set_Idx_Dist/Set_Idx_DegDiv handlers
+                # What the Set_Feed/Set_Idx_Dist/Set_Idx_Unit handlers
                 # would hold for these on-screen values.
                 setattr(self, axis + "_Feed", round(b(axis + "_Feed").get_value(), 1))
-                dist = b(axis + "_Idx_Dist").get_value()
-                setattr(self, axis + "_Idx_Dist", dist)
-                if not linear:
-                    deg = 360 / dist if getattr(self, axis + "_Idx_DegDiv") == "Div" and dist else dist
-                    setattr(self, axis + "_Idx_Deg", round(deg, 1))
+                if linear:
+                    setattr(self, axis + "_Idx_Dist", b(axis + "_Idx_Dist").get_value())
+                else:
+                    self._read_angular_idx_dist(axis)
 
             sp0 = saved.get("Sp0", {})
             if "feed" in sp0:
                 b("Sp0_Set_Feed").set_value(sp0["feed"])
+            if sp0.get("idx_degdiv") in ("Deg", "Div"):
+                b("Sp0_Idx_Unit").set_active_id(sp0["idx_degdiv"].lower())
+                self.Sp0_Idx_DegDiv = sp0["idx_degdiv"]
             if "idx_dist" in sp0:
                 b("Sp0_Idx_Dist").set_value(sp0["idx_dist"])
-            if sp0.get("idx_degdiv") in ("Deg", "Div"):
-                b("Sp0_Set_Idx_bW_" + sp0["idx_degdiv"]).set_active(True)
-                self.Sp0_Idx_DegDiv = sp0["idx_degdiv"]
             if "idx_on" in sp0:
                 self._set_checkbox_active("Sp0_Set_Idx_OnOff", bool(sp0["idx_on"]))
                 self.Sp0_Idx_Bool = bool(sp0["idx_on"])
@@ -3483,9 +3520,8 @@ class HandlerClass:
                 self.Sp1_Idx_Bool = bool(sp1["idx_on"])
             self.Sp0_Feed = round(b("Sp0_Set_Feed").get_value(), 1)
             self.Sp1_Pct = b("Sp1_Set_Move_Pct").get_value()
-            self.Sp0_Idx_Dist = round(b("Sp0_Idx_Dist").get_value(), 1)
-            self.Sp0_Idx_Deg = round(360 / self.Sp0_Idx_Dist, 1) \
-                if self.Sp0_Idx_DegDiv == "Div" and self.Sp0_Idx_Dist else self.Sp0_Idx_Dist
+            self.Sp0_Idx_Dist = _round_half_up(b("Sp0_Idx_Dist").get_value(), b("Sp0_Idx_Dist").get_digits())
+            self.Sp0_Idx_Deg = _angular_degrees(self.Sp0_Idx_Dist, self.Sp0_Idx_DegDiv)
 
             thread = saved.get("threading", {})
             for wid in THREAD_SAVED_SPINS:
@@ -5050,7 +5086,7 @@ class HandlerClass:
 # (AXIS_SELECTION_LETTERS).
 #
 # Collapses the near-identical Idx_Plus/Idx_Minus/Set_Feed/Set_Idx_Dist/
-# Set_Idx_DegDiv/Set_Move_Dist/Set_Scale methods - which used to be
+# Set_Idx_Unit/Set_Move_Dist/Set_Scale methods - which used to be
 # hand-written once per axis (see docs/hitcounter-review.md, Issue 1),
 # then generated for the 5 linear axes only, with B kept separately
 # hand-written (different shape: Idx_Deg/Idx_DegDiv derivation, no
@@ -5150,7 +5186,7 @@ def _axis_idx_move(axis, handler_name, gcode_sign):
                 "G7" if 70 in modal else "G8",
                 "F%.4f" % s.settings[1]])
             units = "G21" if getattr(self, "_sync_metric", False) else "G20"
-            Gcode = (units + " G91 G94 G8 G1 " + gcode_axis + gcode_sign + str(amount)
+            Gcode = (units + " G91 G94 G8 G1 " + gcode_axis + gcode_sign + _gcode_number(amount)
                      + " F" + str(feed))
 
             print(Gcode)
@@ -5178,64 +5214,38 @@ def _axis_set_feed(axis, handler_name):
 
 def _axis_set_idx_dist(axis):
     '''
-    Linear channels: Idx_Dist is used directly. Angular channels: Idx_Dist
-    is the raw user entry, which - depending on the channel's Idx_DegDiv
-    mode ("Deg" vs "Div", toggled by _axis_set_idx_degdiv below) - gets
-    derived into Idx_Deg, the value _axis_idx_move actually sends in
-    G-code (matches B's old hand-written derivation, now available to
-    any channel currently angular).
+    Linear axes: Idx_Dist is used directly. A/B/C: Idx_Dist is what the
+    operator entered, in the row's unit (Idx_DegDiv: "Deg", "Div" or
+    "Rev"), and Idx_Deg the degrees _axis_idx_move sends.
     '''
     def handler(self, widget):
         print("=================================================")
         print("FUNCTION " + axis + "_Set_Idx_Dist")
-        value = widget.get_value()
-        setattr(self, axis + "_Idx_Dist", value)
         if _axis_type_for_letter(axis) == "ANGULAR":
-            if getattr(self, axis + "_Idx_DegDiv") == "Deg":
-                setattr(self, axis + "_Idx_Deg", round(value, 1))
-            else:
-                setattr(self, axis + "_Idx_Deg", round(360 / value, 1))
-            print(axis + "_Idx_DegDiv = " + getattr(self, axis + "_Idx_DegDiv"))
-            print(axis + "_Idx_Deg = " + str(getattr(self, axis + "_Idx_Deg")) + " deg")
+            self._read_angular_idx_dist(axis)
         else:
-            print(axis + "_Idx_Dist = " + str(value))
+            setattr(self, axis + "_Idx_Dist", widget.get_value())
+            print(axis + "_Idx_Dist = " + str(widget.get_value()))
         self._set_idx_count(axis, 0)
     handler.__name__ = axis + "_Set_Idx_Dist"
     return handler
 
-def _axis_set_idx_degdiv(axis):
+def _axis_set_idx_unit(axis):
     '''
-    Toggles a currently-angular channel's jog-increment entry between
-    meaning degrees directly ("Deg") and meaning "N divisions of a full
-    circle" ("Div", i.e. 360/N degrees) - wired to the deg/div
-    HAL_RadioButton pair every channel's row now has (previously only
-    B's row did). Matches B's old hand-written B_Set_Idx_DegDiv exactly;
-    only reachable in practice on a currently-angular channel, since
-    that's the only case _load_panel_axis_controls makes this pair
-    visible - harmless to register for every channel regardless.
+    The deg / div / rev list on an A/B/C Indexing row (<axis>_Idx_Unit).
+    The number in the Distance box stays as it is, as on Sync Move.
     '''
     def handler(self, widget):
         print("=================================================")
-        print("FUNCTION " + axis + "_Set_Idx_DegDiv")
-        # <axis>_Idx_Deg / <axis>_Idx_Div are a GTK radio pair sharing
-        # this "toggled" handler, so one click fires it twice (the button
-        # going active, then its sibling going inactive). It used to flip
-        # the mode on every call - two flips, net no change - so Div mode
-        # could never engage. Same fix as Sp0_Set_Idx_DegDiv: ignore the
-        # "going inactive" call and take the mode from the active button.
-        if not widget.get_active():
+        print("FUNCTION " + axis + "_Set_Idx_Unit")
+        unit = widget.get_active_id()
+        if unit not in IDX_ANGULAR_UNITS:
             return
-        mode = "Div" if Gtk.Buildable.get_name(widget).endswith("_Idx_Div") else "Deg"
-        setattr(self, axis + "_Idx_DegDiv", mode)
-        dist = getattr(self, axis + "_Idx_Dist")
-        if mode == "Div":
-            setattr(self, axis + "_Idx_Deg", round(360 / dist, 1) if dist else 0.0)
-        else:
-            setattr(self, axis + "_Idx_Deg", round(dist, 1))
-        print(axis + "_Idx_Deg = " + str(getattr(self, axis + "_Idx_Deg")))
-        print(axis + "_Idx_DegDiv = " + getattr(self, axis + "_Idx_DegDiv"))
+        setattr(self, axis + "_Idx_DegDiv", unit.capitalize())
+        self._apply_angular_unit(self.builder.get_object(axis + "_Idx_Dist"), IDX_ANGULAR_UNITS[unit])
+        self._read_angular_idx_dist(axis)
         self._set_idx_count(axis, 0)
-    handler.__name__ = axis + "_Set_Idx_DegDiv"
+    handler.__name__ = axis + "_Set_Idx_Unit"
     return handler
 
 def _axis_set_move_dist(axis):
@@ -5271,7 +5281,8 @@ for _axis in AXIS_SELECTION_LETTERS:
     setattr(HandlerClass, _axis + "_Set_Feed", _axis_set_feed(_axis, _axis + "_Set_Feed"))
     setattr(HandlerClass, _axis + "_Set_Ena", _axis_set_ena(_axis))
     setattr(HandlerClass, _axis + "_Set_Idx_Dist", _axis_set_idx_dist(_axis))
-    setattr(HandlerClass, _axis + "_Set_Idx_DegDiv", _axis_set_idx_degdiv(_axis))
+    if _axis_type_for_letter(_axis) == "ANGULAR":
+        setattr(HandlerClass, _axis + "_Set_Idx_Unit", _axis_set_idx_unit(_axis))
     setattr(HandlerClass, _axis + "_Set_Move_Dist", _axis_set_move_dist(_axis))
 del _axis
 

@@ -16,7 +16,7 @@
 <header class="site-header">
   <a class="brand" href="index.html">
     <img src="Images/RosettaLogo-White.png" alt="" width="44" height="44">
-    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.31 - 21 December 2026<!--/version--></span></span>
+    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.32 - 30 December 2026<!--/version--></span></span>
   </a>
   <nav class="site-nav" aria-label="Manuals">
     <a href="index.html">Contents</a>
@@ -114,10 +114,10 @@
 </li><li>The count starts at 0 when <span class="rosetta">Rosetta</span> is started.  (<em>It is not saved when you exit and then re-start <span class="rosetta">Rosetta</span>.</em>)
 <li>It is incremented by 1 for each Fwd indexing operation.
 </li><li>It is decremented by 1 for each Rev indexing operation.
-</li><li>If the indexing <strong>Distance</strong> is changed, it reverts to 0.  (T<em>he assumption is that you are starting a different activity.</em>)
+</li><li>If the indexing <strong>Distance</strong> or its unit is changed, it reverts to 0.  (T<em>he assumption is that you are starting a different activity.</em>)
 </li><li>You can set it back to 0 yourself by double-clicking on the number (<em>double-clicking is implemented so you do not accidentally reset it by clicking on it once</em>).
 </li></ul><h2 id="Spindles">Spindles</h2>
-<p>For the spindles, indexing can be in either degrees or divisions of a circle.
+<p>For the spindles, indexing can be in either degrees (<strong>deg</strong>) or divisions of a circle (<strong>div</strong>), chosen from the list beside the distance.  Check the number after changing the unit: it stays the same, and its meaning changes.
 </p>
 <p class="vspace">Additionally, you can choose to index:
 </p><ul><li>the main spindle (Sp0),
@@ -137,7 +137,11 @@
 <p>For linear axes, this is a distance.  The UOM shown for these axes, and used by the system, is based on the <a href="Other.html">Measurement System</a> selection.
 </p>
 <h2 id="Angular-Rotary-Axes">Angular (Rotary) Axes</h2>
-<p>For the angular axes (A, B, and C), this is a rotary indexing, in degrees or divisions of a circle.
+<p>For the angular axes (A, B, and C), this is a rotary indexing.  Choose the unit from the list beside each distance:
+</p><ul><li><strong>deg</strong> - degrees.
+</li><li><strong>div</strong> - divisions of a circle.  For example, 6 div turns the axis 60 degrees (one sixth of a turn) each time.
+</li><li><strong>rev</strong> - revolutions (full turns), with 3 decimal places.  For example, 2 rev turns the axis 720 degrees each time.
+</li></ul><p class="vspace">When you change the unit, the number in the field stays the same and its meaning changes - 90 degrees becomes 90 revolutions.  <span style="color: #CD3C21;">Check the number after changing the unit.</span>
 </p>
 <p class="note" id="Settle"><strong>Note:</strong> After a motor is plugged in, or the box is switched on, the motor may turn slightly the first time its axis is enabled (<a href="ENAble.html">ENA</a>) - on a typical 9:1 spindle drive, up to about half a degree.  The motor is settling into step with its drive.  <span class="rosetta">Rosetta</span> can't see this movement, so its position still reads the same.  Enable the axis <strong>first</strong>, then set your starting point (zero your angle gauge, or phase the work), and only then start indexing.  Once the axis has been enabled, switching it off and on again does not move it, as long as the box stays on and the spindle isn't turned by hand.
 </p>

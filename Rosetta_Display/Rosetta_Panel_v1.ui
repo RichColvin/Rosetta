@@ -45,6 +45,11 @@
 #   1.10 - 11 December 2026 - Threading: Chamfer and Chamfer depth    #
 #   1.11 - 15 December 2026 - A, B, C Sync Move arrows swapped to     #
 #         match their Indexing arrows                                 #
+#   1.12 - 30 December 2026 - A, B, C: deg / div / rev list on both   #
+#         Indexing and Sync Move (was deg/div and deg/rev buttons)    #
+#         and a deg / div list for the spindles                       #
+#         Bottom section (below the line) kept at the bottom of the   #
+#         screen, blank space above the line                          #
 #                                                                     #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
@@ -481,7 +486,7 @@
         <property name="visible">True</property>
         <property name="can-focus">False</property>
         <property name="halign">start</property>
-        <property name="valign">start</property>
+        <property name="valign">fill</property>
         <property name="vexpand">True</property>
         <property name="orientation">vertical</property>
         <child>
@@ -491,7 +496,7 @@
             <property name="sensitive">False</property>
             <property name="can-focus">False</property>
             <property name="halign">start</property>
-            <property name="valign">start</property>
+            <property name="valign">fill</property>
             <property name="margin-top">4</property>
             <property name="vexpand">True</property>
             <child>
@@ -877,7 +882,7 @@
                 <property name="can-focus">False</property>
                 <property name="halign">start</property>
                 <property name="hexpand">True</property>
-                <property name="label" translatable="yes">O/S 1.0 Beta 1.31 - 21 December 2026</property>
+                <property name="label" translatable="yes">O/S 1.0 Beta 1.32 - 30 December 2026</property>
                 <property name="justify">right</property>
                 <property name="width-chars">9</property>
                 <attributes>
@@ -893,6 +898,8 @@
               </packing>
             </child>
             <child>
+              <!-- Takes all the panel's spare height, line at the bottom of it,
+                   so what's below stays at the bottom of the screen. -->
               <object class="GtkSeparator">
                 <property name="height-request">5</property>
                 <property name="visible">True</property>
@@ -900,6 +907,8 @@
                 <property name="margin-top">5</property>
                 <property name="margin-bottom">5</property>
                 <property name="hexpand">True</property>
+                <property name="valign">end</property>
+                <property name="vexpand">True</property>
               </object>
               <packing>
                 <property name="left-attach">0</property>
@@ -1918,7 +1927,7 @@ feed rate</property>
                 <property name="halign">start</property>
                 <property name="valign">start</property>
                 <property name="margin-start">2</property>
-                <property name="vexpand">True</property>
+                <property name="vexpand">False</property>
                 <property name="label" translatable="yes">AXIS CONVENTIONS
 A is rotation around X
 B is rotation around Y
@@ -2689,7 +2698,7 @@ W is parallel to Z</property>
                 <property name="valign">start</property>
                 <property name="margin-left">2</property>
                 <property name="margin-start">2</property>
-                <property name="vexpand">True</property>
+                <property name="vexpand">False</property>
                 <property name="label" translatable="yes">The axis letter is on
 the Fwd / plus (+)
 direction</property>
@@ -2866,45 +2875,24 @@ direction</property>
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <child>
-                  <object class="GtkBox">
+                  <object class="GtkComboBoxText" id="Sp0_Idx_Unit">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">What each index's distance is: deg - degrees; div - divisions of a circle (6 div = 60 deg).  The number stays the same when you change this, so check it.</property>
+                    <property name="halign">start</property>
                     <property name="valign">center</property>
                     <property name="margin-left">4</property>
                     <property name="margin-start">4</property>
-                    <property name="orientation">vertical</property>
-                    <child>
-                      <object class="HAL_RadioButton" id="Sp0_Set_Idx_bW_Deg">
-                        <property name="label" translatable="yes">deg</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
-                        <property name="draw-indicator">True</property>
-                        <property name="group">Sp0_Set_Idx_bW_Div</property>
-                        <signal name="toggled" handler="Sp0_Set_Idx_DegDiv" swapped="no"/>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <object class="HAL_RadioButton" id="Sp0_Set_Idx_bW_Div">
-                        <property name="label" translatable="yes">div</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
-                        <property name="draw-indicator">True</property>
-                        <property name="group">Sp0_Set_Idx_bW_Deg</property>
-                        <signal name="toggled" handler="Sp0_Set_Idx_DegDiv" swapped="no"/>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
+                    <property name="active-id">deg</property>
+                    <items>
+                      <item id="deg" translatable="yes">deg</item>
+                      <item id="div" translatable="yes">div</item>
+                    </items>
+                    <signal name="changed" handler="Sp0_Set_Idx_Unit" swapped="no"/>
+                    <signal name="scroll-event" handler="Unit_Ignore_Scroll" swapped="no"/>
+                    <style>
+                      <class name="unit-list"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="name">idx</property>
@@ -3203,52 +3191,6 @@ direction</property>
                         <property name="position">0</property>
                       </packing>
                     </child>
-                    <child>
-                      <object class="GtkBox" id="X_Idx_DegDiv_Box">
-                        <property name="can-focus">False</property>
-                        <property name="valign">center</property>
-                        <property name="margin-left">4</property>
-                        <property name="margin-start">4</property>
-                        <property name="orientation">vertical</property>
-                        <child>
-                          <object class="HAL_RadioButton" id="X_Idx_Deg">
-                            <property name="label" translatable="yes">deg</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">X_Idx_Div</property>
-                            <signal name="toggled" handler="X_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="HAL_RadioButton" id="X_Idx_Div">
-                            <property name="label" translatable="yes">div</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">X_Idx_Deg</property>
-                            <signal name="toggled" handler="X_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
                   </object>
                   <packing>
                     <property name="name">idx</property>
@@ -3499,52 +3441,6 @@ direction</property>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
                         <property name="position">0</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <object class="GtkBox" id="Z_Idx_DegDiv_Box">
-                        <property name="can-focus">False</property>
-                        <property name="valign">center</property>
-                        <property name="margin-left">4</property>
-                        <property name="margin-start">4</property>
-                        <property name="orientation">vertical</property>
-                        <child>
-                          <object class="HAL_RadioButton" id="Z_Idx_Deg">
-                            <property name="label" translatable="yes">deg</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">Z_Idx_Div</property>
-                            <signal name="toggled" handler="Z_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="HAL_RadioButton" id="Z_Idx_Div">
-                            <property name="label" translatable="yes">div</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">Z_Idx_Deg</property>
-                            <signal name="toggled" handler="Z_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
                       </packing>
                     </child>
                   </object>
@@ -3801,52 +3697,6 @@ direction</property>
                         <property name="position">0</property>
                       </packing>
                     </child>
-                    <child>
-                      <object class="GtkBox" id="U_Idx_DegDiv_Box">
-                        <property name="can-focus">False</property>
-                        <property name="valign">center</property>
-                        <property name="margin-left">4</property>
-                        <property name="margin-start">4</property>
-                        <property name="orientation">vertical</property>
-                        <child>
-                          <object class="HAL_RadioButton" id="U_Idx_Deg">
-                            <property name="label" translatable="yes">deg</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">U_Idx_Div</property>
-                            <signal name="toggled" handler="U_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="HAL_RadioButton" id="U_Idx_Div">
-                            <property name="label" translatable="yes">div</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">U_Idx_Deg</property>
-                            <signal name="toggled" handler="U_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
                   </object>
                   <packing>
                     <property name="name">idx</property>
@@ -4099,52 +3949,6 @@ direction</property>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
                         <property name="position">0</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <object class="GtkBox" id="V_Idx_DegDiv_Box">
-                        <property name="can-focus">False</property>
-                        <property name="valign">center</property>
-                        <property name="margin-left">4</property>
-                        <property name="margin-start">4</property>
-                        <property name="orientation">vertical</property>
-                        <child>
-                          <object class="HAL_RadioButton" id="V_Idx_Deg">
-                            <property name="label" translatable="yes">deg</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">V_Idx_Div</property>
-                            <signal name="toggled" handler="V_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="HAL_RadioButton" id="V_Idx_Div">
-                            <property name="label" translatable="yes">div</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">V_Idx_Deg</property>
-                            <signal name="toggled" handler="V_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
                       </packing>
                     </child>
                   </object>
@@ -4401,52 +4205,6 @@ direction</property>
                         <property name="position">0</property>
                       </packing>
                     </child>
-                    <child>
-                      <object class="GtkBox" id="W_Idx_DegDiv_Box">
-                        <property name="can-focus">False</property>
-                        <property name="valign">center</property>
-                        <property name="margin-left">4</property>
-                        <property name="margin-start">4</property>
-                        <property name="orientation">vertical</property>
-                        <child>
-                          <object class="HAL_RadioButton" id="W_Idx_Deg">
-                            <property name="label" translatable="yes">deg</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">W_Idx_Div</property>
-                            <signal name="toggled" handler="W_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="HAL_RadioButton" id="W_Idx_Div">
-                            <property name="label" translatable="yes">div</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">W_Idx_Deg</property>
-                            <signal name="toggled" handler="W_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
                   </object>
                   <packing>
                     <property name="name">idx</property>
@@ -4574,7 +4332,7 @@ direction</property>
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Index count: +1 for each Fwd index, -1 for each Rev. Resets to 0 when LinuxCNC starts, when the distance or deg/div changes, or when you double-click it.</property>
+                        <property name="tooltip-text" translatable="yes">Index count: +1 for each Fwd index, -1 for each Rev. Resets to 0 when LinuxCNC starts, when the distance or deg/div/rev changes, or when you double-click it.</property>
                         <property name="valign">center</property>
                         <property name="relief">none</property>
                         <signal name="clicked" handler="Idx_Count_Clicked" swapped="no"/>
@@ -4646,7 +4404,7 @@ direction</property>
                       </packing>
                     </child>
                     <child>
-                      <!-- A/B/C: up to 99,999,999.00 deg or 999,999.999 rev,
+                      <!-- A/B/C: up to 99,999,999.00 deg, 99,999.99 div or 999,999.999 rev,
                            shown with thousands commas and typed with or
                            without them - see Sync_Dist_Output and
                            Sync_Dist_Strip_Commas in Rosetta_main.py
@@ -4654,7 +4412,7 @@ direction</property>
                       <object class="GtkSpinButton" id="A_Sync_Dist">
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
-                        <property name="tooltip-text" translatable="yes">How far A turns, in degrees or revolutions (deg / rev, right).  Commas are optional.  Press Enter to tidy the number.</property>
+                        <property name="tooltip-text" translatable="yes">How far A turns, in degrees, divisions of a circle or revolutions (deg / div / rev, right).  Commas are optional.  Press Enter to tidy the number.</property>
                         <property name="valign">center</property>
                         <property name="width-chars">13</property>
                         <property name="text" translatable="yes">0.00</property>
@@ -4710,45 +4468,25 @@ direction</property>
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkBox" id="A_Idx_DegDiv_Box">
+                      <object class="GtkComboBoxText" id="A_Idx_Unit">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
+                        <property name="tooltip-text" translatable="yes">What each index's distance is: deg - degrees; div - divisions of a circle (6 div = 60 deg); rev - revolutions (1 rev = 360 deg).  The number stays the same when you change this, so check it.</property>
+                        <property name="halign">start</property>
                         <property name="valign">center</property>
                         <property name="margin-left">4</property>
                         <property name="margin-start">4</property>
-                        <property name="orientation">vertical</property>
-                        <child>
-                          <object class="HAL_RadioButton" id="A_Idx_Deg">
-                            <property name="label" translatable="yes">deg</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">A_Idx_Div</property>
-                            <signal name="toggled" handler="A_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="HAL_RadioButton" id="A_Idx_Div">
-                            <property name="label" translatable="yes">div</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">A_Idx_Deg</property>
-                            <signal name="toggled" handler="A_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
+                        <property name="active-id">deg</property>
+                        <items>
+                          <item id="deg" translatable="yes">deg</item>
+                          <item id="div" translatable="yes">div</item>
+                          <item id="rev" translatable="yes">rev</item>
+                        </items>
+                        <signal name="changed" handler="A_Set_Idx_Unit" swapped="no"/>
+                        <signal name="scroll-event" handler="Unit_Ignore_Scroll" swapped="no"/>
+                        <style>
+                          <class name="unit-list"/>
+                        </style>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -4762,52 +4500,25 @@ direction</property>
                   </packing>
                 </child>
                 <child>
-                  <!-- deg / rev for the Sync Distance (Sync_Set_Unit) - laid
-                       out like the Indexing page's deg / div beside it, so
-                       the column stays the same width. Plain GtkRadioButtons:
-                       no HAL pins needed. -->
-                  <object class="GtkBox" id="A_Sync_Dist_UOM">
+                  <object class="GtkComboBoxText" id="A_Sync_Unit">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">What the distance is: deg - degrees; div - divisions of a circle (6 div = 60 deg, one sixth of a turn); rev - revolutions (1 rev = 360 deg).  The number stays the same when you change this, so check it.</property>
                     <property name="halign">start</property>
                     <property name="valign">center</property>
                     <property name="margin-left">4</property>
                     <property name="margin-start">4</property>
-                    <property name="orientation">vertical</property>
-                    <child>
-                      <object class="GtkRadioButton" id="A_Sync_Unit_Deg">
-                        <property name="label" translatable="yes">deg</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Distance in degrees (2 decimals)</property>
-                        <property name="active">True</property>
-                        <property name="draw-indicator">True</property>
-                        <signal name="toggled" handler="Sync_Set_Unit" swapped="no"/>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <object class="GtkRadioButton" id="A_Sync_Unit_Rev">
-                        <property name="label" translatable="yes">rev</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Distance in revolutions (3 decimals) - 1 rev = 360 deg.  Exact for halves, quarters and eighths of a turn; for thirds or sixths use deg (0.333 rev is 119.88 deg, not 120).</property>
-                        <property name="draw-indicator">True</property>
-                        <property name="group">A_Sync_Unit_Deg</property>
-                        <signal name="toggled" handler="Sync_Set_Unit" swapped="no"/>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
+                    <property name="active-id">deg</property>
+                    <items>
+                      <item id="deg" translatable="yes">deg</item>
+                      <item id="div" translatable="yes">div</item>
+                      <item id="rev" translatable="yes">rev</item>
+                    </items>
+                    <signal name="changed" handler="Sync_Set_Unit" swapped="no"/>
+                    <signal name="scroll-event" handler="Unit_Ignore_Scroll" swapped="no"/>
+                    <style>
+                      <class name="unit-list"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="name">sync</property>
@@ -4918,7 +4629,7 @@ direction</property>
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Index count: +1 for each Fwd index, -1 for each Rev. Resets to 0 when LinuxCNC starts, when the distance or deg/div changes, or when you double-click it.</property>
+                        <property name="tooltip-text" translatable="yes">Index count: +1 for each Fwd index, -1 for each Rev. Resets to 0 when LinuxCNC starts, when the distance or deg/div/rev changes, or when you double-click it.</property>
                         <property name="valign">center</property>
                         <property name="relief">none</property>
                         <signal name="clicked" handler="Idx_Count_Clicked" swapped="no"/>
@@ -4990,7 +4701,7 @@ direction</property>
                       </packing>
                     </child>
                     <child>
-                      <!-- A/B/C: up to 99,999,999.00 deg or 999,999.999 rev,
+                      <!-- A/B/C: up to 99,999,999.00 deg, 99,999.99 div or 999,999.999 rev,
                            shown with thousands commas and typed with or
                            without them - see Sync_Dist_Output and
                            Sync_Dist_Strip_Commas in Rosetta_main.py
@@ -4998,7 +4709,7 @@ direction</property>
                       <object class="GtkSpinButton" id="B_Sync_Dist">
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
-                        <property name="tooltip-text" translatable="yes">How far B turns, in degrees or revolutions (deg / rev, right).  Commas are optional.  Press Enter to tidy the number.</property>
+                        <property name="tooltip-text" translatable="yes">How far B turns, in degrees, divisions of a circle or revolutions (deg / div / rev, right).  Commas are optional.  Press Enter to tidy the number.</property>
                         <property name="valign">center</property>
                         <property name="width-chars">13</property>
                         <property name="text" translatable="yes">0.00</property>
@@ -5039,45 +4750,25 @@ direction</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <child>
-                      <object class="GtkBox" id="B_Idx_DegDiv_Box">
+                      <object class="GtkComboBoxText" id="B_Idx_Unit">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
+                        <property name="tooltip-text" translatable="yes">What each index's distance is: deg - degrees; div - divisions of a circle (6 div = 60 deg); rev - revolutions (1 rev = 360 deg).  The number stays the same when you change this, so check it.</property>
+                        <property name="halign">start</property>
                         <property name="valign">center</property>
                         <property name="margin-left">4</property>
                         <property name="margin-start">4</property>
-                        <property name="orientation">vertical</property>
-                        <child>
-                          <object class="HAL_RadioButton" id="B_Idx_Deg">
-                            <property name="label" translatable="yes">deg</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">B_Idx_Div</property>
-                            <signal name="toggled" handler="B_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="HAL_RadioButton" id="B_Idx_Div">
-                            <property name="label" translatable="yes">div</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">B_Idx_Deg</property>
-                            <signal name="toggled" handler="B_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
+                        <property name="active-id">deg</property>
+                        <items>
+                          <item id="deg" translatable="yes">deg</item>
+                          <item id="div" translatable="yes">div</item>
+                          <item id="rev" translatable="yes">rev</item>
+                        </items>
+                        <signal name="changed" handler="B_Set_Idx_Unit" swapped="no"/>
+                        <signal name="scroll-event" handler="Unit_Ignore_Scroll" swapped="no"/>
+                        <style>
+                          <class name="unit-list"/>
+                        </style>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -5106,52 +4797,25 @@ direction</property>
                   </packing>
                 </child>
                 <child>
-                  <!-- deg / rev for the Sync Distance (Sync_Set_Unit) - laid
-                       out like the Indexing page's deg / div beside it, so
-                       the column stays the same width. Plain GtkRadioButtons:
-                       no HAL pins needed. -->
-                  <object class="GtkBox" id="B_Sync_Dist_UOM">
+                  <object class="GtkComboBoxText" id="B_Sync_Unit">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">What the distance is: deg - degrees; div - divisions of a circle (6 div = 60 deg, one sixth of a turn); rev - revolutions (1 rev = 360 deg).  The number stays the same when you change this, so check it.</property>
                     <property name="halign">start</property>
                     <property name="valign">center</property>
                     <property name="margin-left">4</property>
                     <property name="margin-start">4</property>
-                    <property name="orientation">vertical</property>
-                    <child>
-                      <object class="GtkRadioButton" id="B_Sync_Unit_Deg">
-                        <property name="label" translatable="yes">deg</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Distance in degrees (2 decimals)</property>
-                        <property name="active">True</property>
-                        <property name="draw-indicator">True</property>
-                        <signal name="toggled" handler="Sync_Set_Unit" swapped="no"/>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <object class="GtkRadioButton" id="B_Sync_Unit_Rev">
-                        <property name="label" translatable="yes">rev</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Distance in revolutions (3 decimals) - 1 rev = 360 deg.  Exact for halves, quarters and eighths of a turn; for thirds or sixths use deg (0.333 rev is 119.88 deg, not 120).</property>
-                        <property name="draw-indicator">True</property>
-                        <property name="group">B_Sync_Unit_Deg</property>
-                        <signal name="toggled" handler="Sync_Set_Unit" swapped="no"/>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
+                    <property name="active-id">deg</property>
+                    <items>
+                      <item id="deg" translatable="yes">deg</item>
+                      <item id="div" translatable="yes">div</item>
+                      <item id="rev" translatable="yes">rev</item>
+                    </items>
+                    <signal name="changed" handler="Sync_Set_Unit" swapped="no"/>
+                    <signal name="scroll-event" handler="Unit_Ignore_Scroll" swapped="no"/>
+                    <style>
+                      <class name="unit-list"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="name">sync</property>
@@ -5264,7 +4928,7 @@ direction</property>
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Index count: +1 for each Fwd index, -1 for each Rev. Resets to 0 when LinuxCNC starts, when the distance or deg/div changes, or when you double-click it.</property>
+                        <property name="tooltip-text" translatable="yes">Index count: +1 for each Fwd index, -1 for each Rev. Resets to 0 when LinuxCNC starts, when the distance or deg/div/rev changes, or when you double-click it.</property>
                         <property name="valign">center</property>
                         <property name="relief">none</property>
                         <signal name="clicked" handler="Idx_Count_Clicked" swapped="no"/>
@@ -5336,7 +5000,7 @@ direction</property>
                       </packing>
                     </child>
                     <child>
-                      <!-- A/B/C: up to 99,999,999.00 deg or 999,999.999 rev,
+                      <!-- A/B/C: up to 99,999,999.00 deg, 99,999.99 div or 999,999.999 rev,
                            shown with thousands commas and typed with or
                            without them - see Sync_Dist_Output and
                            Sync_Dist_Strip_Commas in Rosetta_main.py
@@ -5344,7 +5008,7 @@ direction</property>
                       <object class="GtkSpinButton" id="C_Sync_Dist">
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
-                        <property name="tooltip-text" translatable="yes">How far C turns, in degrees or revolutions (deg / rev, right).  Commas are optional.  Press Enter to tidy the number.</property>
+                        <property name="tooltip-text" translatable="yes">How far C turns, in degrees, divisions of a circle or revolutions (deg / div / rev, right).  Commas are optional.  Press Enter to tidy the number.</property>
                         <property name="valign">center</property>
                         <property name="width-chars">13</property>
                         <property name="text" translatable="yes">0.00</property>
@@ -5400,45 +5064,25 @@ direction</property>
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkBox" id="C_Idx_DegDiv_Box">
+                      <object class="GtkComboBoxText" id="C_Idx_Unit">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
+                        <property name="tooltip-text" translatable="yes">What each index's distance is: deg - degrees; div - divisions of a circle (6 div = 60 deg); rev - revolutions (1 rev = 360 deg).  The number stays the same when you change this, so check it.</property>
+                        <property name="halign">start</property>
                         <property name="valign">center</property>
                         <property name="margin-left">4</property>
                         <property name="margin-start">4</property>
-                        <property name="orientation">vertical</property>
-                        <child>
-                          <object class="HAL_RadioButton" id="C_Idx_Deg">
-                            <property name="label" translatable="yes">deg</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">C_Idx_Div</property>
-                            <signal name="toggled" handler="C_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="HAL_RadioButton" id="C_Idx_Div">
-                            <property name="label" translatable="yes">div</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">False</property>
-                            <property name="draw-indicator">True</property>
-                            <property name="group">C_Idx_Deg</property>
-                            <signal name="toggled" handler="C_Set_Idx_DegDiv" swapped="no"/>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
+                        <property name="active-id">deg</property>
+                        <items>
+                          <item id="deg" translatable="yes">deg</item>
+                          <item id="div" translatable="yes">div</item>
+                          <item id="rev" translatable="yes">rev</item>
+                        </items>
+                        <signal name="changed" handler="C_Set_Idx_Unit" swapped="no"/>
+                        <signal name="scroll-event" handler="Unit_Ignore_Scroll" swapped="no"/>
+                        <style>
+                          <class name="unit-list"/>
+                        </style>
                       </object>
                       <packing>
                         <property name="expand">False</property>
@@ -5452,52 +5096,25 @@ direction</property>
                   </packing>
                 </child>
                 <child>
-                  <!-- deg / rev for the Sync Distance (Sync_Set_Unit) - laid
-                       out like the Indexing page's deg / div beside it, so
-                       the column stays the same width. Plain GtkRadioButtons:
-                       no HAL pins needed. -->
-                  <object class="GtkBox" id="C_Sync_Dist_UOM">
+                  <object class="GtkComboBoxText" id="C_Sync_Unit">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
+                    <property name="tooltip-text" translatable="yes">What the distance is: deg - degrees; div - divisions of a circle (6 div = 60 deg, one sixth of a turn); rev - revolutions (1 rev = 360 deg).  The number stays the same when you change this, so check it.</property>
                     <property name="halign">start</property>
                     <property name="valign">center</property>
                     <property name="margin-left">4</property>
                     <property name="margin-start">4</property>
-                    <property name="orientation">vertical</property>
-                    <child>
-                      <object class="GtkRadioButton" id="C_Sync_Unit_Deg">
-                        <property name="label" translatable="yes">deg</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Distance in degrees (2 decimals)</property>
-                        <property name="active">True</property>
-                        <property name="draw-indicator">True</property>
-                        <signal name="toggled" handler="Sync_Set_Unit" swapped="no"/>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <object class="GtkRadioButton" id="C_Sync_Unit_Rev">
-                        <property name="label" translatable="yes">rev</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">True</property>
-                        <property name="receives-default">False</property>
-                        <property name="tooltip-text" translatable="yes">Distance in revolutions (3 decimals) - 1 rev = 360 deg.  Exact for halves, quarters and eighths of a turn; for thirds or sixths use deg (0.333 rev is 119.88 deg, not 120).</property>
-                        <property name="draw-indicator">True</property>
-                        <property name="group">C_Sync_Unit_Deg</property>
-                        <signal name="toggled" handler="Sync_Set_Unit" swapped="no"/>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
+                    <property name="active-id">deg</property>
+                    <items>
+                      <item id="deg" translatable="yes">deg</item>
+                      <item id="div" translatable="yes">div</item>
+                      <item id="rev" translatable="yes">rev</item>
+                    </items>
+                    <signal name="changed" handler="Sync_Set_Unit" swapped="no"/>
+                    <signal name="scroll-event" handler="Unit_Ignore_Scroll" swapped="no"/>
+                    <style>
+                      <class name="unit-list"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="name">sync</property>
@@ -6627,7 +6244,7 @@ direction</property>
             </child>
           </object>
           <packing>
-            <property name="expand">False</property>
+            <property name="expand">True</property>
             <property name="fill">True</property>
             <property name="position">0</property>
           </packing>
