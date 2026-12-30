@@ -58,7 +58,8 @@
 #          deg / div list for the spindles
 #   1.12 - 30 December 2026 - Threading: Pause / Continue and Pause
 #          After Pass; Return to Start works while a cut is paused;
-#          index arrows gray out for an axis not in use
+#          index arrows gray out for an axis not in use;
+#          idx_debug.log starts afresh at 1 MB
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -625,9 +626,18 @@ s = linuxcnc.stat()
 # launcher), so print() output has nowhere visible to go - this mirrors the
 # relevant prints to a file so they can be watched during live testing.
 IDX_LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "idx_debug.log")
+# Once the log reaches this size it becomes idx_debug.log.1 (replacing the
+# one before) and a new one is started, so the two never take more than
+# about 2 MB of the card.
+IDX_LOG_MAX_BYTES = 1000000
 
 def idx_log(msg):
     print(msg)
+    try:
+        if os.path.exists(IDX_LOG_PATH) and os.path.getsize(IDX_LOG_PATH) >= IDX_LOG_MAX_BYTES:
+            os.replace(IDX_LOG_PATH, IDX_LOG_PATH + ".1")
+    except OSError:
+        pass
     try:
         with open(IDX_LOG_PATH, "a") as f:
             f.write(time.strftime("%H:%M:%S") + " " + msg + "\n")

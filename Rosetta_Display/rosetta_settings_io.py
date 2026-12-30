@@ -62,6 +62,8 @@
 #         gear_ratio, lead_inch) and calculated_scale / scale_mismatch
 #   1.6 - 26 November 2026 - the lead is kept as typed with its unit
 #         (lead, lead_unit "in"/"mm"); migrate_lead converts lead_inch
+#   1.7 - 30 December 2026 - a save waits until the new file is on the
+#         card before it replaces the old one (sync_file, replace_file)
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -827,6 +829,32 @@ def settings_text(data):
     return header + json.dumps(data, indent=2) + "\n" + SETTINGS_FOOTER
 
 
+def sync_file(f):
+    '''
+    Waits until everything written to the open file f is on the card,
+    not just in memory.
+    '''
+    f.flush()
+    os.fsync(f.fileno())
+
+
+def replace_file(tmp_path, path):
+    '''
+    Puts tmp_path (already synced with sync_file) in path's place, and
+    waits until the rename is on the card too. The folder's sync is only
+    an extra: if it isn't possible, the rename has still been done.
+    '''
+    os.replace(tmp_path, path)
+    try:
+        folder = os.open(os.path.dirname(os.path.abspath(path)), os.O_RDONLY)
+        try:
+            os.fsync(folder)
+        finally:
+            os.close(folder)
+    except OSError:
+        pass
+
+
 def save_settings(data, path=SETTINGS_PATH):
     '''
     Writes data as JSON to path, atomically: write to a temp file in the
@@ -834,12 +862,15 @@ def save_settings(data, path=SETTINGS_PATH):
     a single filesystem rename, so a reader can never observe a
     half-written file - cheap insurance against a Pi losing power
     mid-write, which the old direct open(path, "w") had no protection
-    against at all. The JSON is wrapped in SETTINGS_HEADER/_FOOTER.
+    against at all. The new file is on the card before it replaces the
+    old one, so a power cut leaves one or the other, whole. The JSON is
+    wrapped in SETTINGS_HEADER/_FOOTER.
     '''
     tmp_path = path + ".tmp"
     with open(tmp_path, "w") as f:
         f.write(settings_text(data))
-    os.replace(tmp_path, path)
+        sync_file(f)
+    replace_file(tmp_path, path)
 
 
 def _xml_tag(text, tag, default=None, cast=str):
@@ -961,6 +992,7 @@ def _migrate_legacy_xml(xml_text, path):
         try:
             with open(backup_path, "w") as f:
                 f.write(xml_text)
+                sync_file(f)
             print("Backed up legacy XML settings to " + backup_path)
         except OSError as e:
             print("Could not write legacy XML backup " + backup_path + ": " + str(e))
@@ -971,11 +1003,12 @@ def _migrate_legacy_xml(xml_text, path):
     try:
         with open(tmp_path, "w") as f:
             f.write(settings_text(settings))
+            sync_file(f)
         with open(tmp_path, "r") as f:
             round_tripped = parse_settings_text(f.read())
         if "axes" not in round_tripped or "channel_assignments" not in round_tripped:
             raise ValueError("converted JSON is missing expected top-level keys")
-        os.replace(tmp_path, path)
+        replace_file(tmp_path, path)
         print("Migrated " + path + " from legacy XML to JSON (format_version "
               + str(FORMAT_VERSION) + ") - original backed up to " + backup_path)
     except (OSError, ValueError) as e:

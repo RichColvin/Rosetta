@@ -86,6 +86,7 @@
 #         lead + lead_unit                                            #
 #   1.19 - 04 December 2026 - installs the service that stops         #
 #         LinuxCNC cleanly at shutdown (one-time step)                #
+#   1.20 - 30 December 2026 - waits for the card when adding notes    #
 #                                                                     #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
@@ -331,10 +332,11 @@ def add_notes_to_other_files(main_path):
         try:
             with open(tmp_path, "w") as f:
                 f.write(new)
+                rosetta_settings_io.sync_file(f)
             with open(tmp_path, "r") as f:
                 if rosetta_settings_io.parse_settings_text(f.read()) != data:
                     raise ValueError("settings changed on rewrite")
-            os.replace(tmp_path, path)
+            rosetta_settings_io.replace_file(tmp_path, path)
             print("Added the explanatory notes to " + name)
         except (OSError, ValueError) as e:
             print("NOTE: could not add notes to " + name + " (" + str(e) + ") - left as it is.")
