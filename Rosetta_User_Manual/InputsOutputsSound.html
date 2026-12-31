@@ -26,7 +26,7 @@
 <main class="page">
   <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Inputs, Outputs, and Sounds</span></p>
   <h1>Inputs, Outputs, and Sounds</h1>
-  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Limit-Switches">Limit Switches</a></li><li class="toc-l1"><a href="#Assign-a-Limit-Switch-to-an-Axis">Assign a Limit Switch to an Axis</a></li><li class="toc-l1"><a href="#Limit-Switch-Types">Limit Switch Types</a></li><li class="toc-l1"><a href="#Switch-Configuration">Switch Configuration</a></li><li class="toc-l1"><a href="#Pause-Button">Pause Button</a></li><li class="toc-l0"><a href="#E-Stop-Button">E-Stop Button</a></li><li class="toc-l0"><a href="#Signal-Tower">Signal Tower</a></li><li class="toc-l0"><a href="#Sounds_">Sounds</a></li><li class="toc-l0"><a href="#Phone-Alerts">Phone Alerts</a></li><li class="toc-l1"><a href="#Setting-Up-Phone-Alerts">Setting Up Phone Alerts</a></li><li class="toc-l1"><a href="#What-Is-Sent">What Is Sent</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#Limit-Switches">Limit Switches</a></li><li class="toc-l1"><a href="#Assign-a-Limit-Switch-to-an-Axis">Assign a Limit Switch to an Axis</a></li><li class="toc-l1"><a href="#Limit-Switch-Types">Limit Switch Types</a></li><li class="toc-l1"><a href="#Switch-Configuration">Switch Configuration</a></li><li class="toc-l1"><a href="#Pause-Button">Pause Button</a></li><li class="toc-l1"><a href="#Probe_">Probe</a></li><li class="toc-l0"><a href="#E-Stop-Button">E-Stop Button</a></li><li class="toc-l0"><a href="#Signal-Tower">Signal Tower</a></li><li class="toc-l0"><a href="#Sounds_">Sounds</a></li><li class="toc-l0"><a href="#Phone-Alerts">Phone Alerts</a></li><li class="toc-l1"><a href="#Setting-Up-Phone-Alerts">Setting Up Phone Alerts</a></li><li class="toc-l1"><a href="#What-Is-Sent">What Is Sent</a></li></ul></nav>
   <div class="content">
 
 <p class="note"><strong>Key Note:</strong> The configuration program cannot be run when the <span class="rosetta">Rosetta</span> program is running.  It is designed so that you configure the way <span class="rosetta">Rosetta</span> works, then run the system.
@@ -59,7 +59,7 @@
 </li><li>that switch is triggered.
 </li></ol><p class="vspace"><ins><strong>Note</strong></ins>: The axis to which a limit switch is assigned will <ins>not</ins> be in a limit mode if there is a break in the wire.  Thusly, you should test to ensure it works before expecting it to (and find out it does not).
 </p></td></tr></table>
-<p><strong>Note:</strong> This setting applies to all limit switches configured for the system.  You cannot have one limit switch be configured as NC and another as NO.
+<p><strong>Note:</strong> This setting applies to all limit switches configured for the system.  You cannot have one limit switch be configured as NC and another as NO.  The one exception is a jack set to <a href="#Probe">Probe</a>, which is always normally open (NO), whichever is chosen here.
 </p>
 <p class="vspace">Whenever a limit switch reads open - at startup, or while running - <span class="rosetta">Rosetta</span> shows a message naming the axis and the limit jack, for example <em>X max limit switch (limit jack 2) is open</em>.  With NC switches this also happens when no switch is plugged into a jack that is assigned, or its wire is broken.  It is the same thing that turns the signal tower red and sounds the siren.
 </p><ul><li><span style="color: #CD3C21;">Do not assign a limit jack that has no switch plugged into it.</span>  Set it to <strong>Not used</strong> instead, or the machine will always think that axis is on its limit.
@@ -90,6 +90,9 @@
 </p></td></tr><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"> <strong>Pause button</strong>
 </td><td style="padding-left: 6px; padding-right: 6px;" valign="top">
 <p>For any jack used for the <a href="#PauseButton">Pause button</a> instead of a limit switch.
+</p></td></tr><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"> <strong>Probe</strong>
+</td><td style="padding-left: 6px; padding-right: 6px;" valign="top">
+<p>For the jack used for a <a href="#Probe">probe</a> (a touch plate) instead of a limit switch.
 </p></td></tr><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"> <strong>Not used</strong>
 </td><td style="padding-left: 6px; padding-right: 6px;" valign="top">
 <p>For any jack with nothing plugged into it.  For NC connections, this is critical if no switch it is to be used.  Otherwise, there will be an open circuit and a limit will be triggered for that axis.
@@ -98,9 +101,9 @@
 </p><ol><li>One <strong>both ends</strong> jack, or
 </li><li>One <strong>min</strong> jack, or
 </li><li>One <strong>max</strong> jack, or
-</li><li>One <strong>min</strong> and one <strong>max</strong> jack, and
-</li><li>One <strong>pause button</strong>
-</li></ol><p class="vspace"><strong><ins>Notes</ins>:</strong>
+</li><li>One <strong>min</strong> and one <strong>max</strong> jack.
+</li></ol><p class="vspace">In addition, the system can have one <strong>pause button</strong> and one <strong>probe</strong>, each on a jack of its own.
+</p><p class="vspace"><strong><ins>Notes</ins>:</strong>
 </p><ol><li>Spindles using the Sp0 or Sp1 connections cannot have limit switches assigned to them.
 </li><li>Cabling for the <a href="LimitSwitchCabling.html">limit switches</a>.
 </li></ol><p class="vspace"><a id="PauseButton"></a>
@@ -132,7 +135,21 @@
 </p>
 <p class="vspace"><strong><ins>Notes</ins>:</strong>
 </p><ol><li>The Pause button is wired like a limit switch - see <a href="LimitSwitchCabling.html">Limit Switch Cabling</a>.
-</li></ol><hr/>
+</li></ol><p class="vspace"><a id="Probe"></a>
+</p><h2 id="Probe_">Probe</h2>
+<p>Instead of a limit switch, one limit jack may be used for a <strong>probe</strong>, which finds the surface of the work so you can set zero there.  The probe is a <strong>touch plate</strong>: aluminum foil laid on the work, and a ground clip on the cutter.  A probe move (<strong>G38.2</strong>) feeds the cutter toward the work and stops when it touches the foil.
+</p>
+<p class="vspace">To use a probe, set the jack it is plugged into to <strong>Probe</strong>.  Only one jack can be the Probe; choosing it on a second jack is flagged as <strong>Duplicate!</strong> and is not saved until it is corrected.
+</p>
+<p class="vspace"><strong>A Probe jack is always normally open (NO)</strong>, whatever <strong>Limit Switch Type</strong> is set to.  The limit switches and the Pause button go on following that setting.
+</p>
+<p class="vspace">While a jack is set to Probe, the main screen shows <strong>Probe not touching</strong> or <strong>Probe touching</strong> below the Device lists.
+</p><ul><li><span style="color: #CD3C21;"><strong>Check this before every probe move.</strong></span>  With nothing moving, touch the clip to the foil by hand: the screen must change to <strong>Probe touching</strong>.  A broken wire, or a clip that has come off, reads as not touching, and the cutter would not stop at the foil.
+</li><li>Take the clip and the foil off before cutting.  If the probe touches during any other move, LinuxCNC stops the machine.
+</li></ul><p class="vspace">Using the probe does not drive a fault: there is no red light or siren.
+</p>
+<p class="vspace">For the wiring, how to use it, and how to set zero from it, see <a href="TouchPlate.html">Touch Plate Cabling</a>.
+</p><hr/>
 <p><a id="EStopButton"></a>
 </p><h1 id="E-Stop-Button">E-Stop Button</h1>
 <p>For the E-Stop button, this is either set as connected, or not.  The E-Stop button plugs into the Base Box.

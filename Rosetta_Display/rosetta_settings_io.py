@@ -66,6 +66,7 @@
 #         card before it replaces the old one (sync_file, replace_file)
 #   1.8 - 31 December 2026 - signal_tower_relays: how the signal
 #         tower's relays switch on (high or low)
+#   1.9 - 31 December 2026 - probe_jack: the limit jack set to Probe
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -677,6 +678,29 @@ def pi_temp_settings(settings):
     if warning >= alarm:
         warning, alarm = PI_TEMP_WARNING_DEFAULT, PI_TEMP_ALARM_DEFAULT
     return warning, alarm, settings.get("pi_temp_alarm_sound", True) is not False
+
+
+# A limit jack can take a touch probe instead of a limit switch:
+# limit_switches value "Probe", on one jack only (LinuxCNC has one probe
+# input) - the lowest-numbered wins. Always normally open, whatever
+# limit_switch_type says (Rich, 31 December 2026). See docs/probing.md.
+PROBE_JACK_VALUE = "Probe"
+
+
+def probe_jack(settings):
+    '''
+    The limit jack ("1".."6") set to Probe, or None. Jacks 4-6 count
+    only with the expansion box connected. Used by the HAL generator and
+    the main panel, so the panel's light exists exactly when it's wired.
+    '''
+    stored = settings.get("limit_switches")
+    if not isinstance(stored, dict):
+        return None
+    expansion = settings.get("expansion_box") is True
+    for jack in ("1", "2", "3", "4", "5", "6"):
+        if stored.get(jack) == PROBE_JACK_VALUE and (expansion or jack in ("1", "2", "3")):
+            return jack
+    return None
 
 
 # How the signal tower's relays switch on: "high" (their input driven

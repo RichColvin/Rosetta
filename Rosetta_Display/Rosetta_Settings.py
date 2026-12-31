@@ -62,6 +62,8 @@
 #         NN" note on that channel
 #   1.11 - 31 December 2026 - Signal Tower: relays active high (the
 #         Rosetta PCB) or active low (separate relays)
+#   1.12 - 31 December 2026 - a limit jack can be set to Probe (a
+#         touch plate; always normally open), with its own notes
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -320,6 +322,15 @@ LIMIT_JACK_NOT_USED = "Not used"
 LIMIT_JACK_PAUSE = "Pause"
 LIMIT_JACK_PAUSE_LABEL = "Pause button"
 
+# Or a touch probe (31 December 2026, Rich) - limit_switches value
+# "Probe", on one jack only. Always normally open, whatever the Limit
+# Switch Type; see rosetta_settings_io.probe_jack.
+LIMIT_JACK_PROBE = rosetta_settings_io.PROBE_JACK_VALUE
+LIMIT_JACK_PROBE_LABEL = "Probe"
+
+# The choices that aren't a limit switch, each on one jack only.
+LIMIT_JACK_SINGLES = (LIMIT_JACK_PAUSE, LIMIT_JACK_PROBE)
+
 # limit_switches value suffix -> which end(s) of travel it covers, and
 # the text the combo shows for it (after the letter).
 LIMIT_ENDS = {"": "both", " min": "min", " max": "max"}
@@ -348,6 +359,8 @@ def _limit_value_label(value):
     '''The combo text for a limit_switches value ("" -> "Not used").'''
     if value == LIMIT_JACK_PAUSE:
         return LIMIT_JACK_PAUSE_LABEL
+    if value == LIMIT_JACK_PROBE:
+        return LIMIT_JACK_PROBE_LABEL
     parsed = _parse_limit_value(value)
     if parsed is None:
         return LIMIT_JACK_NOT_USED
@@ -359,7 +372,7 @@ def _save_limit_jacks(jacks):
     Persists the Axis Selection page's limit jack choices into
     RosettaSet_v1.ini's "limit_switches" dict. jacks is a dict of jack
     ("1".."6") -> "<letter>", "<letter> min", "<letter> max", "Pause"
-    (the external Pause button), or "" for a jack that isn't used.
+    (the external Pause button), "Probe", or "" for a jack that isn't used.
     '''
     settings = rosetta_settings_io.load_settings()
     settings["limit_switches"] = {jack: jacks.get(jack, "") for jack in LIMIT_JACKS}
@@ -379,9 +392,10 @@ def _read_persisted_limit_jacks():
     stored = rosetta_settings_io.load_settings().get("limit_switches", {})
     for jack in LIMIT_JACKS:
         value = stored.get(jack, "")
-        if value == LIMIT_JACK_PAUSE:
-            # One Pause button only - the lowest-numbered jack keeps it.
-            if LIMIT_JACK_PAUSE not in jacks.values():
+        if value in LIMIT_JACK_SINGLES:
+            # One Pause button and one Probe only - the lowest-numbered
+            # jack keeps it.
+            if value not in jacks.values():
                 jacks[jack] = value
             continue
         parsed = _parse_limit_value(value)
@@ -474,6 +488,8 @@ LIMIT_SWITCH_TYPES = ("NC", "NO")
 MANUAL_LINKS = {
     "Limit_Switch_Cabling_Link": ("LimitSwitchCabling", ""),
     "Limit_Switch_How_Link":     ("InputsOutputsSound", "LimitSwitches"),
+    "Probe_Cabling_Link":        ("TouchPlate", ""),
+    "Probe_How_Link":            ("InputsOutputsSound", "Probe"),
     "Estop_Cabling_Link":        ("E-StopCabling", ""),
     "Estop_How_Link":            ("InputsOutputsSound", "EStopButton"),
     "Tower_Cabling_Link":        ("SignalTowerCabling", ""),
@@ -2220,7 +2236,7 @@ class HandlerClass:
         values = ("",) + tuple(
             letter + suffix
             for letter in AXIS_SELECTION_LETTERS if letter in assigned
-            for suffix in LIMIT_ENDS) + (LIMIT_JACK_PAUSE,)
+            for suffix in LIMIT_ENDS) + LIMIT_JACK_SINGLES
 
         cleared = False
         self._applying_limit_jacks = True
@@ -2638,8 +2654,8 @@ class HandlerClass:
             if warning is None:
                 continue
             problem = None
-            if self._limit_jacks[jack] == LIMIT_JACK_PAUSE and jack in in_use:
-                if any(self._limit_jacks[o] == LIMIT_JACK_PAUSE
+            if self._limit_jacks[jack] in LIMIT_JACK_SINGLES and jack in in_use:
+                if any(self._limit_jacks[o] == self._limit_jacks[jack]
                        for o in in_use if o != jack):
                     problem = "Duplicate!"
             if parsed[jack]:
@@ -4346,7 +4362,7 @@ def _limit_jack_axis_changed(jack):
             return
 
         value = widget.get_active_id()
-        if value is None or (value and value != LIMIT_JACK_PAUSE
+        if value is None or (value and value not in LIMIT_JACK_SINGLES
                              and _parse_limit_value(value) is None):
             return
         self._limit_jack_notices.pop(jack, None)

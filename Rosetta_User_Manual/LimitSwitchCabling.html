@@ -55,7 +55,7 @@
 
 <p>If you wire them as normally open (NO), there is a setting in the <a href="InputsOutputsSound.html#LimitSwitches">configuration program</a> you will need to use to make this work as you expect.  Do note that this selection applies to all limit switches; you cannot have some wired as NO and others NC.
 </p>
-<p class="vspace">For NO switches, the switch simply connects the two pins together when it is not triggered. NC switches connect the pins together when triggered.  In either case, the <span class="rosetta">Rosetta</span> box supplies the signal itself, so never connect either wire to a power supply.
+<p class="vspace">An NC switch connects the two pins together until it is triggered, then disconnects them. An NO switch connects the two pins together only when it is triggered.  In either case, the <span class="rosetta">Rosetta</span> box supplies the signal itself, so never connect either wire to a power supply.
 </p>
 <p class="vspace">Each jack takes either:
 </p><ul><li>one switch, for one end of an axis's travel (set the jack to <strong>min</strong> or <strong>max</strong>), or
@@ -63,6 +63,8 @@
 </li></ul><p class="vspace">To protect both ends of an axis and still let LinuxCNC tell which end was hit (for example, each end of a curvilinear slide), use two jacks - one set to <strong>min</strong> and one to <strong>max</strong>.
 </p>
 <p class="vspace">One limit jack can take an external Pause button instead of a limit switch, wired the same way - see <a href="InputsOutputsSound.html#PauseButton">Pause Button</a>.
+</p>
+<p class="vspace">One limit jack can take a touch plate (a probe, for setting zero) instead of a limit switch - see <a href="TouchPlate.html">Touch Plate Cabling</a>.
 </p>
 <p class="vspace">Route limit switch cables away from stepper motor cables where you can, and cross them at right angles rather than bundling them together, so electrical noise doesn't cause false trips.
 </p>
@@ -77,7 +79,7 @@
 
 
   </div>
-<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="E-StopCabling.html"><span>Previous</span>Cabling an E-Stop Button to <span class="rosetta">Rosetta</span></a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="SignalTowerCabling.html"><span>Next</span>Cabling a Signal Tower to <span class="rosetta">Rosetta</span></a></nav><!--/pager-->
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="E-StopCabling.html"><span>Previous</span>Cabling an E-Stop Button to <span class="rosetta">Rosetta</span></a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="TouchPlate.html"><span>Next</span>Touch Plate (Probe) Cabling</a></nav><!--/pager-->
 </main>
 <footer class="site-footer">
   <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.

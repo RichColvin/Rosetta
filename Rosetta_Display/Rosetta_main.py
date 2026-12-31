@@ -60,6 +60,8 @@
 #          After Pass; Return to Start works while a cut is paused;
 #          index arrows gray out for an axis not in use;
 #          idx_debug.log starts afresh at 1 MB
+#   1.13 - 31 December 2026 - Probe light, while a limit jack is set
+#          to Probe
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -370,6 +372,11 @@ SYNC_PAUSE_CHECK_MS = 500
 # broken or unplugged).
 PAUSE_BUTTON_SIGNAL = "pause-button"
 PAUSE_JACK_VALUE = "Pause"
+
+# How often the Probe light is brought up to date (_poll_probe_light).
+PROBE_LIGHT_POLL_MS = 100
+PROBE_LIGHT_TOUCHING = '<span foreground="#2e9e3a">\u25cf</span> <b>Probe touching</b>'
+PROBE_LIGHT_OPEN = "\u25cb Probe not touching"
 
 # Axis letter -> its index in linuxcnc.stat().position (always the
 # fixed X Y Z A B C U V W order, regardless of [TRAJ]COORDINATES).
@@ -4901,6 +4908,39 @@ class HandlerClass:
 
 
 #######################################################################
+# Probe light
+# Purpose:              Shows whether the touch probe reads touching,
+#                       while a limit jack is set to Probe in Rosetta
+#                       Settings (hidden otherwise). It's the operator's
+#                       check of the circuit before every probe move: a
+#                       probe is normally open, so a broken wire or a
+#                       clip that has come off looks the same as not
+#                       touching, and the cutter would feed into the
+#                       work. Shows the same signal LinuxCNC's
+#                       motion.probe-input reads (gladevcp.probe-light,
+#                       netted by Rosetta_Generate_Local_Ini.py's
+#                       _probe_postgui_hal). Main panel only.
+# Updated:              ver 1.0, 31 December 2026
+#######################################################################
+    def _load_probe_light(self):
+        label = self.builder.get_object("Probe_Light")
+        if label is None or rosetta_settings_io.probe_jack(rosetta_settings_io.load_settings()) is None:
+            return
+        self.halcomp.newpin("probe-light", hal.HAL_BIT, hal.HAL_IN)
+        self._probe_light_on = None
+        label.set_visible(True)
+        self._poll_probe_light()
+        GLib.timeout_add(PROBE_LIGHT_POLL_MS, self._poll_probe_light)
+
+    def _poll_probe_light(self):
+        touching = bool(self.halcomp["probe-light"])
+        if touching != self._probe_light_on:
+            self._probe_light_on = touching
+            self.builder.get_object("Probe_Light").set_markup(
+                PROBE_LIGHT_TOUCHING if touching else PROBE_LIGHT_OPEN)
+        return True
+
+#######################################################################
 # Limit switch and E-stop button messages
 # Purpose:              An NC limit switch or E-stop button that's
 #                       ticked in Rosetta Settings but not plugged in
@@ -4925,7 +4965,8 @@ class HandlerClass:
         normally_open = settings.get("limit_switch_type") == "NO"
         self._input_alerts = {}
         for jack, value in sorted(settings.get("limit_switches", {}).items()):
-            if not isinstance(value, str) or not value or value == PAUSE_JACK_VALUE:
+            if (not isinstance(value, str) or not value
+                    or value in (PAUSE_JACK_VALUE, rosetta_settings_io.PROBE_JACK_VALUE)):
                 continue
             if jack in ("4", "5", "6") and not expansion:
                 continue
@@ -5172,6 +5213,7 @@ class HandlerClass:
         # panel only) - see _load_card_contact.
         self._load_card_contact()
         self._load_input_alerts()
+        self._load_probe_light()
 
         # Pi temperature and undervoltage (main panel only) - see
         # _load_pi_temp.

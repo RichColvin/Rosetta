@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch Plate (Probe) Cabling – Rosetta User Manual</title>
+<link rel="stylesheet" href="rosetta-docs.css">
+<script src="search-index.js" defer></script>
+<script src="rosetta-docs.js" defer></script>
+<link rel="icon" type="image/png" href="Images/RosettaLogo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rosetta Manual">
+<meta name="theme-color" content="#191970">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="Images/RosettaLogo-White.png" alt="" width="44" height="44">
+    <span class="brand-lines"><span class="brand-text"><span class="brand-name">Rosetta</span> <span class="brand-section">User Manual</span></span><span class="brand-version"><!--version-->O/S 1.0 Beta 1.32 - 30 December 2026<!--/version--></span></span>
+  </a>
+  <nav class="site-nav" aria-label="Manuals">
+    <a href="index.html">Contents</a>
+    <a href="../Rosetta_Gcode_Library/index.html">G-code Library</a>
+  </nav>
+</header>
+<main class="page">
+  <p class="crumbs"><a href="index.html">User Manual</a> <span aria-hidden="true">›</span> <span>Touch Plate (Probe) Cabling</span></p>
+  <h1>Touch Plate (Probe) Cabling</h1>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li class="toc-l0"><a href="#What-It-Is">What It Is</a></li><li class="toc-l0"><a href="#Making-the-Cable">Making the Cable</a></li><li class="toc-l0"><a href="#Rules-for-Using-It">Rules for Using It</a></li><li class="toc-l0"><a href="#Check-It-Before-Every-Probe-Move">Check It Before Every Probe Move</a></li><li class="toc-l0"><a href="#Setting-Zero-on-the-Face-Z">Setting Zero on the Face (Z)</a></li><li class="toc-l0"><a href="#Setting-Zero-on-the-Side-X">Setting Zero on the Side (X)</a></li><li class="toc-l0"><a href="#After-a-Restart">After a Restart</a></li></ul></nav>
+  <div class="content">
+
+<h1 id="What-It-Is">What It Is</h1>
+<p>A touch plate is a simple probe for finding the surface of the work, so you can set zero there.  Aluminum foil is laid on the work, and a ground clip goes on the cutter.  When the cutter touches the foil the circuit closes, and a probe move stops.  The cutter itself makes the contact, so there is no offset between a probe and the cutter to work out.
+</p>
+<div class="img imgonly"><img alt="Touch plate wiring: a GX-12/2 plug with GND to the cutting frame or drilling spindle, and Signal to the aluminum foil on the work" src="Images/TouchPlate.png" width="600px"/></div>
+<p class="vspace">It plugs into any one limit jack, which must be set to <strong>Probe</strong> in <span class="rosetta">Rosetta</span> Settings - see <a href="InputsOutputsSound.html#Probe">Probe</a>.  That jack is always normally open (NO), whatever Limit Switch Type is set to.  A bought probe which opens on contact (normally closed) cannot be used.
+</p>
+<h1 id="Making-the-Cable">Making the Cable</h1>
+<p>Use a GX-12/2 female plug and a shielded 2-conductor cable, as for a <a href="LimitSwitchCabling.html#Cable-Sizing">limit switch</a>.
+</p>
+<table align="right" border="1" style="margin-bottom: 24px;" width="100%"><tr><td align="center" bgcolor="#191970" valign="bottom" width="65px"> <span style="color: white;"> <strong>GX-12 Pin</strong></span>
+</td><td align="center" bgcolor="#191970" valign="bottom" width="65px"> <span style="color: white;"> <strong>Wire Color</strong></span>
+</td><td align="center" bgcolor="#191970" valign="bottom"> <span style="color: white;"> <strong>Purpose</strong></span>
+</td></tr><tr><td align="center" valign="middle"> <strong>1</strong>
+</td><td align="center" bgcolor="Red" valign="middle"> <span style="color: white;"> Red</span>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top"> Signal (to the <span class="rosetta">Rosetta</span> input) - to the <strong>aluminum foil</strong>; <span style="color: #CD3C21;"><strong>do not connect to any power source</strong></span>
+</td></tr><tr><td align="center" valign="middle"> <strong>2</strong>
+</td><td align="center" bgcolor="Black" valign="middle"> <span style="color: white;"> Black</span>
+</td><td style="text-align: left; vertical-align: top; padding-left: 5px; padding-right: 5px;" valign="top"> GND (ground) - to the <strong>clip on the cutter</strong>
+</td></tr></table>
+<p>Keep the wires this way round.  The cutting frame is often connected to ground through the machine; with Signal on the cutter, the probe could then read as touching all the time.
+</p>
+<p class="vspace">Route the cable away from the stepper motor cables, so electrical noise doesn't cause a false touch.
+</p>
+<h1 id="Rules-for-Using-It">Rules for Using It</h1>
+<ul><li><strong>Stop the cutting frame or drill</strong> before probing.  A spinning cutter tears the foil and makes a poor contact.
+</li><li><strong>Keep the foil clear of metal.</strong>  It must not touch the chuck, the faceplate or the screws holding the work.  For the same reason, this doesn't work on metal work held in a metal chuck.
+</li><li><strong>Lay the foil flat.</strong>  A wrinkle adds more error than the foil's own thickness.
+</li><li><strong>Clip close to the cutter</strong>, on its arbor or holder.  Greased bearings don't conduct reliably.
+</li><li><strong>Make short, slow moves</strong>, starting close to the work, so that if the probe never touches, the move ends before it does much damage.
+</li><li><span style="color: #CD3C21;"><strong>Take the clip and the foil off before cutting</strong></span>, and unplug the cable.  If the probe touches during any other move, LinuxCNC stops the machine.
+</li></ul>
+<h1 id="Check-It-Before-Every-Probe-Move">Check It Before Every Probe Move</h1>
+<p>A broken wire reads the same as not touching.  So before every probe move, with nothing moving, touch the clip to the foil by hand and watch the main screen, below the Device lists:
+</p>
+<table border="1" style="margin-top: 0px; margin-bottom: 12px; margin-left: 20px;"><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"><strong>What you see</strong></td><td style="padding-left: 6px; padding-right: 6px;" valign="top"><strong>What it means</strong></td></tr><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"><strong>Probe not touching, then Probe touching while the clip is on the foil</strong></td><td style="padding-left: 6px; padding-right: 6px;" valign="top">All is well.  Put the clip back on the cutter and probe.</td></tr><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"><strong>Probe touching before anything touches</strong></td><td style="padding-left: 6px; padding-right: 6px;" valign="top">The foil is touching the chuck, the faceplate or a screw, or the two wires are touching each other.</td></tr><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"><strong>Never changes to Probe touching</strong></td><td style="padding-left: 6px; padding-right: 6px;" valign="top"><span style="color: #CD3C21;"><strong>Do not probe.</strong></span>  A wire is broken, the clip has come off, or the cable is in a different jack.</td></tr><tr><td style="padding-left: 6px; padding-right: 6px;" valign="top"><strong>Nothing is shown</strong></td><td style="padding-left: 6px; padding-right: 6px;" valign="top">No jack is set to <strong>Probe</strong>, or it is on an Expansion Box which isn't ticked as connected.</td></tr></table>
+<h1 id="Setting-Zero-on-the-Face-Z">Setting Zero on the Face (Z)</h1>
+<p>These examples are in inches (G20).  Kitchen foil is about 0.0006" thick; heavy-duty foil is about 0.001".  Bring the cutter to less than 0.1" from the foil, check the probe as above, then enter these one at a time in LinuxCNC's <strong>MDI</strong> tab:
+</p>
+<pre>G20 G94 G91 G38.2 Z-0.1 F2
+G10 L20 P1 Z[0.0006 + #5422 - #5063]
+G0 Z0.1
+G90</pre>
+<ol><li>The first line moves toward the work, 0.1" at most, and stops when the cutter touches the foil.
+</li><li>The second makes the surface of the work, under the foil, Z zero in G54.  The axis stops very slightly past the touch; <code>#5422 - #5063</code> allows for that.
+</li><li>The third backs the cutter off 0.1".
+</li><li>The last goes back to absolute moves.
+</li></ol><p class="vspace"><span style="color: #CD3C21;"><strong>Always include G91 on the probe line.</strong></span>  Without it, <code>Z-0.1</code> means "go to Z = -0.1", which may be a much longer move, toward the work.
+</p>
+<p class="vspace">If a line shows an error, stop there.  Don't enter the second line unless the first one stopped on the foil.
+</p>
+<h1 id="Setting-Zero-on-the-Side-X">Setting Zero on the Side (X)</h1>
+<p>On the side of the work, use radius mode (<strong>G8</strong>).  For work with a 1" radius:
+</p>
+<pre>G20 G94 G8 G91 G38.2 X-0.1 F2
+G10 L20 P1 X[1.0006 + #5420 - #5061]
+G0 X0.1
+G90</pre>
+<p>The <code>1.0006</code> is the radius of the work plus the thickness of the foil.  Afterwards X reads the cutter's distance from the center of the work.  G8 stays on; enter <strong>G7</strong> if you were working in diameters.
+</p>
+<h1 id="After-a-Restart">After a Restart</h1>
+<p><span class="rosetta">Rosetta</span> has no home switches, so each axis's zero is wherever it was when LinuxCNC started.  A zero set with the touch plate is only good until LinuxCNC is closed.  Probe again after every restart.
+</p>
+</div>
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="LimitSwitchCabling.html"><span>Previous</span>Cabling Limit Switches or a Pause Button to <span class="rosetta">Rosetta</span></a><a class="pager-contents" href="index.html"><span>User Manual</span>Contents</a><a class="pager-next" href="SignalTowerCabling.html"><span>Next</span>Cabling a Signal Tower to <span class="rosetta">Rosetta</span></a></nav><!--/pager-->
+</main>
+<footer class="site-footer">
+  <p>Links marked <span class="online-eg">↗</span><span class="local-only"> and shown in brown</span> open on the Internet. Without a connection, use another computer or a phone.
+     The latest version of this manual is at <a class="online" href="https://rosetta.colvintools.com/Rosetta_User_Manual/" target="_blank" rel="noopener">https://rosetta.colvintools.com/Rosetta_User_Manual/</a>.</p>
+  <div class="footer-links">
+    <div><a href="Overview.html">About the <span class="rosetta">Rosetta</span> System</a><br>
+      <a class="online" href="https://rosetta.colvintools.com/TermsofUse.html" target="_blank" rel="noopener">Terms of Use</a></div>
+    <div class="footer-contact">Questions or comments?<br>
+      <a href="mailto:ColvinTools@Gmail.com">ColvinTools@Gmail.com</a></div>
+  </div>
+  <p class="copyright">Copyright © 2026-2027 Colvin Tools and Brainwave Embedded.</p>
+</footer>
+</body>
+</html>
