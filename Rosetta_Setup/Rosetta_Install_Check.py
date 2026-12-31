@@ -52,6 +52,7 @@
 #   1.2 - 04 December 2026 - checks the service that stops LinuxCNC
 #         cleanly at shutdown
 #   1.3 - 17 December 2026 - "G-code Library" (was Gcode)
+#   1.4 - 31 December 2026 - checks the Support Manual is in the menu
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -109,6 +110,7 @@ SUBMENU_PROGRAMS = (
     ("Geometric Chuck Designer", "Rosetta_GeoChuck_Designer.sh"),
     ("User Manual", "Rosetta_User_Manual/index.html"),
     ("G-code Library", "Rosetta_Gcode_Library/index.html"),
+    ("Support Manual", "Rosetta_Support_Manual/index.html"),
 )
 
 # What should be on the desktop: (what, program it runs)
@@ -136,6 +138,7 @@ MARKERS = (
     ("Shut Down menu entry and launcher", "shut-down-added-2"),
     ("Geometric Chuck Designer menu entry", "geochuck-designer-added"),
     ("User Manual and G-code Library icons", "manuals-added"),
+    ("Support Manual copy and menu entry", "support-manual-added"),
     ("Weekly virus scan", "virus-scan-added"),
     ("Shutdown service", "shutdown-service-added"),
 )

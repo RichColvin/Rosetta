@@ -74,6 +74,9 @@
 #   2.8 - 04 December 2026 - Step 14 also installs the service that
 #         stops LinuxCNC cleanly when Linux shuts down with Rosetta
 #         open (Rosetta_Add_Shutdown_Service.sh).
+#   2.9 - 31 December 2026 - Step 16 also fetches the Support Manual
+#         and adds it to the Applications menu
+#         (Rosetta_Add_Support_Manual.sh).
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -391,11 +394,14 @@ echo -e "${TITLE}                                                               
 $HOME/linuxcnc/configs/Rosetta/Rosetta_Setup/Rosetta_Add_GeoChuck_Designer.sh
 
 echo -e "${TITLE}#######################################################################${NOCOLOR}"
-echo -e "${TITLE}Step 16 - Add the User Manual and G-code Library icons                  ${NOCOLOR}"
+echo -e "${TITLE}Step 16 - Add the manuals                                              ${NOCOLOR}"
 echo -e "${TITLE}                                                                       ${NOCOLOR}"
 # Machines installed before this step get it from
 # Rosetta_Update_Settings.py on their next update.
 $HOME/linuxcnc/configs/Rosetta/Rosetta_Setup/Rosetta_Add_Manuals.sh
+# The Support Manual has its own GitHub repo: fetched from there, and in
+# the Applications menu only.
+$HOME/linuxcnc/configs/Rosetta/Rosetta_Setup/Rosetta_Add_Support_Manual.sh
 
 echo -e "${TITLE}#######################################################################${NOCOLOR}"
 echo -e "${TITLE}Step 17 - Check the install                                            ${NOCOLOR}"

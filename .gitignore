@@ -21,3 +21,7 @@ Rosetta_Display/idx_debug.log
 Rosetta_Display/idx_debug.log.1
 /memory.md
 /scripts/
+
+# Link to this machine's copy of the Support Manual, which has its own
+# repo (Rosetta_Setup/Rosetta_Add_Support_Manual.sh)
+/Rosetta_Support_Manual

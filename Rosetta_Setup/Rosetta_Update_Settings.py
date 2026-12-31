@@ -87,6 +87,8 @@
 #   1.19 - 04 December 2026 - installs the service that stops         #
 #         LinuxCNC cleanly at shutdown (one-time step)                #
 #   1.20 - 30 December 2026 - waits for the card when adding notes    #
+#   1.21 - 31 December 2026 - fetches the Support Manual and adds it  #
+#         to the menu (its copy is refreshed every update)            #
 #                                                                     #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
@@ -122,6 +124,8 @@ ONE_TIME_STEPS = (
     os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Add_GeoChuck_Designer.sh"),  # 17 November 2026
     os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Remove_Desktop_Icons.sh"),   # 17 November 2026
     os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Add_Manuals.sh"),            # 21 November 2026
+    # also brings the manual's copy up to date, every update
+    os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Add_Support_Manual.sh"),     # 31 December 2026
     os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Add_Virus_Scan.sh"),         # 24 November 2026
     os.path.join(REPO_DIR, "Rosetta_Setup", "Rosetta_Add_Shutdown_Service.sh"),   # 04 December 2026
 )
