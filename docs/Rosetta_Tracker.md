@@ -74,6 +74,10 @@ Built and committed, but not yet seen working on real hardware.
 
 Ideas and designs not yet being built. Nothing here has code yet.
 
+### Probing: a touch plate on a limit jack
+
+Roy Lindley wants a probe to set up work. Planned 30 December 2026, reviewed 31 December 2026 with probe moves tried in a simulated LinuxCNC; not built. The whole plan is in `docs/probing.md`. Rich's decisions: a touch plate (foil on the work, ground clip on the cutter); set up in Rosetta Settings by giving one of the limit jacks to Probe; a Probe jack is always normally open, whatever Limit Switch Type is set to; the User Manual and Rosetta Settings' right-hand notes are updated along with it (wording in the plan).
+
 ### Splitting the User Manual/Gcode Library into their own repository - hold off until needed
 
 Rich, 06 December 2026: thinking ahead about permissions - he's considering that someday someone might be given access to maintain the User Manual and/or Gcode Library who shouldn't have access to the Rosetta code itself. GitHub's access control is per-repository, not per-path - a collaborator with write access to `Rosetta` can push anywhere in it, and `CODEOWNERS` + required-review branch protection is a review gate, not a real access boundary (the person still technically has write access to everything; it only catches a problem if the path patterns and the review actually happen). A real guarantee needs the manuals in their own repository, the way `RosettaSupportManual` already is.
