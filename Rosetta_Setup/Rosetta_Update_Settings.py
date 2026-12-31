@@ -89,6 +89,8 @@
 #   1.20 - 30 December 2026 - waits for the card when adding notes    #
 #   1.21 - 31 December 2026 - fetches the Support Manual and adds it  #
 #         to the menu (its copy is refreshed every update)            #
+#   1.22 - 31 December 2026 - a tower set up before the relay choice  #
+#         keeps its relays active low                                 #
 #                                                                     #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
@@ -459,12 +461,18 @@ def update_settings():
     raised += fill_calculator(user)
     raised += fix_spindle_index_pid(user)
     removed = remove_old_keys(user)
+    # Before add_missing, which would give a tower already working as
+    # active low the starting file's "high" and reverse it.
+    tower_kept_low = False
+    if "signal_tower_relays" not in user and user.get("signal_tower") is True:
+        user["signal_tower_relays"] = rosetta_settings_io.signal_tower_relays(user)
+        tower_kept_low = True
     added = add_missing(user, seed)
     # A file from before the explanatory notes (08 October 2026 and
     # earlier) gets them now, rather than at the next program save.
     needs_notes = rosetta_settings_io.SETTINGS_HEADER not in raw
     add_notes_to_other_files(SETTINGS_PATH)
-    if not added and not raised and not removed and not needs_notes:
+    if not added and not raised and not removed and not needs_notes and not tower_kept_low:
         print("Settings file is up to date - nothing to add.")
         return 0
 
@@ -483,6 +491,9 @@ def update_settings():
         print("Removed %d old setting(s) nothing uses any more:" % len(removed))
         for what in removed:
             print("    " + what)
+    if tower_kept_low:
+        print("Signal tower: relays kept as active low, as they were. If this machine has the")
+        print("Rosetta PCB, change them to active high in Rosetta Settings.")
     if needs_notes:
         print("Added the notes explaining what the settings file is.")
     print("Previous settings file saved as " + backup)

@@ -132,6 +132,8 @@
 #         Rosetta and Quit stops without starting it
 #   1.8 - 03 December 2026 - Rosetta.local.hal waits for each card
 #         (Rosetta_Card_Ready.py) just before hm2_eth loads
+#   1.9 - 31 December 2026 - the signal tower's relays can be active
+#         high (the Rosetta PCB) or active low (separate relays)
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -427,14 +429,13 @@ SIGNAL_TOWER_OUTPUT = {
     "buzzer": "027",
 }
 
-# The Rosetta standard: the signal tower's relays switch ON
-# when their input is pulled LOW. They're on the Rosetta circuit board, and a
-# home-built system must follow the same standard - there's no setting
-# for it (a Rosetta Settings checkbox existed 08-11 October 2026). The 7i92's
-# pull-ups hold every pin high whenever LinuxCNC isn't driving it
-# (power-up, after exit), so active-low relays stay off then; an
-# active-high board would light/sound everything at every boot.
-SIGNAL_TOWER_ACTIVE_LOW = True
+# How the tower's relays switch on is Rosetta Settings' choice
+# (signal_tower_relays, rosetta_settings_io.signal_tower_relays): "high"
+# for the relays on the Rosetta PCB, "low" for separate relay modules.
+# Fixed as active low until 31 December 2026, when Chuck found the PCB's
+# work the other way. The 7i92's pull-ups hold every pin high whenever
+# LinuxCNC isn't driving it (power-up, after exit), so active-low relays
+# stay off then; active-high ones may not.
 
 # How long the buzzer sounds each time the red light comes on.
 SIGNAL_TOWER_BUZZER_SECONDS = 3.0
@@ -580,7 +581,7 @@ def _read_fault_to_panel(settings):
 
 
 def _signal_tower_hal(signal_tower, limit_nets, role_layout, fault_sound="both",
-                      fault_to_panel=None):
+                      fault_to_panel=None, tower_relays="high"):
     '''
     Returns HAL text driving the optional signal tower's three relay
     outputs when signal_tower is True, and the fault siren's fault
@@ -623,7 +624,8 @@ def _signal_tower_hal(signal_tower, limit_nets, role_layout, fault_sound="both",
         tower. _fault_siren_postgui_hal nets the same pulse to the
         main panel for the speaker.
     With the tower off the pins are left as inputs, so nothing drives
-    the relays. Pin levels follow SIGNAL_TOWER_ACTIVE_LOW.
+    the relays. Pin levels follow tower_relays ("high" or
+    "low").
     '''
     lines = [
         "",
@@ -752,7 +754,7 @@ def _signal_tower_hal(signal_tower, limit_nets, role_layout, fault_sound="both",
         pin = "hm2_7i92.0.gpio." + SIGNAL_TOWER_OUTPUT[color]
         # Active-low: ON must drive the pin low, so invert exactly when
         # .out is true for ON. Active-high: the opposite.
-        invert = out_true_means_on[color] == SIGNAL_TOWER_ACTIVE_LOW
+        invert = out_true_means_on[color] == (tower_relays == "low")
         lines.append(("setp " + pin + ".is_output").ljust(44) + "1")
         lines.append(("setp " + pin + ".invert_output").ljust(44) + ("1" if invert else "0"))
     return "\n".join(lines) + "\n"
@@ -1667,7 +1669,7 @@ def _retarget_spindle_block(block_text, spindle_id, channel_id, spindle_num, pro
 def generate_local_hal_files(role_layout, limit_jacks=None, estop_button=False,
                              signal_tower=False, fault_sound="both",
                              limit_switch_type="NC", base_card_ip=BASE_CARD_IP,
-                             pause_jack=None, fault_to_panel=None):
+                             pause_jack=None, fault_to_panel=None, tower_relays="high"):
     '''
     Regenerates Rosetta.local.hal from the tracked Rosetta.hal: for each of the
     8 currently-active roles, retargets its own isolated
@@ -1745,7 +1747,8 @@ def generate_local_hal_files(role_layout, limit_jacks=None, estop_button=False,
     limit_text += _estop_fault_hal(estop_button, role_layout.expansion_box)
     if fault_to_panel is None:
         fault_to_panel = fault_sound in ("speaker", "both")
-    limit_text += _signal_tower_hal(signal_tower, limit_nets, role_layout, fault_sound, fault_to_panel)
+    limit_text += _signal_tower_hal(signal_tower, limit_nets, role_layout, fault_sound, fault_to_panel,
+                                    tower_relays)
     limit_text += _card_write_hal(role_layout.expansion_box)
     end_banner = hal_text.rfind("\n# *********************** NOTHING FOLLOWS")
     if end_banner == -1:
@@ -1776,7 +1779,7 @@ def generate_local_hal_files(role_layout, limit_jacks=None, estop_button=False,
     print("Pause button: " + ("limit jack " + pause_jack + " (" + limit_switch_type + ")"
                               if pause_jack else "not used"))
     print("E-stop button: " + ("connected" if estop_button else "not connected"))
-    print("Signal tower: " + ("connected" if signal_tower else "not connected"))
+    print("Signal tower: " + ("connected, relays active " + tower_relays if signal_tower else "not connected"))
     print("Fault siren: " + fault_sound + ("; its pulse goes to the main panel" if fault_to_panel else ""))
     if role_layout.inactive_roles:
         print("Not currently assigned to any channel: " + ", ".join(role_layout.inactive_roles))
@@ -2039,7 +2042,8 @@ def main():
                                     _read_fault_sound(settings),
                                     _read_limit_switch_type(settings), base_card_ip,
                                     _read_pause_jack(settings),
-                                    _read_fault_to_panel(settings)):
+                                    _read_fault_to_panel(settings),
+                                    rosetta_settings_io.signal_tower_relays(settings)):
         sys.exit(1)
 
     if generate_splash(role_layout):

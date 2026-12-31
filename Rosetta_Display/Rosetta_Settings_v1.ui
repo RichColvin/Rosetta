@@ -2883,6 +2883,45 @@ Each choice is saved as soon as you make it, and takes effect the next time Linu
                                                 <property name="position">0</property>
                                               </packing>
                                             </child>
+                                            <child>
+                                              <object class="GtkRadioButton" id="Tower_Relays_high">
+                                                <property name="label" translatable="yes">Relays active high - Rosetta PCB</property>
+                                                <property name="visible">True</property>
+                                                <property name="can-focus">False</property>
+                                                <property name="receives-default">False</property>
+                                                <property name="tooltip-text" translatable="yes">The relays switch on when their input is driven high, as on the Rosetta circuit board (PCB). If the lights are on when they should be off, choose the other one. Takes effect the next time LinuxCNC starts.</property>
+                                                <property name="halign">start</property>
+                                                <property name="margin-left">16</property>
+                                                <property name="margin-start">16</property>
+                                                <property name="draw-indicator">True</property>
+                                                <signal name="toggled" handler="Tower_Relays_Toggled" swapped="no"/>
+                                              </object>
+                                              <packing>
+                                                <property name="expand">False</property>
+                                                <property name="fill">True</property>
+                                                <property name="position">1</property>
+                                              </packing>
+                                            </child>
+                                            <child>
+                                              <object class="GtkRadioButton" id="Tower_Relays_low">
+                                                <property name="label" translatable="yes">Relays active low - separate relays</property>
+                                                <property name="visible">True</property>
+                                                <property name="can-focus">False</property>
+                                                <property name="receives-default">False</property>
+                                                <property name="tooltip-text" translatable="yes">The relays switch on when their input is pulled low, as separate relay modules (low-level trigger) do. If the lights are on when they should be off, choose the other one. Takes effect the next time LinuxCNC starts.</property>
+                                                <property name="halign">start</property>
+                                                <property name="margin-left">16</property>
+                                                <property name="margin-start">16</property>
+                                                <property name="draw-indicator">True</property>
+                                                <property name="group">Tower_Relays_high</property>
+                                                <signal name="toggled" handler="Tower_Relays_Toggled" swapped="no"/>
+                                              </object>
+                                              <packing>
+                                                <property name="expand">False</property>
+                                                <property name="fill">True</property>
+                                                <property name="position">2</property>
+                                              </packing>
+                                            </child>
                                           </object>
                                         </child>
                                         <child type="label">
@@ -2900,6 +2939,7 @@ Each choice is saved as soon as you make it, and takes effect the next time Linu
                                       <packing>
                                         <property name="left-attach">1</property>
                                         <property name="top-attach">5</property>
+                                        <property name="width">2</property>
                                       </packing>
                                     </child>
                                     <child>
@@ -3815,7 +3855,7 @@ The button plugs into the E-stop (GX-16) plug. Check Connected only when a butto
                                                 <property name="can-focus">False</property>
                                                 <property name="halign">start</property>
                                                 <property name="valign">start</property>
-                                                <property name="label" translatable="yes">The signal tower plugs into the signal tower (GX-12/4) plug - check Connected only when one is plugged in. Green is lit while a program, an MDI command or a spindle is running. Red comes on after a following error or a tripped limit switch, and stays on until the machine is turned back on (F2); the buzzer sounds when red comes on.
+                                                <property name="label" translatable="yes">The signal tower plugs into the signal tower (GX-12/4) plug - check Connected only when one is plugged in, then choose how its relays work: active high for the relays on the Rosetta PCB, active low for separate relay modules. If the lights are on when they should be off, choose the other. Green is lit while a program, an MDI command or a spindle is running. Red comes on after a following error or a tripped limit switch, and stays on until the machine is turned back on (F2); the buzzer sounds when red comes on.
 
 &lt;b&gt;Sounds&lt;/b&gt; - each can play on the tower's buzzer, on the Pi's own speaker (an HDMI monitor or a USB speaker), on both, or be turned off:
     * Done / Pause Beeps - 3 short beeps when a program, Sync Move or Cut Thread finishes, and 2 when a program stops at M0 or M1 to wait for you.

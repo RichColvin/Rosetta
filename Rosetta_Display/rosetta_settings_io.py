@@ -64,6 +64,8 @@
 #         (lead, lead_unit "in"/"mm"); migrate_lead converts lead_inch
 #   1.7 - 30 December 2026 - a save waits until the new file is on the
 #         card before it replaces the old one (sync_file, replace_file)
+#   1.8 - 31 December 2026 - signal_tower_relays: how the signal
+#         tower's relays switch on (high or low)
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -675,6 +677,25 @@ def pi_temp_settings(settings):
     if warning >= alarm:
         warning, alarm = PI_TEMP_WARNING_DEFAULT, PI_TEMP_ALARM_DEFAULT
     return warning, alarm, settings.get("pi_temp_alarm_sound", True) is not False
+
+
+# How the signal tower's relays switch on: "high" (their input driven
+# high - the relays on the Rosetta PCB) or "low" (pulled low - separate
+# relay modules).
+TOWER_RELAYS = ("high", "low")
+
+
+def signal_tower_relays(settings):
+    '''
+    "high" or "low" from settings' signal_tower_relays. A file from
+    before that setting (31 December 2026) has a tower working as
+    active low if it has one at all, since that was fixed in the
+    program; without a tower it's the default, the PCB's "high".
+    '''
+    value = settings.get("signal_tower_relays")
+    if value in TOWER_RELAYS:
+        return value
+    return "low" if settings.get("signal_tower") is True else "high"
 
 
 def default_settings():

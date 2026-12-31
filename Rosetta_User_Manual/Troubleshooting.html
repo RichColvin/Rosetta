@@ -161,7 +161,8 @@
 </div><div class="indent">Pressing the E-stop or stopping a program does <strong>not</strong> turn on the red light.
 </div><p class="vspace"><a id="towerboot"></a>
 </p><h2 id="The-signal-tower-lights-or-buzzer-are-on-when-Rosetta-isn-t-running">The signal tower lights or buzzer are on when <span class="rosetta">Rosetta</span> isn't running</h2>
-<div class="indent">The tower's relay board must be the type that switches on when its input is pulled <strong>low</strong> ("active low").  The controller board holds its outputs high whenever <span class="rosetta">Rosetta</span> isn't running (while starting up and after it exits), so a board that switches on when its input is high turns everything on at those times.  Use an active-low relay board. (The <span class="rosetta">Rosetta</span> system we ship already comes with this type of relays.)
+<div class="indent">If they are also the wrong way round while <span class="rosetta">Rosetta</span> is running (on when they should be off), change the relay choice under <strong>Signal Tower</strong> on the Settings program's <a href="InputsOutputsSound.html#SignalTower">Inputs, Outputs, and Sounds</a> tab: active high for the relays on the <span class="rosetta">Rosetta</span> circuit board (PCB), active low for separate relay modules.
+</div><div class="indent">If they are right while <span class="rosetta">Rosetta</span> is running, and only come on while it is starting up or after it exits: the controller board holds its outputs high at those times, so relays that switch on when their input is <strong>high</strong> can turn on then.  With separate relay modules, use the type that switches on when its input is pulled <strong>low</strong> ("active low", or "low-level trigger").
 </div><hr/>
 <div class="img imgonly"><span class="rfloat"> <img alt="" src="Images/REB_SettingsGear.png" width="75px"/></span></div>
 <h1 id="Settings-Program"><span style="color: #191970;"> Settings Program</span></h1>

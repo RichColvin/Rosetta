@@ -60,6 +60,8 @@
 #         swaps it with the channel that had it (always, not only
 #         from an unconnected expansion box), with a "Swapped with
 #         NN" note on that channel
+#   1.11 - 31 December 2026 - Signal Tower: relays active high (the
+#         Rosetta PCB) or active low (separate relays)
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -438,15 +440,24 @@ def _read_persisted_estop_button():
 # Signal_Tower_Connected checkbox records whether one is fitted,
 # persisted as RosettaSet_v1.ini's "signal_tower" (absent = not connected);
 # Rosetta_Generate_Local_Ini.py only sets up its three output pins at the
-# next launch when true.
+# next launch when true. The Tower_Relays_high / _low radios, usable
+# while it's checked, say how the relays switch on: "signal_tower_relays".
 def _save_signal_tower(connected):
     settings = rosetta_settings_io.load_settings()
+    # Written too, since what a missing one means depends on signal_tower.
+    settings["signal_tower_relays"] = rosetta_settings_io.signal_tower_relays(settings)
     settings["signal_tower"] = bool(connected)
     rosetta_settings_io.save_settings(settings)
     print("Saved signal tower: " + ("connected" if connected else "not connected"))
 
 def _read_persisted_signal_tower():
     return rosetta_settings_io.load_settings().get("signal_tower") is True
+
+def _save_tower_relays(relays):
+    settings = rosetta_settings_io.load_settings()
+    settings["signal_tower_relays"] = relays
+    rosetta_settings_io.save_settings(settings)
+    print("Saved signal tower relays: active " + relays)
 
 # Whether the limit jacks take normally-closed or normally-open
 # switches - the Limit_Switch_NC / Limit_Switch_NO radios, persisted as
@@ -2276,15 +2287,34 @@ class HandlerClass:
 
     def _load_signal_tower(self):
         '''
-        Reads the persisted signal tower choice (RosettaSet_v1.ini's
-        "signal_tower") into the Axis Selection page's checkbox.
+        Reads the persisted signal tower choices (RosettaSet_v1.ini's
+        "signal_tower" and "signal_tower_relays") into the checkbox and
+        the Tower_Relays_high / _low radios.
         '''
         check = self.builder.get_object("Signal_Tower_Connected")
         if check is None:
             return
         self._applying_signal_tower = True
         check.set_active(_read_persisted_signal_tower())
+        relays = rosetta_settings_io.signal_tower_relays(rosetta_settings_io.load_settings())
+        self.builder.get_object("Tower_Relays_" + relays).set_active(True)
         self._applying_signal_tower = False
+        self._update_tower_relays_sensitive()
+
+    def _update_tower_relays_sensitive(self):
+        connected = self.builder.get_object("Signal_Tower_Connected").get_active()
+        for relays in rosetta_settings_io.TOWER_RELAYS:
+            self.builder.get_object("Tower_Relays_" + relays).set_sensitive(connected)
+
+    def Tower_Relays_Toggled(self, widget):
+        '''
+        Persists how the tower's relays switch on. Each click fires
+        "toggled" on both radios; only the one becoming active saves.
+        Takes effect at the next LinuxCNC launch.
+        '''
+        if self._applying_signal_tower or not widget.get_active():
+            return
+        _save_tower_relays(Gtk.Buildable.get_name(widget).split("_")[-1])
 
     def Signal_Tower_Toggled(self, widget):
         '''
@@ -2293,6 +2323,7 @@ class HandlerClass:
         '''
         if self._applying_signal_tower:
             return
+        self._update_tower_relays_sensitive()
         _save_signal_tower(widget.get_active())
 
     def _load_startup_file_check(self):
@@ -3785,7 +3816,7 @@ class HandlerClass:
         self._applying_estop_button = False
 
         # Same suppression as above, for _load_signal_tower driving the
-        # Signal_Tower_Connected checkbox.
+        # Signal_Tower_Connected checkbox and its relay radios.
         self._applying_signal_tower = False
 
         # Same suppression as above, for _load_startup_file_check driving
