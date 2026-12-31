@@ -8,7 +8,7 @@ is read by `rosetta_settings_io.probe_jack` (shared by the generator and
 the main panel, instead of a `_read_probe_jack`), and the Probe light is
 a line of text on the main panel under the axes, beside All ENA Off, "Probe not
 touching" / "Probe touching" (`Probe_Light`). Still to do: the machine
-tests at the end, and new pictures for the User Manual.
+tests at the end.
 
 **Decided (Rich):**
 
