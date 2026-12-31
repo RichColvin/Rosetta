@@ -59,7 +59,7 @@
 </p>
 <p class="vspace">Each jack takes either:
 </p><ul><li>one switch, for one end of an axis's travel (set the jack to <strong>min</strong> or <strong>max</strong>), or
-</li><li>two switches wired in series, one at each end (set the jack to <strong>both ends</strong>).
+</li><li>two switches, one at each end (set the jack to <strong>both ends</strong>).  Wire NC switches in series, or NO switches in parallel, so that either one can trip the limit.
 </li></ul><p class="vspace">To protect both ends of an axis and still let LinuxCNC tell which end was hit (for example, each end of a curvilinear slide), use two jacks - one set to <strong>min</strong> and one to <strong>max</strong>.
 </p>
 <p class="vspace">One limit jack can take an external Pause button instead of a limit switch, wired the same way - see <a href="InputsOutputsSound.html#PauseButton">Pause Button</a>.
