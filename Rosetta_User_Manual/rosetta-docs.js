@@ -6,7 +6,9 @@
      search-index.js (made by docs/build_manuals.py).
    - Picture zoom: a screenshot shown smaller than its real size can be
      clicked to see it full size; click again or press Esc to close.
-   - On the Pi's own copy only, links needing the Internet are coloured. */
+   - On the Pi's own copy only, links needing the Internet are coloured,
+     and links to the Support Manual open this machine's copy of it, if
+     it has one. */
 (function () {
   "use strict";
 
@@ -27,6 +29,32 @@
       a.rel = "noopener";
       a.title = "Opens on the Internet";
     });
+  }
+
+  /* Links to the Support Manual are written as website addresses. It comes
+     from its own repository, so a machine may not have it (yet): only when
+     its logo loads from beside this manual are the links pointed at this
+     machine's copy; otherwise they go on opening the website. */
+  var SUPPORT_ONLINE = "https://rosetta.colvintools.com/Rosetta_Support_Manual/";
+  var SUPPORT_LOCAL = "../Rosetta_Support_Manual/";
+  function useLocalSupportManual() {
+    if (!onThisMachine) return;
+    var links = document.querySelectorAll('a[href^="' + SUPPORT_ONLINE + '"]');
+    if (!links.length) return;
+    var probe = new Image();
+    probe.onload = function () {
+      links.forEach(function (a) {
+        var page = a.getAttribute("href").slice(SUPPORT_ONLINE.length);
+        // a folder's address opens a file list from disk, not index.html
+        if (!page || page.charAt(0) === "#") page = "index.html" + page;
+        a.setAttribute("href", SUPPORT_LOCAL + page);
+        a.classList.remove("online");
+        a.removeAttribute("title");
+        // documents (PDF) keep opening in a new tab, pages don't
+        if (/\.html(#|$)/.test(page)) { a.removeAttribute("target"); a.removeAttribute("rel"); }
+      });
+    };
+    probe.src = SUPPORT_LOCAL + "Images/RosettaLogo-White.png";
   }
 
   function esc(s) {
@@ -176,7 +204,7 @@
     });
   }
 
-  function start() { usePiLinks(); setUpSearch(); setUpZoom(); }
+  function start() { usePiLinks(); useLocalSupportManual(); setUpSearch(); setUpZoom(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
