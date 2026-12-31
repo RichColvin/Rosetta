@@ -109,6 +109,35 @@ Rules for using it (put these in the User Manual):
   stepper motor cables. The Signal wire ends at foil on wood with only
   the card's pull-up holding it, so it can pick up noise.
 
+### The Probe light
+
+The light is on the Rosetta screen (main panel), not a lamp in the
+wiring: the touch plate circuit only carries the 7i92 pull-up's few
+milliamps. It shows the `probe-in` signal - the same one LinuxCNC's
+`motion.probe-input` reads - so **lit = touching**, exactly as a G38
+move will see it:
+
+1. The 7i92's pull-up holds the jack's Signal pin high.
+2. The cutter touching the foil connects Signal to GND: the pin reads
+   low.
+3. With Probe set to NO, low means touching: after the 3 ms debounce,
+   `probe-in` goes true.
+4. `probe-in` drives both `motion.probe-input` and the light.
+
+Touch the clip to the foil by hand before each probe move:
+
+| What you see | What it means |
+|---|---|
+| Off, then lit while touching | Everything's good - probe |
+| Lit before anything touches | The foil is grounded somewhere (touching the chuck, a screw, damp wood?), or Probe is set to NC |
+| Never lights | Broken wire, clip came off, lead in the wrong jack, or no jack set to Probe |
+
+With the NC setting (a bought touch probe that opens on contact) the
+light is on when the circuit *opens* - that's "touching" for that kind
+of probe. Either way, lit always means touching.
+
+This table belongs on the User Manual's touch plate page too.
+
 ## 4. Proposed build: a "Probe" choice on a limit jack
 
 Follow the existing **Pause button** jack (Beta 1.7, 13 November 2026)
@@ -182,8 +211,9 @@ about 0.00003" per millisecond.
 
 - **Probe light on the main panel** (needed, not optional - it's how
   the operator checks the circuit before each probe move, section 3):
-  a HAL LED on the `probe-in` signal, shown only while a jack is set to
-  Probe. Lit = touching.
+  a HAL LED on the `probe-in` signal (after the debounce), shown only
+  while a jack is set to Probe. Lit = touching - see "The Probe light"
+  in section 3.
 - `Rosetta_main.py` / `Rosetta_Axis_Commands.py`: nothing else needed
   for plain G38 in programs and MDI. Optional later: a touch-off button
   on the panel (G38.2, then G10 L20) with a foil-thickness setting.
@@ -200,7 +230,7 @@ about 0.00003" per millisecond.
 - `InputsOutputsSound.html`: the Probe choice and its NC/NO setting.
 - A new page, e.g. `TouchPlate.html`: the wiring diagram
   (`probing_touch_plate.png`), making the GX-12/2 lead, the rules in
-  section 3, the Probe light check, the Z touch-off example above, and
+  section 3, the Probe light check and its table, the Z touch-off example above, and
   the restart caveat (probe again each session).
 - `LimitSwitchCabling.html`: a pointer to the touch plate page.
 - `ReleaseNotes.html`; header Version lines per the file conventions.
