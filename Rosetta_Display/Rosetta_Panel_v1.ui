@@ -5271,22 +5271,25 @@ direction</property>
             <child>
               <!-- Probe light (31 December 2026) - shown only while a limit
                    jack is set to Probe; set by _poll_probe_light in
-                   Rosetta_main.py. -->
+                   Rosetta_main.py. Under the axes, beside All ENA Off
+                   (Rich). -->
               <object class="GtkLabel" id="Probe_Light">
                 <property name="visible">False</property>
                 <property name="no-show-all">True</property>
                 <property name="can-focus">False</property>
-                <property name="halign">center</property>
-                <property name="valign">center</property>
+                <property name="halign">end</property>
+                <property name="valign">end</property>
+                <property name="margin-end">10</property>
+                <property name="margin-bottom">25</property>
                 <property name="tooltip-text" translatable="yes">Before every probe move, touch the clip to the foil by hand with nothing moving: this must change to Probe touching. If it doesn't, don't probe - the cutter wouldn't stop.</property>
                 <property name="label" translatable="yes">Probe</property>
                 <property name="use-markup">True</property>
                 <property name="ellipsize">end</property>
               </object>
               <packing>
-                <property name="left-attach">6</property>
-                <property name="top-attach">20</property>
-                <property name="width">3</property>
+                <property name="left-attach">0</property>
+                <property name="top-attach">21</property>
+                <property name="width">5</property>
               </packing>
             </child>
             <child>

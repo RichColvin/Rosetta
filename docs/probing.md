@@ -6,7 +6,7 @@ Written 30 December 2026 on the Mac; reviewed and corrected 31 December
 December 2026 as section 4 describes, with these differences: the jack
 is read by `rosetta_settings_io.probe_jack` (shared by the generator and
 the main panel, instead of a `_read_probe_jack`), and the Probe light is
-a line of text on the main panel below the Device lists, "Probe not
+a line of text on the main panel under the axes, beside All ENA Off, "Probe not
 touching" / "Probe touching" (`Probe_Light`). Still to do: the machine
 tests at the end, and new pictures for the User Manual.
 
