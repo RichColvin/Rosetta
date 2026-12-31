@@ -132,6 +132,8 @@
 #         Rosetta and Quit stops without starting it
 #   1.8 - 03 December 2026 - Rosetta.local.hal waits for each card
 #         (Rosetta_Card_Ready.py) just before hm2_eth loads
+#   1.9 - 31 December 2026 - the signal tower is active high
+#         (SIGNAL_TOWER_ACTIVE_LOW False), as the production board is
 #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.
 #
@@ -428,13 +430,15 @@ SIGNAL_TOWER_OUTPUT = {
 }
 
 # The Rosetta standard: the signal tower's relays switch ON
-# when their input is pulled LOW. They're on the Rosetta circuit board, and a
-# home-built system must follow the same standard - there's no setting
-# for it (a Rosetta Settings checkbox existed 08-11 October 2026). The 7i92's
-# pull-ups hold every pin high whenever LinuxCNC isn't driving it
-# (power-up, after exit), so active-low relays stay off then; an
-# active-high board would light/sound everything at every boot.
-SIGNAL_TOWER_ACTIVE_LOW = True
+# when their input is HIGH (active high) - how the production Rosetta
+# circuit board works (Chuck, 31 December 2026; active low until then,
+# which Rich's prototype board follows and is to be changed to match).
+# A home-built system must follow the same standard - there's no setting
+# for it (a Rosetta Settings checkbox existed 08-11 October 2026). The
+# 7i92's pull-ups hold every pin high whenever LinuxCNC isn't driving it
+# (power-up, after exit), so the board itself must keep the tower off
+# then.
+SIGNAL_TOWER_ACTIVE_LOW = False
 
 # How long the buzzer sounds each time the red light comes on.
 SIGNAL_TOWER_BUZZER_SECONDS = 3.0
@@ -750,8 +754,8 @@ def _signal_tower_hal(signal_tower, limit_nets, role_layout, fault_sound="both",
     out_true_means_on = {"green": True, "red": True, "buzzer": True}
     for color in ("green", "red", "buzzer"):
         pin = "hm2_7i92.0.gpio." + SIGNAL_TOWER_OUTPUT[color]
-        # Active-low: ON must drive the pin low, so invert exactly when
-        # .out is true for ON. Active-high: the opposite.
+        # Active low: ON must drive the pin low, so invert exactly when
+        # .out is true for ON. Active high (the standard): the opposite.
         invert = out_true_means_on[color] == SIGNAL_TOWER_ACTIVE_LOW
         lines.append(("setp " + pin + ".is_output").ljust(44) + "1")
         lines.append(("setp " + pin + ".invert_output").ljust(44) + ("1" if invert else "0"))
