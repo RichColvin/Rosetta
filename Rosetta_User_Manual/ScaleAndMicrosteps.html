@@ -135,7 +135,7 @@
 <p>This program is used to determine the setting of the microsteps on the DM542T Stepper Driver, based on the device being used on your rose engine.  It should be used to calculate the needed setting to achieve a granularity of movement lower than 0.0005”.
 
 <h2 id="Stepper-Motor-Drive-Options" style="color: #191970; margin-bottom: 6px;">Stepper Motor Drive Options</h2>
-<p style="margin-top: 6px;">Each DM542T Stepper Drives can be set to one of these settings.  They are set with switches <strong>SW5 - SW8</strong> on the drive - the switch positions for each setting are on page 6 of the <a class="online" href="https://rosetta.colvintools.com/Rosetta_Support_Manual/Images/DM542T_V4.0.pdf" rel="noopener" target="_blank" title="Opens on the Internet">User Manual for the DM542T</a>.  After changing them, change that axis's Scale to match (see <a href="AxisAndStepperMotorTuning.html#Microsteps">Microsteps and Max Speed</a>).
+<p style="margin-top: 6px;">Each DM542T Stepper Drive can be set to one of these settings.  <span class="rosetta">Rosetta</span>'s default is <strong>1,600 pulses per motor revolution</strong> (8 micro-steps).  They are set with switches <strong>SW5 - SW8</strong> on the drive - the switch positions for each setting are on page 6 of the <a class="online" href="https://rosetta.colvintools.com/Rosetta_Support_Manual/Images/DM542T_V4.0.pdf" rel="noopener" target="_blank" title="Opens on the Internet">User Manual for the DM542T</a>.  After changing them, change that axis's Scale to match (see <a href="AxisAndStepperMotorTuning.html#Microsteps">Microsteps and Max Speed</a>).
 
 <p class="ms-title"><b>DM542T Microstepping Options</b></p>
 <div class="ms-groups">
@@ -180,7 +180,7 @@
 <option value="200">1</option>
 <option value="400">2</option>
 <option value="800">4</option>
-<option value="1600">8</option>
+<option value="1600" selected>8</option>
 <option value="3200">16</option>
 <option value="6400">32</option>
 <option value="12800">64</option>
@@ -237,7 +237,7 @@
 
 Arc length can then be calculated for the perimeter of the piece which has a 2” radius as:
 
-<table class="equation"><tr><td class="eq-lhs"><math display="inline"><mstyle displaystyle="true"><mrow><mtext>Arc</mtext><mspace width="0.167em"></mspace><mtext>Length</mtext></mrow></mstyle></math></td><td class="eq-rhs"><math display="inline"><mstyle displaystyle="true"><mrow><mo>=</mo><mfrac><mrow><mn>0.025</mn><mfrac><mrow><mtext>deg</mtext></mrow><mrow><mtext>microstep</mtext></mrow></mfrac></mrow><mrow><mn>360</mn><mspace width="0.167em"></mspace><mtext>deg</mtext></mrow></mfrac><mi>×</mi><mn>2</mn><mi>π</mi><mi>×</mi><mn>2</mn><mspace width="0.167em"></mspace><mtext>inch</mtext></mrow></mstyle></math></td></tr><tr><td class="eq-lhs"></td><td class="eq-rhs"><math display="inline"><mstyle displaystyle="true"><mrow><mo>=</mo><mn>0.000</mn><mspace width="0.167em"></mspace><mn>83</mn><mspace width="0.167em"></mspace><mfrac><mrow><mtext>inch</mtext></mrow><mrow><mtext>microstep</mtext></mrow></mfrac></mrow></mstyle></math></td></tr></table>
+<table class="equation"><tr><td class="eq-lhs"><math display="inline"><mstyle displaystyle="true"><mrow><mtext>Arc</mtext><mspace width="0.167em"></mspace><mtext>Length</mtext></mrow></mstyle></math></td><td class="eq-rhs"><math display="inline"><mstyle displaystyle="true"><mrow><mo>=</mo><mfrac><mrow><mn>0.025</mn><mfrac><mrow><mtext>deg</mtext></mrow><mrow><mtext>microstep</mtext></mrow></mfrac></mrow><mrow><mn>360</mn><mspace width="0.167em"></mspace><mtext>deg</mtext></mrow></mfrac><mi>×</mi><mn>2</mn><mi>π</mi><mi>×</mi><mn>2</mn><mspace width="0.167em"></mspace><mtext>inch</mtext></mrow></mstyle></math></td></tr><tr><td class="eq-lhs"></td><td class="eq-rhs"><math display="inline"><mstyle displaystyle="true"><mrow><mo>=</mo><mn>0.000</mn><mspace width="0.167em"></mspace><mn>87</mn><mspace width="0.167em"></mspace><mfrac><mrow><mtext>inch</mtext></mrow><mrow><mtext>microstep</mtext></mrow></mfrac></mrow></mstyle></math></td></tr></table>
 <h2 id="Linear-Movement" style="color: #191970; margin-bottom: 6px;">Linear Movement</h2>
 <p style="margin-top: 6px;">For a linear axis movement, the movement is driven by a leadscrew, which has
 <ol>

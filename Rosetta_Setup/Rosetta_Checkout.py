@@ -41,7 +41,8 @@
 #                                                                     #
 #   Arguments:                                                        #
 #     --steps-per-rev N   motor steps per turn as the drives are set  #
-#                         (default 6400: 200 steps x 32 microsteps)   #
+#                         (default 1600: 200 steps x 8 microsteps;    #
+#                         boxes built earlier may need 6400)          #
 #     --pass A|B          run only that pass                          #
 #     --dry-run           write the test files and the record sheet   #
 #                         to the output folder only - no settings     #
@@ -52,6 +53,7 @@
 #                                                                     #
 # Version                                                             #
 #   1.0 - 18 October 2026                                             #
+#   1.1 - 01 January 2027 - drives are set to 1,600 steps per turn    #
 #                                                                     #
 # Copyright (c) 2026-2027 Colvin Tools and Brainwave Embedded.        #
 #                                                                     #
@@ -83,7 +85,8 @@ DEFAULT_OUT_DIR = os.path.expanduser("~/Documents/Checkout")
 # right the next time this program starts.
 RESTORE_MARKER = os.path.join(os.path.dirname(SETTINGS_PATH), "Rosetta_Checkout_restore.json")
 
-DEFAULT_STEPS_PER_REV = 6400
+# What a new Rosetta's drives are set to (1600).
+DEFAULT_STEPS_PER_REV = rosetta_settings_io.PULSES_PER_REV_DEFAULT
 
 # How far the roles move along the channels for pass B.
 PASS_B_SHIFT = 3

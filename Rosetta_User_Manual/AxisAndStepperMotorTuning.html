@@ -66,12 +66,12 @@
 </p>
 <p class="vspace"><a id="Scale"></a>
 </p><h2 id="Scale_">Scale Used</h2>
-<p>This is the number of pulses <span class="rosetta">Rosetta</span> sends to the stepper drive to move the axis one unit:  one inch (or mm) for a linear axis, one degree for a rotary/angular axis, and one revolution for a spindle.  For example, in the screen to the right, 57,600 pulses are needed for the Sp0 spindle to turn 360°.
+<p>This is the number of pulses <span class="rosetta">Rosetta</span> sends to the stepper drive to move the axis one unit:  one inch (or mm) for a linear axis, one degree for a rotary/angular axis, and one revolution for a spindle.  For example, with the drive at 1,600 microsteps and a 9:1 gearing ratio, 14,400 pulses are needed for the Sp0 spindle to turn 360°.
 </p>
 
 <table border="0" style="width: calc(100% - 60px); margin-left: 40px;"><tr><td  style="padding-left: 10px; padding-right: 10px;" valign="top"> <strong>Scale</strong> = microsteps per motor turn (set by the switches on the stepper drive) × motor turns per unit (from the gearing and the leadscrew)
 </td></tr></table>
-<p class="vspace"><span class="rosetta">Rosetta</span>'s stepper drives are normally set to 6,400 microsteps per motor turn.  To work out the Scale for each axis and check it by measuring, see <a href="ScaleSettingsForADevice.html">Scale Settings for a Device</a>.
+<p class="vspace"><span class="rosetta">Rosetta</span>'s stepper drives are normally set to 1,600 microsteps per motor turn (systems built earlier may be set to 6,400 - check the drive's switches).  To work out the Scale for each axis and check it by measuring, see <a href="ScaleSettingsForADevice.html">Scale Settings for a Device</a>.
 </p>
 <ul><li>If the axis moves the wrong way, change the sign of Scale Used (+ to -, or - to +).
 </li></ul><p class="vspace"><a id="Microsteps"></a>
@@ -82,7 +82,25 @@
 <table border="0" style="width: calc(100% - 60px); margin-left: 40px; margin-bottom: 10px;"><tr><td style="padding-left: 10px; padding-right: 10px;" valign="top"><strong><span class="rosetta">Rosetta</span>&rsquo;s fastest speed = 200,000 ÷ Scale</strong>
 </td></tr></table>
 
-<h4>Example 1:  6,400 Microsteps per Revolution</h4>
+<h4>Example 1:  1,600 Microsteps per Revolution</h4>
+<table border="1" cellpadding="5" style="border-collapse: collapse; margin-left: 40px;"><tr><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Example</strong></span>
+</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Scale</strong></span>
+</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Fastest speed</strong></span>
+</td></tr><tr><td valign="top"> Axis X which has 
+<ul style="margin-top: 0; margin-bottom: 0;">
+<li>6:1 gearing ratio</li>
+<li>leadscrew with 10 turns per inch</li>
+</ul>
+</td><td valign="top"> 96,000 pulses per inch
+</td><td valign="top"> 2.08 inch / second
+</td></tr><tr><td valign="top"> Sp0 which has 
+<ul style="margin-top: 0; margin-bottom: 0;">
+<li>9:1 gearing ratio</li>
+</td><td valign="top"> 14,400 pulses per revolution
+</td><td valign="top"> 13.89 revolutions / second (833 rpm)
+</td></tr></table>
+
+<h4>Example 2:  6,400 Microsteps per Revolution</h4>
 <table border="1" cellpadding="5" style="border-collapse: collapse; margin-left: 40px;"><tr><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Example</strong></span>
 </td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Scale</strong></span>
 </td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Fastest speed</strong></span>
@@ -99,24 +117,6 @@
 </ul>
 </td><td valign="top"> 57,600 pulses per revolution
 </td><td valign="top"> 3.47 revolutions / second (208 rpm)
-</td></tr></table>
-
-<h4>Example 2:  1,600 Microsteps per Revolution</h4>
-<table border="1" cellpadding="5" style="border-collapse: collapse; margin-left: 40px;"><tr><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Example</strong></span>
-</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Scale</strong></span>
-</td><td style="background-color: #191970;" valign="top"> <span style="color: white;"> <strong>Fastest speed</strong></span>
-</td></tr><tr><td valign="top"> Axis X which has 
-<ul style="margin-top: 0; margin-bottom: 0;">
-<li>6:1 gearing ratio</li>
-<li>leadscrew with 10 turns per inch</li>
-</ul>
-</td><td valign="top"> 96,000 pulses per inch
-</td><td valign="top"> 2.08 inch / second
-</td></tr><tr><td valign="top"> Sp0 which has 
-<ul style="margin-top: 0; margin-bottom: 0;">
-<li>9:1 gearing ratio</li>
-</td><td valign="top"> 14,400 pulses per revolution
-</td><td valign="top"> 13.89 revolutions / second (833 rpm)
 </td></tr></table>
 <p class="vspace">If an axis's <strong>Max Speed</strong> is set to be more than the fastest speed shown in the tables above, the warnings line (see below) says <strong>Max Speed is more than the step timing allows at this Scale</strong>.  Either lower Max Speed, or set the drive to fewer microsteps (half the microsteps = half the Scale = twice the fastest speed) and change the Scale to match.
 </p>

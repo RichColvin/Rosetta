@@ -48,7 +48,11 @@
 <p>We recommend you leave this at 50%.  (That is SW4 set to off).
 </p><hr/>
 <h1 id="Microsteps-per-Revolution">Microsteps per Revolution</h1>
-<p>When you run the program, <a href="ScaleAndMicrosteps.html">Microstep Calculator</a>, to identify the micro steps per revolution you want to use, you can change the values for the selected channel on the DM542 Stepper Motor Drive.  
+<p><span class="rosetta">Rosetta</span>'s default is <strong>1,600 pulses per revolution</strong> (8 micro-steps):  <strong>SW5 off, SW6 off, SW7 on, SW8 on</strong>.  Systems built earlier may be set to 6,400 (SW5 off, SW6 on, SW7 off, SW8 on).
+</p>
+<p class="vspace"><span style="color: #CD3C21;">If you change these switches, change that axis's Scale to match</span> (see <a href="AxisAndStepperMotorTuning.html#Microsteps">Microsteps and Max Speed</a>).  Otherwise every move on that axis will be the wrong size.
+</p>
+<p class="vspace">When you run the program, <a href="ScaleAndMicrosteps.html">Microstep Calculator</a>, to identify the micro steps per revolution you want to use, you can change the values for the selected channel on the DM542 Stepper Motor Drive.  
 </p>
 <p class="vspace">As noted there,
 </p><ul><li><strong><em>Higher microsteps per revolution</em></strong>:  this gives more granularity of movement, though something below 0.0005” is probably not noticeable.
